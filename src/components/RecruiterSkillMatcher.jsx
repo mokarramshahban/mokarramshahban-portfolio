@@ -14,15 +14,21 @@ export default function RecruiterSkillMatcher() {
   const [matchResult, setMatchResult] = useState(null);
 
   const handleAnalyze = async (textToAnalyze = jdText) => {
-    if (!textToAnalyze || textToAnalyze.trim().length === 0) return;
+    const trimmed = (textToAnalyze || '').trim();
+    const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
+    if (wordCount < 15) {
+      setError('Please paste a full job description (at least 15 words) to analyze.');
+      setMatchResult(null);
+      return;
+    }
 
     setIsAnalyzing(true);
     setError(null);
     try {
-      const result = await analyzeJobDescriptionWithAI(textToAnalyze, skillsMatrix);
+      const result = await analyzeJobDescriptionWithAI(trimmed, skillsMatrix);
       setMatchResult(result);
     } catch (err) {
-      setError('Unable to complete AI analysis. Please try again.');
+      setError(err?.message || 'Unable to complete AI analysis. Please try again.');
     } finally {
       setIsAnalyzing(false);
     }

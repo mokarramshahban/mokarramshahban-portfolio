@@ -19,17 +19,20 @@ function parseStrictJson(rawText) {
  * Lightweight local fallback matcher used only if Puter.js AI is unavailable
  * or the user cancels the Puter.js sign-in popup.
  */
-export function localFallbackAnalyze(jdText = '', skillsMatrix = []) {
+export function localFallbackAnalyze(jdText = '', skillsMatrix = [], fallbackReason = '') {
   const normalizedJd = (jdText || '').toLowerCase();
-  if (!normalizedJd.trim()) {
+  const wordCount = normalizedJd.trim().split(/\s+/).filter(Boolean).length;
+
+  if (wordCount < 15) {
     return {
       score: 0,
-      summary: 'Paste a Job Description above to generate a compatibility report.',
+      summary: 'Please paste a full job description (at least 15 words) to analyze.',
       matchedSkills: [],
       missingSkills: [],
       transferableStrengths: [],
       interviewTalkingPoints: [],
-      isFallback: true
+      isFallback: true,
+      fallbackReason
     };
   }
 
@@ -39,22 +42,17 @@ export function localFallbackAnalyze(jdText = '', skillsMatrix = []) {
     )
     .map(skill => skill.name);
 
-  const score = Math.min(95, Math.max(25, matchedSkills.length * 10));
+  const score = matchedSkills.length > 0 ? Math.min(95, Math.max(20, matchedSkills.length * 10)) : 0;
 
   return {
     score,
-    summary: `Local keyword fallback: matched ${matchedSkills.length} skill(s) from your CV. Sign in to Puter.js for full semantic AI analysis.`,
+    summary: `Local keyword fallback: matched ${matchedSkills.length} skill(s) from your CV.${fallbackReason ? ` (Puter.js error: ${fallbackReason})` : ''}`,
     matchedSkills,
     missingSkills: [],
-    transferableStrengths: [
-      'Full-stack engineering across Python (FastAPI), Java, Node.js, and React',
-      'Production RAG & LLM pipeline experience with PostgreSQL (pgvector) and Kafka'
-    ],
-    interviewTalkingPoints: [
-      'Walk through the RAG document Q&A pipeline and output checks at Vizva Consultancy Services',
-      'Discuss Schedaro architecture (React/TS, FastAPI, Google OR-Tools CP-SAT, Rust PyO3)'
-    ],
-    isFallback: true
+    transferableStrengths: [],
+    interviewTalkingPoints: [],
+    isFallback: true,
+    fallbackReason
   };
 }
 
@@ -66,8 +64,9 @@ export function localFallbackAnalyze(jdText = '', skillsMatrix = []) {
  * @returns {Promise<Object>} Structured compatibility report
  */
 export async function analyzeJobDescriptionWithAI(jdText = '', skillsMatrix = []) {
-  if (!jdText || jdText.trim().length === 0) {
-    return localFallbackAnalyze('', skillsMatrix);
+  const wordCount = (jdText || '').trim().split(/\s+/).filter(Boolean).length;
+  if (wordCount < 15) {
+    return localFallbackAnalyze(jdText, skillsMatrix, 'Input too short');
   }
 
   const prompt = `You are a technical recruiter assistant. Compare the candidate's CV against the Job Description (JD) and return ONLY valid JSON (no markdown, no extra text).
@@ -80,7 +79,8 @@ ${jdText}
 
 STRICT RULES:
 1. Never mark any skill already present in the candidate's CV (including Docker, AWS, Java, Go/Golang, Rust, Python, FastAPI, Kafka, PostgreSQL, pgvector, MongoDB, React, TypeScript, Node.js, Express.js, Jest, CI/CD) as missing.
-2. Return ONLY a JSON object with these exact keys:
+2. If the input is gibberish, random keywords, or does not appear to be a real job description, return score: 0, empty matchedSkills/missingSkills/transferableStrengths/interviewTalkingPoints, and a summary explaining that the input does not appear to be a job description.
+3. Return ONLY a JSON object with these exact keys:
 {
   "score": <number 0-100>,
   "summary": "<2-3 sentence executive fit summary>",
@@ -93,7 +93,9 @@ STRICT RULES:
   try {
     const aiChat = puter?.ai?.chat || (typeof window !== 'undefined' ? window.puter?.ai?.chat : null);
     if (!aiChat) {
-      return localFallbackAnalyze(jdText, skillsMatrix);
+      const reason = 'puter.ai.chat is not available at runtime';
+      console.error('Puter AI error:', reason);
+      return localFallbackAnalyze(jdText, skillsMatrix, reason);
     }
     const response = await aiChat(prompt);
     const content =
@@ -113,7 +115,8 @@ STRICT RULES:
       isFallback: false
     };
   } catch (err) {
-    console.warn('Puter.js AI analysis unavailable, using local fallback:', err);
-    return localFallbackAnalyze(jdText, skillsMatrix);
+    console.error('Puter AI error:', err);
+    const reason = err?.message || (typeof err === 'string' ? err : JSON.stringify(err)) || 'Unknown Puter.js error';
+    return localFallbackAnalyze(jdText, skillsMatrix, reason);
   }
 }
