@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { usePersonalization } from '../context/PersonalizationContext';
 
 /**
@@ -67,7 +67,15 @@ function getISTStatus() {
 
 export default function ProfileSidebar({ setActiveTab, activeTab }) {
   const [copied, setCopied] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef(null);
   const [statusInfo, setStatusInfo] = useState(() => getISTStatus());
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setImgLoaded(true);
+    }
+  }, []);
   const { themeConfig, persona } = usePersonalization();
 
   // Periodically evaluate IST availability every minute
@@ -111,6 +119,8 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
             style={{
               width: '100%',
               maxWidth: '280px',
+              aspectRatio: '1 / 1',
+              overflow: 'hidden',
               borderRadius: '20px',
               padding: '3px',
               background: 'var(--persona-gradient)',
@@ -118,15 +128,34 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
               transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
             }}
           >
+            {!imgLoaded && (
+              <div
+                className="skeleton"
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  inset: '3px',
+                  width: 'calc(100% - 6px)',
+                  height: 'calc(100% - 6px)',
+                  borderRadius: '17px',
+                  backgroundColor: '#0d121c',
+                  zIndex: 1,
+                }}
+              />
+            )}
             <img 
+              ref={imgRef}
               src="assets/images/banner/ms-profile-dark.jpg" 
-              alt="Mokarram Shahban Profile" 
+              alt="Mokarram Shahban Profile"
+              onLoad={() => setImgLoaded(true)}
               style={{
                 borderRadius: '17px',
                 width: '100%',
+                height: '100%',
                 display: 'block',
                 objectFit: 'cover',
-                transition: 'transform 0.5s ease',
+                opacity: imgLoaded ? 1 : 0,
+                transition: 'opacity 0.35s ease, transform 0.5s ease',
               }}
             />
 
@@ -137,6 +166,7 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                 position: 'absolute',
                 bottom: '12px',
                 right: '12px',
+                zIndex: 2,
                 backgroundColor: 'rgba(10, 15, 24, 0.88)',
                 border: statusInfo.isOnline 
                   ? '1px solid rgba(16, 185, 129, 0.45)' 
