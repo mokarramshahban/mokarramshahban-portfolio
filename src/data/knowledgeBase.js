@@ -9,9 +9,8 @@ export const knowledgeBase = {
     name: 'Mokarram Shahban',
     role: 'AI-Focused Software Engineer',
     company: 'Vizva Consultancy Services',
-    location: 'Gurugram, India',
+    location: 'India',
     email: 'mokarramshahban.in@gmail.com',
-    phone: '+91 9263325669',
     github: 'https://github.com/mokarramshahban',
     linkedin: 'https://www.linkedin.com/in/mokarram-shahban/',
     bio: 'AI-focused Software Engineer with experience across Python, Java, and Node.js. Builds RAG-based document Q&A and internal tools with Python, FastAPI, and PostgreSQL (pgvector); works on a Java and Python platform that uses Apache Kafka; maintains production Java applications. Earlier built REST APIs with Node.js and React and delivered 5+ client web projects as co-founder of a freelance agency. Open to roles in AI/LLM engineering, forward-deployed and solutions engineering, Python backend, Java/SDE, Node.js backend, and full-stack.'
@@ -21,28 +20,28 @@ export const knowledgeBase = {
     {
       role: 'Software Developer',
       company: 'Vizva Consultancy Services',
-      location: 'Gurugram',
+      location: 'India',
       period: 'Jul 2026 – Present',
       details: 'Built an internal developer dashboard with Java, Python (FastAPI), Kafka and React to manage employee tasks and daily workflows. Developed a RAG-based pipeline that answers questions over company documents (ingestion, embeddings, semantic search with Python and PostgreSQL/pgvector) and added output checks to reduce incorrect or unsupported AI answers. Maintain and fix bugs in legacy Java applications, containerized Python services with Docker, and set up CI/CD pipelines. Best Performer of the Month, September 2026.'
     },
     {
       role: 'Full Stack Developer Intern',
       company: 'AOSC Technologies India Pvt. Ltd.',
-      location: 'Amritsar',
+      location: 'India',
       period: 'Jan 2026 – Jun 2026',
       details: 'Built REST APIs with Node.js, Express.js and TypeScript connected to React.js frontends and MongoDB. Refactored legacy server-side query logic, improving application load speed, and wrote unit and integration tests for API endpoints using Jest.'
     },
     {
       role: 'Co-Founder & Freelance Web Developer',
       company: 'MS.NEXT.IN',
-      location: 'Amritsar',
+      location: 'India',
       period: 'May 2023 – May 2024',
       details: 'Delivered 5+ paid, project-based websites for commercial and educational clients; handled requirements, UI/UX, development, deployment and handover.'
     },
     {
       role: 'Web Development Trainee',
       company: 'Green Apple Media Solution',
-      location: 'Amritsar',
+      location: 'India',
       period: 'Sep 2023 – Mar 2024',
       details: 'Training in front-end and back-end web development, including Java; practice projects.'
     },
@@ -59,7 +58,7 @@ export const knowledgeBase = {
     {
       degree: 'B.Tech, Computer Science & Engineering',
       institution: 'Khalsa College of Engineering & Technology',
-      location: 'Amritsar',
+      location: 'India',
       period: '2022 – 2026',
       details: 'Bachelor of Technology in Computer Science & Engineering.'
     }

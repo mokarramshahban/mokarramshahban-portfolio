@@ -82,4 +82,4 @@ A state-of-the-art, high-performance, and responsive personal developer portfoli
 - **Email**: [mokarramshahban.in@gmail.com](mailto:mokarramshahban.in@gmail.com)  
 - **GitHub**: [github.com/mokarramshahban](https://github.com/mokarramshahban)  
 - **LinkedIn**: [linkedin.com/in/mokarram-shahban](https://www.linkedin.com/in/mokarram-shahban/)  
-- **Location**: Gurugram, India  
+- **Location**: India  

@@ -63,7 +63,7 @@ export default function HomeSection({ activeTab, setActiveTab }) {
     { number: '5+', label: 'Client Projects', sub: 'Delivered as MS.NEXT.IN Co-Founder', icon: 'fa-regular fa-briefcase' },
     { number: 'Sep 2026', label: 'Best Performer', sub: 'Vizva Consultancy Services', icon: 'fa-regular fa-award' },
     { number: '2', label: 'Govt UX Audits', sub: 'Jharkhand Transport & Legal Affairs', icon: 'fa-regular fa-landmark' },
-    { number: 'Mar 2025', label: 'Best Poster Award', sub: 'KCET Amritsar', icon: 'fa-regular fa-trophy' }
+    { number: 'Mar 2025', label: 'Best Poster Award', sub: 'KCET, India', icon: 'fa-regular fa-trophy' }
   ];
 
   const featuredSpotlightProjects = [
