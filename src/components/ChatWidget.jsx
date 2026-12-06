@@ -226,8 +226,7 @@ export default function ChatWidget() {
         const updated = [...prev];
         updated[updated.length - 1] = {
           sender: 'assistant',
-          ...fallback,
-          text: `${fallback.text || ''}\n\n[Puter.js error: ${reason}]`.trim()
+          ...fallback
         };
         return updated;
       });

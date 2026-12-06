@@ -137,10 +137,7 @@ EDUCATION:
 ${kb.education.map(e => `- ${e.degree} - ${e.institution} (${e.period}): ${e.details}`).join('\n')}
 
 SKILLS & TECHNICAL PROFICIENCIES:
-- Frontend: ${kb.skills.frontend.join(', ')}
-- Backend: ${kb.skills.backend.join(', ')}
-- Databases: ${kb.skills.databases.join(', ')}
-- Developer Tools & Testing: ${kb.skills.tooling.join(', ')}
+${Object.entries(kb.skills || {}).map(([cat, items]) => `- ${cat}: ${Array.isArray(items) ? items.join(', ') : ''}`).join('\n')}
 
 SERVICES & OFFERINGS:
 ${kb.services.map(s => `- ${s}`).join('\n')}
