@@ -24,6 +24,7 @@ export default function ProjectRecommendations({
   const [recommendations, setRecommendations] = useState([]);
   const [aiQuery, setAiQuery] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
+  const [hasSearchedAi, setHasSearchedAi] = useState(false);
   const [sessionHistory, setSessionHistory] = useState(() => {
     try {
       const stored = sessionStorage.getItem('portfolio_session_views');
@@ -56,6 +57,9 @@ export default function ProjectRecommendations({
       const results = getPersonalizedRecommendations(userVector, projectsData, limit + 1)
         .filter(p => p.id !== currentProjectId);
       setRecommendations(results.slice(0, limit));
+    } else if (recommendationMode === 'ai') {
+      setRecommendations([]);
+      setHasSearchedAi(false);
     }
   }, [currentProjectId, recommendationMode, limit]);
 
@@ -63,6 +67,7 @@ export default function ProjectRecommendations({
     const trimmed = aiQuery.trim();
     if (!trimmed || isAiLoading) return;
     setIsAiLoading(true);
+    setHasSearchedAi(true);
     try {
       const results = await getAIProjectRecommendations(trimmed, projectsData, limit);
       setRecommendations(results);
@@ -193,6 +198,13 @@ export default function ProjectRecommendations({
               </>
             )}
           </button>
+        </div>
+      )}
+
+      {/* Empty State for AI Match */}
+      {recommendationMode === 'ai' && hasSearchedAi && !isAiLoading && recommendations.length === 0 && (
+        <div className="p-4 text-center rounded-3 mb-3" style={{ backgroundColor: '#0d121c', border: '1px solid rgba(255, 255, 255, 0.08)', color: '#9098a8', fontSize: '13.5px' }}>
+          No projects matched &ldquo;{aiQuery.trim()}&rdquo;. Try searching for Python, FastAPI, React, Java, Kafka, Docker, or RAG.
         </div>
       )}
 

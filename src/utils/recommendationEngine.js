@@ -245,6 +245,7 @@ function localKeywordProjectMatch(query = '', projects = [], limit = 3) {
   });
 
   return scored
+    .filter(p => p.similarityScore > 0)
     .sort((a, b) => b.similarityScore - a.similarityScore)
     .slice(0, limit);
 }
@@ -274,7 +275,10 @@ ${trimmed}
 PROJECT CATALOG:
 ${JSON.stringify(catalog, null, 2)}
 
-Return ONLY valid JSON (no markdown) with this exact structure:
+STRICT RULES:
+1. Only return projects that genuinely match the query's tech stack or domain.
+2. If NO projects in the catalog match the query (for example, "PHP" when no project uses PHP), return { "recommendations": [] }. Never pad with unrelated projects or inflate scores.
+3. Return ONLY valid JSON (no markdown) with this exact structure:
 {
   "recommendations": [
     { "id": "<exact id from catalog>", "score": <number 0-100>, "aiReason": "<1 concise sentence explaining why it fits>" }
@@ -315,7 +319,7 @@ Return ONLY valid JSON (no markdown) with this exact structure:
       .filter(Boolean)
       .slice(0, limit);
 
-    return validated.length > 0 ? validated : localKeywordProjectMatch(trimmed, projects, limit);
+    return validated;
   } catch (err) {
     console.error('AI project recommendation error:', err);
     return localKeywordProjectMatch(trimmed, projects, limit);
