@@ -208,7 +208,38 @@ export default function ProjectRecommendations({
         </div>
       )}
 
+      {/* AI Match Loading Skeleton Cards */}
+      {recommendationMode === 'ai' && isAiLoading && (
+        <div className="row g-3" aria-busy="true" aria-label="Finding best matching projects">
+          {[0, 1, 2].map((idx) => (
+            <div className="col-lg-4 col-md-6 col-12" key={idx} aria-hidden="true">
+              <div className="p-4 h-100 d-flex flex-column justify-content-between skeleton-card">
+                <div>
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <div className="skeleton skeleton-pill" style={{ width: '90px', height: '22px' }}></div>
+                    <div className="skeleton skeleton-pill" style={{ width: '60px', height: '22px' }}></div>
+                  </div>
+                  <div className="skeleton skeleton-line mb-3" style={{ width: '75%', height: '18px' }}></div>
+                  <div className="skeleton skeleton-line mb-2" style={{ width: '100%' }}></div>
+                  <div className="skeleton skeleton-line mb-2" style={{ width: '90%' }}></div>
+                  <div className="skeleton skeleton-line mb-3" style={{ width: '65%' }}></div>
+                </div>
+                <div>
+                  <div className="skeleton skeleton-line mb-3" style={{ width: '100%', height: '6px' }}></div>
+                  <div className="d-flex gap-2 mb-3">
+                    <div className="skeleton skeleton-pill" style={{ width: '64px', height: '22px' }}></div>
+                    <div className="skeleton skeleton-pill" style={{ width: '72px', height: '22px' }}></div>
+                  </div>
+                  <div className="skeleton" style={{ width: '100%', height: '34px', borderRadius: '10px' }}></div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Recommended Projects Bento Grid */}
+      {!(recommendationMode === 'ai' && isAiLoading) && (
       <div className="row g-3">
         {recommendations.map((project, index) => (
           <div className="col-lg-4 col-md-6 col-12" key={project.id || index}>
@@ -347,6 +378,7 @@ export default function ProjectRecommendations({
           </div>
         ))}
       </div>
+      )}
 
     </div>
   );

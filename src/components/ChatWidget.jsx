@@ -400,6 +400,15 @@ export default function ChatWidget() {
         );
 
       default:
+        if (isLoading && !msg.text) {
+          return (
+            <div className="typing-dots" aria-live="polite" aria-label="Assistant is typing">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          );
+        }
         return <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.5' }}>{msg.content?.text || msg.text}</div>;
     }
   };

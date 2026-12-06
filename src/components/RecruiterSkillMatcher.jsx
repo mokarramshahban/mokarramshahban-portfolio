@@ -218,8 +218,43 @@ export default function RecruiterSkillMatcher() {
         </div>
       )}
 
+      {/* Loading Skeleton Report */}
+      {isAnalyzing && (
+        <div
+          aria-busy="true"
+          aria-label="Evaluating CV alignment with Puter.js AI"
+          className="p-4 rounded-4 skeleton-card"
+        >
+          <div className="d-flex align-items-center gap-2 mb-3" style={{ color: '#00a3ff', fontSize: '12.5px', fontWeight: '700' }}>
+            <span className="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Evaluating CV alignment with Puter.js AI...</span>
+          </div>
+          <div className="row g-4 align-items-center" aria-hidden="true">
+            <div className="col-lg-4 col-12 d-flex flex-column align-items-center align-items-lg-start">
+              <div className="skeleton skeleton-circle mb-2" style={{ width: '94px', height: '94px' }}></div>
+              <div className="skeleton skeleton-line mb-2" style={{ width: '140px' }}></div>
+              <div className="skeleton skeleton-line" style={{ width: '100px' }}></div>
+            </div>
+            <div className="col-lg-8 col-12">
+              <div className="skeleton skeleton-line mb-2" style={{ width: '95%' }}></div>
+              <div className="skeleton skeleton-line mb-4" style={{ width: '75%' }}></div>
+              <div className="d-flex flex-wrap gap-2 mb-3">
+                <div className="skeleton skeleton-pill" style={{ width: '84px' }}></div>
+                <div className="skeleton skeleton-pill" style={{ width: '96px' }}></div>
+                <div className="skeleton skeleton-pill" style={{ width: '72px' }}></div>
+                <div className="skeleton skeleton-pill" style={{ width: '104px' }}></div>
+              </div>
+              <div className="d-flex flex-wrap gap-2">
+                <div className="skeleton skeleton-pill" style={{ width: '110px' }}></div>
+                <div className="skeleton skeleton-pill" style={{ width: '90px' }}></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Match Result Display Panel */}
-      {matchResult && (
+      {!isAnalyzing && matchResult && (
         <div 
           className="p-4 rounded-4 position-relative overflow-hidden"
           style={{
