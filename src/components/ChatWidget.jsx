@@ -7,6 +7,7 @@ export default function ChatWidget() {
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [aiMode, setAiMode] = useState('ai');
+  const [fallbackReason, setFallbackReason] = useState('');
   const [messages, setMessages] = useState([
     {
       sender: 'assistant',
@@ -201,41 +202,62 @@ export default function ChatWidget() {
         { role: 'user', content: text }
       ];
 
-      const response = await aiChat(chatMessages, { model: 'gpt-4o-mini', stream: true });
-      setAiMode('ai');
-
       let streamedText = '';
-      if (response && typeof response[Symbol.asyncIterator] === 'function') {
-        for await (const part of response) {
-          const chunk = part?.text || part?.message?.content || '';
-          if (chunk) {
-            streamedText += chunk;
-            setMessages(prev => {
-              const updated = [...prev];
-              updated[updated.length - 1] = {
-                sender: 'assistant',
-                contentType: 'text',
-                text: streamedText
-              };
-              return updated;
-            });
+      let streamFailed = false;
+      try {
+        const response = await aiChat(chatMessages, { model: 'gpt-4o-mini', stream: true });
+        if (response && typeof response[Symbol.asyncIterator] === 'function') {
+          for await (const part of response) {
+            if (part?.type === 'error') {
+              throw new Error(part.message || 'Stream error');
+            }
+            const chunk = part?.text || part?.message?.content || '';
+            if (chunk) {
+              streamedText += chunk;
+              setMessages(prev => {
+                const updated = [...prev];
+                updated[updated.length - 1] = {
+                  sender: 'assistant',
+                  contentType: 'text',
+                  text: streamedText
+                };
+                return updated;
+              });
+            }
           }
+        } else {
+          streamedText = typeof response === 'string' ? response : response?.message?.content || response?.text || '';
         }
-      } else {
-        streamedText = typeof response === 'string' ? response : response?.message?.content || response?.text || '';
+      } catch (streamErr) {
+        console.warn('Streaming failed, trying non-streaming Puter.js call:', streamErr);
+        streamFailed = true;
+      }
+
+      if (streamFailed || !streamedText) {
+        const nonStreamRes = await aiChat(chatMessages, { model: 'gpt-4o-mini' });
+        streamedText = typeof nonStreamRes === 'string'
+          ? nonStreamRes
+          : nonStreamRes?.message?.content || nonStreamRes?.text || '';
+        if (!streamedText) {
+          throw new Error('Empty response from Puter.js');
+        }
         setMessages(prev => {
           const updated = [...prev];
           updated[updated.length - 1] = {
             sender: 'assistant',
             contentType: 'text',
-            text: streamedText || 'I could not generate a response. Please try again.'
+            text: streamedText
           };
           return updated;
         });
       }
+      setAiMode('ai');
+      setFallbackReason('');
     } catch (err) {
-      console.warn('Puter.js chat unavailable, falling back to local matcher:', err);
+      console.error('ChatWidget Puter error:', err);
+      const reason = err?.message || (typeof err === 'string' ? err : 'Unavailable');
       setAiMode('fallback');
+      setFallbackReason(reason.slice(0, 40));
       const fallback = queryKnowledgeBase(text);
       setMessages(prev => {
         const updated = [...prev];
@@ -540,8 +562,10 @@ export default function ChatWidget() {
                 <h6 className="m-0" style={{ color: '#ffffff', fontWeight: '700', fontSize: '13px', whiteSpace: 'nowrap' }}>
                   Portfolio Assistant
                 </h6>
-                <span style={{ fontSize: '10px', color: '#00a3ff', whiteSpace: 'nowrap' }}>
-                  ⚡ Instant Zero-Friction Chat
+                <span style={{ fontSize: '10px', color: aiMode === 'ai' ? '#00a3ff' : '#f59e0b', whiteSpace: 'nowrap' }}>
+                  {aiMode === 'ai'
+                    ? '🤖 AI Mode (Puter.js)'
+                    : `⚡ Local Fallback${fallbackReason ? ` (${fallbackReason})` : ''}`}
                 </span>
               </div>
             </div>
