@@ -82,10 +82,13 @@ export default function ChatWidget() {
         contentType: 'skills',
         title: '🛠️ Technical Proficiencies',
         categories: [
-          { name: 'Frontend', items: s.frontend },
-          { name: 'Backend', items: s.backend },
-          { name: 'Databases & ORM', items: s.databases },
-          { name: 'Tools & Testing', items: s.tooling }
+          { name: 'Generative AI', items: s.generativeAI || [] },
+          { name: 'Backend & APIs', items: s.backendAndAPIs || [] },
+          { name: 'Languages', items: s.languages || [] },
+          { name: 'Frontend', items: s.frontend || [] },
+          { name: 'Databases', items: s.databases || [] },
+          { name: 'DevOps & Cloud', items: s.devopsAndCloud || [] },
+          { name: 'Testing & Tools', items: s.testingAndTools || [] }
         ]
       };
     }
