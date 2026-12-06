@@ -1,4 +1,7 @@
 import puter from '@heyputer/puter.js';
+import { getCachedResult, setCachedResult } from './aiCache.js';
+
+const PROJECT_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Pure JavaScript Recommendation Engine powered by Cosine Similarity & Vector Math.
@@ -260,6 +263,11 @@ export async function getAIProjectRecommendations(query = '', projects = [], lim
     return [];
   }
 
+  const cached = getCachedResult('project_match', trimmed);
+  if (cached) {
+    return cached.map(item => ({ ...item, fromCache: true }));
+  }
+
   const catalog = projects.map(p => ({
     id: p.id || p.name,
     title: p.title || p.name,
@@ -319,6 +327,7 @@ STRICT RULES:
       .filter(Boolean)
       .slice(0, limit);
 
+    setCachedResult('project_match', trimmed, validated, PROJECT_CACHE_TTL_MS);
     return validated;
   } catch (err) {
     console.error('AI project recommendation error:', err);
