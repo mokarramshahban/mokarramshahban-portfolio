@@ -119,6 +119,8 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
             style={{
               width: '100%',
               maxWidth: '280px',
+              aspectRatio: '1 / 1',
+              overflow: 'hidden',
               borderRadius: '20px',
               padding: '3px',
               background: 'var(--persona-gradient)',
@@ -133,8 +135,9 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                 style={{
                   position: 'absolute',
                   inset: '3px',
+                  width: 'calc(100% - 6px)',
+                  height: 'calc(100% - 6px)',
                   borderRadius: '17px',
-                  minHeight: '260px',
                   backgroundColor: '#0d121c',
                   zIndex: 1,
                 }}
@@ -148,6 +151,7 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
               style={{
                 borderRadius: '17px',
                 width: '100%',
+                height: '100%',
                 display: 'block',
                 objectFit: 'cover',
                 opacity: imgLoaded ? 1 : 0,
@@ -162,6 +166,7 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                 position: 'absolute',
                 bottom: '12px',
                 right: '12px',
+                zIndex: 2,
                 backgroundColor: 'rgba(10, 15, 24, 0.88)',
                 border: statusInfo.isOnline 
                   ? '1px solid rgba(16, 185, 129, 0.45)' 
