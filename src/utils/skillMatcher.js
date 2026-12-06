@@ -97,7 +97,7 @@ STRICT RULES:
       console.error('Puter AI error:', reason);
       return localFallbackAnalyze(jdText, skillsMatrix, reason);
     }
-    const response = await aiChat(prompt);
+    const response = await aiChat(prompt, { model: 'gpt-4o-mini' });
     const content =
       typeof response === 'string'
         ? response
