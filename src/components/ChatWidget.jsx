@@ -188,80 +188,47 @@ export default function ChatWidget() {
 
     try {
       const systemPrompt = `You are Mokarram Shahban's helpful portfolio assistant. Answer concisely and accurately using ONLY the portfolio data below. Do not invent facts.\n\n${formatKnowledgeBaseForAI(knowledgeBase)}`;
-      const history = messages
+      const historyText = messages
         .slice(-6)
         .filter(m => m.text)
-        .map(m => ({
-          role: m.sender === 'user' ? 'user' : 'assistant',
-          content: m.text
-        }));
+        .map(m => `${m.sender === 'user' ? 'User' : 'Assistant'}: ${m.text}`)
+        .join('\n');
 
-      const chatMessages = [
-        { role: 'system', content: systemPrompt },
-        ...history,
-        { role: 'user', content: text }
-      ];
+      const prompt = `${systemPrompt}\n\nCONVERSATION HISTORY:\n${historyText}\n\nUser: ${text}\nAssistant:`;
+      const response = await aiChat(prompt, { model: 'gpt-4o-mini' });
+      const replyText =
+        typeof response === 'string'
+          ? response
+          : response?.message?.content || response?.text || '';
 
-      let streamedText = '';
-      let streamFailed = false;
-      try {
-        const response = await aiChat(chatMessages, { model: 'gpt-4o-mini', stream: true });
-        if (response && typeof response[Symbol.asyncIterator] === 'function') {
-          for await (const part of response) {
-            if (part?.type === 'error') {
-              throw new Error(part.message || 'Stream error');
-            }
-            const chunk = part?.text || part?.message?.content || '';
-            if (chunk) {
-              streamedText += chunk;
-              setMessages(prev => {
-                const updated = [...prev];
-                updated[updated.length - 1] = {
-                  sender: 'assistant',
-                  contentType: 'text',
-                  text: streamedText
-                };
-                return updated;
-              });
-            }
-          }
-        } else {
-          streamedText = typeof response === 'string' ? response : response?.message?.content || response?.text || '';
-        }
-      } catch (streamErr) {
-        console.warn('Streaming failed, trying non-streaming Puter.js call:', streamErr);
-        streamFailed = true;
+      if (!replyText) {
+        throw new Error('Empty response from Puter.js');
       }
 
-      if (streamFailed || !streamedText) {
-        const nonStreamRes = await aiChat(chatMessages, { model: 'gpt-4o-mini' });
-        streamedText = typeof nonStreamRes === 'string'
-          ? nonStreamRes
-          : nonStreamRes?.message?.content || nonStreamRes?.text || '';
-        if (!streamedText) {
-          throw new Error('Empty response from Puter.js');
-        }
-        setMessages(prev => {
-          const updated = [...prev];
-          updated[updated.length - 1] = {
-            sender: 'assistant',
-            contentType: 'text',
-            text: streamedText
-          };
-          return updated;
-        });
-      }
+      setMessages(prev => {
+        const updated = [...prev];
+        updated[updated.length - 1] = {
+          sender: 'assistant',
+          contentType: 'text',
+          text: replyText
+        };
+        return updated;
+      });
       setAiMode('ai');
       setFallbackReason('');
     } catch (err) {
       console.error('ChatWidget Puter error:', err);
-      const reason = err?.message || (typeof err === 'string' ? err : 'Unavailable');
+      const reason = err?.message || (typeof err === 'string' ? err : JSON.stringify(err)) || 'Unavailable';
       setAiMode('fallback');
       setFallbackReason(reason.slice(0, 40));
       const fallback = queryKnowledgeBase(text);
       setMessages(prev => {
         const updated = [...prev];
-        updated[updated.length - 1] = { sender: 'assistant', ...fallback };
+        updated[updated.length - 1] = {
+          sender: 'assistant',
+          ...fallback,
+          text: `${fallback.text || ''}\n\n[Puter.js error: ${reason}]`.trim()
+        };
         return updated;
       });
     } finally {
