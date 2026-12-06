@@ -3,90 +3,22 @@ import RecruiterSkillMatcher from './RecruiterSkillMatcher.jsx';
 
 export default function AboutSection({ activeTab, setActiveTab }) {
   const skills = [
-    { 
-      name: 'React.js', 
-      level: 'Expert', 
-      val: '95', 
-      color: '#61DAFB',
-      icon: <i className="fa-brands fa-react" style={{ fontSize: '32px', color: '#61DAFB' }}></i> 
-    },
-    { 
-      name: 'Next.js', 
-      level: 'Expert', 
-      val: '92', 
-      color: '#ffffff',
-      icon: <svg width="32" height="32" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="90" r="90" fill="white"/><path d="M149.508 157.52L69.143 54H54V125.97H66.8136V69.2155L138.564 162.247C142.441 162.247 146.096 159.26 149.508 157.52Z" fill="black"/><rect x="115" y="54" width="13" height="72" fill="black"/></svg> 
-    },
-    { 
-      name: 'Node.js', 
-      level: 'Advanced', 
-      val: '90', 
-      color: '#68A063',
-      icon: <i className="fa-brands fa-node-js" style={{ fontSize: '32px', color: '#68A063' }}></i> 
-    },
-    { 
-      name: 'TypeScript', 
-      level: 'Advanced', 
-      val: '88', 
-      color: '#3178C6',
-      icon: <svg width="30" height="30" viewBox="0 0 24 24" fill="#3178C6"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0H1.125zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-1.194-.48 5.72 5.72 0 0 0-1.272-.143c-.63 0-1.1.128-1.41.383-.31.256-.465.617-.465 1.083 0 .341.096.619.288.835.192.215.467.4.825.555.358.155.795.31 1.311.465.733.22 1.341.465 1.824.735.483.27.864.606 1.143 1.008.279.402.419.912.419 1.53 0 .864-.249 1.57-.747 2.118-.498.548-1.18.932-2.046 1.152-.866.22-1.859.33-2.979.33a10.02 10.02 0 0 1-1.743-.15 7.74 7.74 0 0 1-1.635-.453v-2.58a7.04 7.04 0 0 0 1.545.642 6.06 6.06 0 0 0 1.83.255c.66 0 1.164-.135 1.512-.405.348-.27.522-.64.522-1.11 0-.348-.1-.632-.3-.852-.2-.22-.486-.412-.858-.577a15.82 15.82 0 0 0-1.392-.495c-.71-.233-1.3-.49-1.77-.772a3.84 3.84 0 0 1-1.122-1.028c-.27-.427-.405-.96-.405-1.6 0-.816.246-1.492.738-2.028.492-.536 1.157-.91 1.995-1.122.838-.212 1.782-.318 2.832-.318zM11.31 9.96v2.325H8.76v9.33H5.73v-9.33H3.18V9.96h8.13z"/></svg> 
-    },
-    { 
-      name: 'Python', 
-      level: 'Expert', 
-      val: '92', 
-      color: '#3776AB',
-      icon: <i className="fa-brands fa-python" style={{ fontSize: '32px', color: '#3776AB' }}></i> 
-    },
-    { 
-      name: 'FastAPI', 
-      level: 'Advanced', 
-      val: '86', 
-      color: '#009688',
-      icon: <svg width="30" height="30" viewBox="0 0 24 24" fill="#009688"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1 18.5l-2.5-6.5H7.5L13 3.5l-1 6.5h3.5L13 18.5z"/></svg> 
-    },
-    { 
-      name: 'MongoDB', 
-      level: 'Advanced', 
-      val: '88', 
-      color: '#47A248',
-      icon: <svg width="30" height="30" viewBox="0 0 24 24" fill="#47A248"><path d="M17.193 9.555c-1.264-4.802-4.426-7.854-5.048-8.435a.252.252 0 0 0-.345 0c-.622.58-3.784 3.633-5.048 8.435-1.455 5.529.585 10.25 4.965 13.385a.732.732 0 0 0 .867 0c4.38-3.135 6.42-7.856 4.965-13.385zM12 21.65c-.247-.184-3.568-2.732-4.148-7.65.654 1.258 2.008 2.05 3.548 2.05s2.894-.792 3.548-2.05c-.58 4.918-3.901 7.466-4.148 7.65z"/></svg> 
-    },
-    { 
-      name: 'PostgreSQL', 
-      level: 'Advanced', 
-      val: '90', 
-      color: '#4169E1',
-      icon: <svg width="30" height="30" viewBox="0 0 24 24" fill="#4169E1"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.82 8.78c-.06.72-.34 1.83-1.07 2.85-.92 1.28-2.3 2.1-3.66 2.37.14.49.27 1.05.35 1.63.1.72.07 1.48-.12 2.17-.18.66-.54 1.26-1.07 1.69-.53.43-1.2.69-1.92.74-.72.05-1.45-.1-2.07-.44-.62-.34-1.12-.85-1.45-1.47-.33-.62-.48-1.34-.43-2.06.05-.72.3-1.41.72-1.99.42-.58.99-1.02 1.65-1.27v-1.1c-.69.04-1.38.22-2.01.52-.63.3-1.19.72-1.64 1.24s-.78 1.13-.97 1.8c-.19.67-.23 1.38-.11 2.08.12.7.4 1.36.82 1.92.42.56.97 1 1.61 1.29.64.29 1.35.42 2.06.37.71-.05 1.4-.28 2-.67.6-.39 1.09-.92 1.43-1.55.34-.63.52-1.34.52-2.06 0-.66-.15-1.31-.43-1.91z"/></svg> 
-    },
-    { 
-      name: 'Tailwind CSS', 
-      level: 'Expert', 
-      val: '96', 
-      color: '#06B6D4',
-      icon: <i className="fa-brands fa-css3-alt" style={{ fontSize: '28px', color: '#06B6D4' }}></i> 
-    },
-    { 
-      name: 'Git / GitHub', 
-      level: 'Expert', 
-      val: '94', 
-      color: '#ffffff',
-      icon: <i className="fa-brands fa-github" style={{ fontSize: '28px', color: '#ffffff' }}></i> 
-    },
-    { 
-      name: 'REST & GraphQL APIs', 
-      level: 'Expert', 
-      val: '92', 
-      color: '#E10098',
-      icon: <i className="fa-regular fa-network-wired" style={{ fontSize: '26px', color: '#E10098' }}></i> 
-    },
-    { 
-      name: 'UI/UX Architecture', 
-      level: 'Advanced', 
-      val: '90', 
-      color: '#FFD700',
-      icon: <i className="fa-regular fa-object-group" style={{ fontSize: '26px', color: '#FFD700' }}></i> 
-    },
+    // Generative AI
+    { name: 'LLMs & RAG', level: 'Generative AI', val: '92', color: '#a855f7', icon: <i className="fa-solid fa-brain" style={{ fontSize: '28px', color: '#a855f7' }}></i> },
+    { name: 'LangChain & OpenAI API', level: 'Generative AI', val: '90', color: '#10b981', icon: <i className="fa-solid fa-robot" style={{ fontSize: '28px', color: '#10b981' }}></i> },
+    { name: 'pgvector & Semantic Search', level: 'Generative AI', val: '90', color: '#4169E1', icon: <i className="fa-solid fa-magnifying-glass-chart" style={{ fontSize: '28px', color: '#4169E1' }}></i> },
+    // Backend & APIs
+    { name: 'Python & FastAPI', level: 'Backend & APIs', val: '94', color: '#3776AB', icon: <i className="fa-brands fa-python" style={{ fontSize: '30px', color: '#3776AB' }}></i> },
+    { name: 'Java', level: 'Backend & APIs', val: '90', color: '#f89820', icon: <i className="fa-brands fa-java" style={{ fontSize: '30px', color: '#f89820' }}></i> },
+    { name: 'Node.js & Express.js', level: 'Backend & APIs', val: '90', color: '#68A063', icon: <i className="fa-brands fa-node-js" style={{ fontSize: '30px', color: '#68A063' }}></i> },
+    { name: 'Apache Kafka & REST APIs', level: 'Backend & APIs', val: '88', color: '#ffffff', icon: <i className="fa-solid fa-stream" style={{ fontSize: '26px', color: '#ffffff' }}></i> },
+    { name: 'Rust & Go', level: 'Languages', val: '85', color: '#dea584', icon: <i className="fa-brands fa-rust" style={{ fontSize: '30px', color: '#dea584' }}></i> },
+    // Databases & DevOps
+    { name: 'PostgreSQL & MongoDB', level: 'Databases', val: '90', color: '#47A248', icon: <i className="fa-solid fa-database" style={{ fontSize: '26px', color: '#47A248' }}></i> },
+    { name: 'Docker & CI/CD', level: 'DevOps & Cloud', val: '88', color: '#2496ED', icon: <i className="fa-brands fa-docker" style={{ fontSize: '28px', color: '#2496ED' }}></i> },
+    // Frontend & Testing
+    { name: 'React & TypeScript', level: 'Frontend', val: '92', color: '#61DAFB', icon: <i className="fa-brands fa-react" style={{ fontSize: '30px', color: '#61DAFB' }}></i> },
+    { name: 'Jest, Git & Postman', level: 'Testing & Tools', val: '90', color: '#ffffff', icon: <i className="fa-brands fa-github" style={{ fontSize: '28px', color: '#ffffff' }}></i> },
   ];
 
   const experienceItems = [
@@ -95,48 +27,60 @@ export default function AboutSection({ activeTab, setActiveTab }) {
       role: 'Software Developer',
       company: 'Vizva Consultancy Services',
       location: 'Gurugram, India',
-      date: 'July 2026 – Present',
+      date: 'Jul 2026 – Present',
       badgeColor: '#00a3ff',
       iconText: 'V',
       isCurrent: true,
-      tags: ['React.js', 'Next.js', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB'],
-      desc: 'Building scalable full-stack applications with React, Next.js, Node.js, Python, and FastAPI. Implementing AI integrations, automated data workflows, and optimizing PostgreSQL & MongoDB database queries.'
+      tags: ['Java', 'Python', 'FastAPI', 'Kafka', 'React', 'PostgreSQL (pgvector)', 'Docker', 'CI/CD'],
+      desc: 'Built an internal developer dashboard with Java, Python (FastAPI), Kafka and React to manage employee tasks and daily workflows. Developed a RAG-based pipeline for company document Q&A with PostgreSQL/pgvector and output checks. Maintain legacy Java applications, containerized Python services with Docker, and set up CI/CD pipelines. Best Performer of the Month, September 2026.'
     },
     {
       step: 'INTERNSHIP',
-      role: 'Full Stack Web Development Intern',
+      role: 'Full Stack Developer Intern',
       company: 'AOSC Technologies India Pvt. Ltd.',
       location: 'Amritsar, India',
-      date: 'Jan 2026 – June 2026',
+      date: 'Jan 2026 – Jun 2026',
       badgeColor: '#ea4335',
       iconText: 'A',
       isCurrent: false,
-      tags: ['React.js', 'TypeScript', 'Node.js', 'UI Architecture', 'Performance Optimization'],
-      desc: 'Engineered responsive interfaces and reusable type-safe React/TypeScript component libraries. Resolved database bottleneck queries and reduced initial page load speeds by 15%.'
+      tags: ['Node.js', 'Express.js', 'TypeScript', 'React.js', 'MongoDB', 'Jest'],
+      desc: 'Built REST APIs with Node.js, Express.js and TypeScript connected to React.js frontends and MongoDB. Refactored legacy server-side query logic, improving application load speed, and wrote unit and integration tests for API endpoints using Jest.'
     },
     {
       step: 'CO-FOUNDER',
-      role: 'Web Developer & Co-Founder',
-      company: 'MxNext.in',
+      role: 'Co-Founder & Freelance Web Developer',
+      company: 'MS.NEXT.IN',
       location: 'Amritsar, India',
       date: 'May 2023 – May 2024',
       badgeColor: '#06b6d4',
       iconText: 'M',
       isCurrent: false,
-      tags: ['Full-Stack Web', 'Agency Lead', 'UI/UX Audits', 'Client Management'],
-      desc: 'Co-founded web development agency delivering 5+ production sites for institutional clients including KCET and Sikh History Research Centre. Conducted audits boosting organic engagement.'
+      tags: ['Full-Stack Web', 'UI/UX', 'Client Delivery', 'Deployment'],
+      desc: 'Delivered 5+ paid, project-based websites for commercial and educational clients; handled requirements, UI/UX, development, deployment and handover.'
     },
     {
       step: 'TRAINEESHIP',
-      role: 'Trainee – Web Designing & Development',
+      role: 'Web Development Trainee',
       company: 'Green Apple Media Solution',
       location: 'Amritsar, India',
-      date: 'Sept 2023 – March 2024',
+      date: 'Sep 2023 – Mar 2024',
       badgeColor: '#47a248',
       iconText: 'G',
       isCurrent: false,
-      tags: ['HTML5', 'CSS3', 'JavaScript ES6+', 'Responsive Design', 'UI/UX Architecture'],
-      desc: 'Mastered web design fundamentals (HTML5, CSS3, JavaScript ES6+, UI/UX architecture) and built responsive web pages under senior software developer guidance.'
+      tags: ['Frontend', 'Backend', 'Java', 'Web Development'],
+      desc: 'Training in front-end and back-end web development, including Java, and built practice projects.'
+    },
+    {
+      step: 'FREELANCE',
+      role: 'Website Developer (Freelance)',
+      company: 'ARKD Enterprises',
+      location: 'India',
+      date: 'Aug 2023 – Nov 2023',
+      badgeColor: '#a855f7',
+      iconText: 'A',
+      isCurrent: false,
+      tags: ['JavaScript', 'HTML', 'CSS', 'WordPress', 'Custom CMS'],
+      desc: 'Built web apps and custom CMS solutions with JavaScript, HTML, CSS and WordPress.'
     }
   ];
 
@@ -178,11 +122,17 @@ export default function AboutSection({ activeTab, setActiveTab }) {
 
           <h1 style={{ fontSize: '28px', color: '#ffffff', fontWeight: '800', lineHeight: '1.3' }}>
             Hi, I'm <span style={{ color: '#00a3ff' }}>Mokarram Shahban</span> — <br />
-            a <span style={{ color: '#00a3ff' }}>Software Developer</span> & AI Enthusiast.
+            an <span style={{ color: '#00a3ff' }}>AI-Focused Software Engineer</span>.
           </h1>
 
           <p className="mt-3" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
-            Software Developer at <strong>Vizva Consultancy Services</strong> specializing in React, Next.js, Node.js, TypeScript, Python, and FastAPI. My track record spans full-stack engineering, co-founding a web agency, and performing official UI/UX audits for <strong>two Government of India departments</strong> (Jharkhand Transport & Legal Affairs).
+            I'm an AI-focused Software Engineer with experience across Python, Java, and Node.js. I build across the stack and am open to roles in AI/LLM engineering, forward-deployed and solutions engineering, Python backend, Java/SDE, Node.js backend, and full-stack development.
+          </p>
+          <p className="mt-2" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
+            Currently at <strong>Vizva Consultancy Services</strong> in Gurugram, I build RAG-based document Q&amp;A pipelines and internal tools with Python, FastAPI, and PostgreSQL (pgvector), work on a Java and Python platform using Apache Kafka, and maintain production Java applications.
+          </p>
+          <p className="mt-2" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
+            Earlier, I built REST APIs with Node.js, Express.js, TypeScript, and React during my internship at AOSC Technologies, and delivered 5+ paid client web projects as co-founder of MS.NEXT.IN.
           </p>
 
           {/* Hero Metadata Pills Box */}

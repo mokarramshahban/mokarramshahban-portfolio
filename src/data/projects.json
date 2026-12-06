@@ -1,19 +1,52 @@
 [
   {
+    "name": "Schedaro",
+    "repoUrl": "https://github.com/mokarramshahban/Schedaro",
+    "summary": "Multi-institution timetable platform with a React/TypeScript weekly calendar, FastAPI/SQLAlchemy/PostgreSQL backend, and Docker Compose setup.",
+    "highlight": "Automatic timetable generation using Google OR-Tools CP-SAT and a Rust (PyO3) scheduling engine, server-side conflict validation, RBAC with invitation-only admin onboarding, versioned drafts with review/publish, and PDF export.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Rust",
+      "Google OR-Tools",
+      "Docker"
+    ],
+    "language": "Python, TypeScript & Rust",
+    "lastUpdated": "2026-08-01T00:00:00Z"
+  },
+  {
     "name": "Appifyra",
     "repoUrl": "https://github.com/mokarramshahban/appifyra",
-    "summary": "A full-stack web application built with React 18 and Firebase, featuring user authentication, real-time data management, EmailJS contact integration, and a Node.js backend server.",
-    "highlight": "Architected full-stack Firebase integration with React Router for client-side routing, EmailJS for automated contact workflows, and a dedicated Node.js server deployed on Vercel.",
+    "liveUrl": "https://appifyra.vercel.app",
+    "summary": "Certificate issuing and verification platform for industrial training students, featuring a React (Vite) student portal and admin dashboard.",
+    "highlight": "Built with Node.js, Express.js, MongoDB, Firebase Auth, Helmet, and Nodemailer; deployed on Vercel.",
     "tags": [
-      "React.js",
-      "Firebase",
+      "React",
+      "Vite",
       "Node.js",
-      "EmailJS",
-      "React Router",
-      "Full Stack"
+      "Express.js",
+      "MongoDB",
+      "Firebase Auth"
     ],
-    "language": "React.js & Firebase",
+    "language": "React & Node.js",
     "lastUpdated": "2026-07-26T22:31:52Z"
+  },
+  {
+    "name": "FlixFusion",
+    "repoUrl": "https://github.com/mokarramshahban/FlixFusion",
+    "summary": "Netflix-style movie and streaming discovery app built with React 19, Redux Toolkit, Firebase, TMDB API, and OpenAI natural-language recommendations.",
+    "highlight": "Combines real-time TMDB API search and categories with OpenAI-powered natural-language movie recommendations and Firebase authentication.",
+    "tags": [
+      "React 19",
+      "Redux Toolkit",
+      "Firebase",
+      "TMDB API",
+      "OpenAI API"
+    ],
+    "language": "React 19",
+    "lastUpdated": "2026-04-30T00:00:00Z"
   },
   {
     "name": "mokarramshahban-portfolio",
@@ -62,21 +95,7 @@
     "language": "Node.js & Express",
     "lastUpdated": "2026-06-23T16:24:11Z"
   },
-  {
-    "name": "FlixFusion",
-    "repoUrl": "https://github.com/mokarramshahban/FlixFusion",
-    "summary": "An interactive streaming web application for discovering movies and trending shows with real-time TMDB API search and dynamic categories.",
-    "highlight": "Implemented async API fetching, custom hooks for movie carousels, and responsive video previews.",
-    "tags": [
-      "React.js",
-      "Redux",
-      "REST API",
-      "Tailwind CSS",
-      "Web App"
-    ],
-    "language": "React.js",
-    "lastUpdated": "2026-06-08T02:05:22Z"
-  },
+
   {
     "name": "Food-Delivery-App-UI-REACT.JS",
     "repoUrl": "https://github.com/mokarramshahban/Food-Delivery-App-UI-REACT.JS",

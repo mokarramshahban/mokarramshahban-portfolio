@@ -3,53 +3,29 @@ import React from 'react';
 export default function ServicesSection({ activeTab, setActiveTab }) {
   const services = [
     { 
-      title: 'Full Stack Web Development', 
-      icon: 'fa-regular fa-code', 
-      badge: 'FRONTEND & BACKEND',
-      color: '#00a3ff',
-      tags: ['React 19', 'Next.js', 'Node.js', 'Python', 'FastAPI', 'TypeScript', 'Tailwind CSS'],
-      desc: 'Building high-performance, responsive full-stack applications with modern React 19, server-rendered Next.js, and high-throughput Python/Node.js backends.' 
-    },
-    { 
-      title: 'AI Feature Integration & Automation', 
+      title: 'AI & RAG Applications', 
       icon: 'fa-regular fa-brain-circuit', 
-      badge: 'AI & LLM API',
+      badge: 'LLMS & PGVECTOR',
       color: '#ea4335',
-      tags: ['OpenAI API', 'LLM Workflows', 'Python', 'LangChain', 'Automated Processing'],
-      desc: 'Incorporating intelligent AI features, automated document & data pipelines, and custom LLM API integrations directly into web platforms.' 
+      tags: ['LLMs', 'RAG', 'LangChain', 'OpenAI API', 'Embeddings', 'Semantic Search', 'pgvector'],
+      desc: 'Building RAG-based document Q&A pipelines with ingestion, embeddings, semantic search using Python and PostgreSQL (pgvector), and output checks to reduce unsupported AI answers.' 
     },
     { 
-      title: 'API & Database Architecture', 
+      title: 'Backend APIs & Distributed Systems', 
       icon: 'fa-regular fa-server', 
-      badge: 'SCALABLE BACKEND',
+      badge: 'PYTHON, JAVA & NODE.JS',
       color: '#06b6d4',
-      tags: ['REST APIs', 'PostgreSQL', 'MongoDB', 'FastAPI', 'Mongoose', 'Prisma ORM'],
-      desc: 'Designing high-speed, secure REST APIs and normalized SQL & NoSQL database schemas built for reliability, scale, and low latency query execution.' 
+      tags: ['FastAPI', 'Java', 'Node.js', 'Express.js', 'Apache Kafka', 'PostgreSQL', 'MongoDB', 'Docker'],
+      desc: 'Designing and maintaining REST APIs, event-driven services with Apache Kafka, SQL/NoSQL database schemas, RBAC, and containerized Python/Java services with Docker and CI/CD.' 
     },
     { 
-      title: 'UI/UX Audits & Usability Enhancement', 
-      icon: 'fa-regular fa-landmark', 
-      badge: 'GOVT AUDITED',
-      color: '#ffd700',
-      tags: ['Jharkhand Transport', 'Legal Affairs Dept', 'Accessibility', 'Figma', 'UI Audits'],
-      desc: 'Comprehensive UI/UX usability audits, WCAG accessibility compliance, and user workflow optimizations tested directly for Government of India departments.' 
-    },
-    { 
-      title: 'Institutional Portals & Event Platforms', 
-      icon: 'fa-regular fa-building-columns', 
-      badge: '1,000+ USERS',
-      color: '#00e676',
-      tags: ['Luma API', 'Event Registration', 'Role Auth', 'Student Portals', 'Admin Dashboards'],
-      desc: 'Digitizing complex institutional workflows, multi-tier user role authentication, Luma API integration, and event registration portals for 1,000+ participants.' 
-    },
-    { 
-      title: 'Performance & Speed Optimization', 
-      icon: 'fa-regular fa-gauge-high', 
-      badge: '15% – 40% FASTER',
-      color: '#a855f7',
-      tags: ['Code Refactoring', 'SEO Optimization', 'Core Web Vitals', 'Vite', 'Lighthouse 95+'],
-      desc: 'Profiling bottlenecks, refactoring legacy components, optimizing bundle sizes, and elevating Core Web Vitals to improve overall page load speeds by 15% – 40%.' 
-    },
+      title: 'Full-Stack Web Development', 
+      icon: 'fa-regular fa-code', 
+      badge: 'END-TO-END DELIVERY',
+      color: '#00a3ff',
+      tags: ['React', 'TypeScript', 'Redux Toolkit', 'Vite', 'Tailwind CSS', 'Firebase Auth'],
+      desc: 'Building responsive full-stack web applications and internal developer dashboards with React, TypeScript, and modern backend APIs, tested with Jest.' 
+    }
   ];
 
   const workflowSteps = [

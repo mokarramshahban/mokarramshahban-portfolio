@@ -57,6 +57,16 @@ export default function ContactSection({ activeTab }) {
       badge: 'PRIMARY CONTACT'
     },
     {
+      title: 'Phone',
+      value: '+91 9263325669',
+      icon: 'fa-regular fa-phone',
+      link: 'tel:+919263325669',
+      btnText: 'Call +91 9263325669',
+      color: '#00e676',
+      glowRgb: '0, 230, 118',
+      badge: 'PHONE'
+    },
+    {
       title: 'LinkedIn Network',
       value: 'linkedin.com/in/mokarram-shahban',
       icon: 'fa-brands fa-linkedin-in',
@@ -71,7 +81,7 @@ export default function ContactSection({ activeTab }) {
       value: 'github.com/mokarramshahban',
       icon: 'fa-brands fa-github',
       link: 'https://github.com/mokarramshahban',
-      btnText: 'Explore 29+ Repos',
+      btnText: 'Explore GitHub',
       color: '#ffffff',
       glowRgb: '255, 255, 255',
       badge: 'OPEN SOURCE'
