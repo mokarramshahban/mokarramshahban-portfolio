@@ -1,3 +1,5 @@
+import puter from '@heyputer/puter.js';
+
 /**
  * Pure JavaScript Recommendation Engine powered by Cosine Similarity & Vector Math.
  * Operates 100% locally in the browser with zero third-party APIs or backend dependencies.
@@ -211,4 +213,115 @@ export function buildUserInterestVector(viewedProjectIds = [], clickedTags = [],
   });
 
   return interestVector;
+}
+
+
+/**
+ * Local keyword fallback for AI project recommendations.
+ */
+function localKeywordProjectMatch(query = '', projects = [], limit = 3) {
+  const tokens = String(query)
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(t => t.length > 1);
+
+  const scored = projects.map(proj => {
+    const haystack = [
+      proj.title || proj.name,
+      proj.description || proj.summary,
+      ...(proj.tags || [])
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+    const hits = tokens.filter(t => haystack.includes(t)).length;
+    const score = tokens.length > 0 ? Math.min(0.95, hits / tokens.length) : 0.5;
+    return {
+      ...proj,
+      similarityScore: score,
+      aiReason: hits > 0 ? `Matches ${hits} keyword(s) from your query.` : 'Relevant full-stack project from portfolio.'
+    };
+  });
+
+  return scored
+    .filter(p => p.similarityScore > 0)
+    .sort((a, b) => b.similarityScore - a.similarityScore)
+    .slice(0, limit);
+}
+
+/**
+ * Opt-in Puter.js AI semantic project recommendations.
+ * Never auto-triggered; only called on explicit user button click.
+ */
+export async function getAIProjectRecommendations(query = '', projects = [], limit = 3) {
+  const trimmed = String(query || '').trim();
+  if (!trimmed || !Array.isArray(projects) || projects.length === 0) {
+    return [];
+  }
+
+  const catalog = projects.map(p => ({
+    id: p.id || p.name,
+    title: p.title || p.name,
+    tags: p.tags || [],
+    description: (p.description || p.summary || '').slice(0, 160)
+  }));
+
+  const prompt = `You are a technical portfolio assistant. Match the visitor's query to the best ${limit} projects from the catalog below.
+
+VISITOR QUERY:
+${trimmed}
+
+PROJECT CATALOG:
+${JSON.stringify(catalog, null, 2)}
+
+STRICT RULES:
+1. Only return projects that genuinely match the query's tech stack or domain.
+2. If NO projects in the catalog match the query (for example, "PHP" when no project uses PHP), return { "recommendations": [] }. Never pad with unrelated projects or inflate scores.
+3. Return ONLY valid JSON (no markdown) with this exact structure:
+{
+  "recommendations": [
+    { "id": "<exact id from catalog>", "score": <number 0-100>, "aiReason": "<1 concise sentence explaining why it fits>" }
+  ]
+}`;
+
+  try {
+    const aiChat = puter?.ai?.chat || (typeof window !== 'undefined' ? window.puter?.ai?.chat : null);
+    if (!aiChat) {
+      return localKeywordProjectMatch(trimmed, projects, limit);
+    }
+
+    const response = await aiChat(prompt, { model: 'gpt-4o-mini' });
+    const rawText =
+      typeof response === 'string'
+        ? response
+        : response?.message?.content || response?.text || '';
+
+    const cleaned = rawText
+      .trim()
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+
+    const parsed = JSON.parse(cleaned);
+    const items = Array.isArray(parsed?.recommendations) ? parsed.recommendations : [];
+
+    const validated = items
+      .map(item => {
+        const proj = projects.find(p => (p.id || p.name) === item.id || (p.title || p.name) === item.id);
+        if (!proj) return null;
+        return {
+          ...proj,
+          similarityScore: typeof item.score === 'number' ? Math.max(0, Math.min(100, item.score)) / 100 : 0.8,
+          aiReason: item.aiReason || 'Recommended based on your query.'
+        };
+      })
+      .filter(Boolean)
+      .slice(0, limit);
+
+    return validated;
+  } catch (err) {
+    console.error('AI project recommendation error:', err);
+    return localKeywordProjectMatch(trimmed, projects, limit);
+  }
 }

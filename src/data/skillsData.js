@@ -5,7 +5,7 @@
 export const candidateProfileSummary = {
   name: 'Mokarram Shahban',
   role: 'AI-Focused Software Engineer',
-  location: 'Gurugram, India',
+  location: 'India',
   summary:
     'AI-focused Software Engineer with experience across Python, Java, and Node.js. Builds RAG-based document Q&A and internal tools with Python, FastAPI, and PostgreSQL (pgvector); works on a Java and Python platform that uses Apache Kafka; maintains production Java applications. Earlier built REST APIs with Node.js and React and delivered 5+ client web projects as co-founder of a freelance agency.',
   skills: {

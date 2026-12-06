@@ -26,7 +26,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
       step: 'CURRENT ROLE',
       role: 'Software Developer',
       company: 'Vizva Consultancy Services',
-      location: 'Gurugram, India',
+      location: 'India',
       date: 'Jul 2026 – Present',
       badgeColor: '#00a3ff',
       iconText: 'V',
@@ -38,7 +38,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
       step: 'INTERNSHIP',
       role: 'Full Stack Developer Intern',
       company: 'AOSC Technologies India Pvt. Ltd.',
-      location: 'Amritsar, India',
+      location: 'India',
       date: 'Jan 2026 – Jun 2026',
       badgeColor: '#ea4335',
       iconText: 'A',
@@ -50,7 +50,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
       step: 'CO-FOUNDER',
       role: 'Co-Founder & Freelance Web Developer',
       company: 'MS.NEXT.IN',
-      location: 'Amritsar, India',
+      location: 'India',
       date: 'May 2023 – May 2024',
       badgeColor: '#06b6d4',
       iconText: 'M',
@@ -62,7 +62,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
       step: 'TRAINEESHIP',
       role: 'Web Development Trainee',
       company: 'Green Apple Media Solution',
-      location: 'Amritsar, India',
+      location: 'India',
       date: 'Sep 2023 – Mar 2024',
       badgeColor: '#47a248',
       iconText: 'G',
@@ -129,7 +129,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
             I'm an AI-focused Software Engineer with experience across Python, Java, and Node.js. I build across the stack and am open to roles in AI/LLM engineering, forward-deployed and solutions engineering, Python backend, Java/SDE, Node.js backend, and full-stack development.
           </p>
           <p className="mt-2" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
-            Currently at <strong>Vizva Consultancy Services</strong> in Gurugram, I build RAG-based document Q&amp;A pipelines and internal tools with Python, FastAPI, and PostgreSQL (pgvector), work on a Java and Python platform using Apache Kafka, and maintain production Java applications.
+            Currently at <strong>Vizva Consultancy Services</strong>, I build RAG-based document Q&amp;A pipelines and internal tools with Python, FastAPI, and PostgreSQL (pgvector), work on a Java and Python platform using Apache Kafka, and maintain production Java applications.
           </p>
           <p className="mt-2" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
             Earlier, I built REST APIs with Node.js, Express.js, TypeScript, and React during my internship at AOSC Technologies, and delivered 5+ paid client web projects as co-founder of MS.NEXT.IN.
@@ -146,7 +146,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
             }}
           >
             <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              📍 Gurugram, India
+              📍 India
             </span>
             <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               🎓 B.Tech CSE (2022 – 2026)
@@ -404,7 +404,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                     B.Tech in Computer Science & Engineering
                   </h3>
                   <span style={{ color: '#00a3ff', fontSize: '14px', fontWeight: '600' }}>
-                    Khalsa College of Engineering & Technology, Amritsar
+                    Khalsa College of Engineering & Technology, India
                   </span>
                 </div>
               </div>

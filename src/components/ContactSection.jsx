@@ -57,16 +57,6 @@ export default function ContactSection({ activeTab }) {
       badge: 'PRIMARY CONTACT'
     },
     {
-      title: 'Phone',
-      value: '+91 9263325669',
-      icon: 'fa-regular fa-phone',
-      link: 'tel:+919263325669',
-      btnText: 'Call +91 9263325669',
-      color: '#00e676',
-      glowRgb: '0, 230, 118',
-      badge: 'PHONE'
-    },
-    {
       title: 'LinkedIn Network',
       value: 'linkedin.com/in/mokarram-shahban',
       icon: 'fa-brands fa-linkedin-in',
@@ -98,10 +88,10 @@ export default function ContactSection({ activeTab }) {
     },
     {
       title: 'Location & Base',
-      value: 'Gurugram, Haryana, India',
+      value: 'India',
       icon: 'fa-regular fa-location-dot',
-      link: 'https://maps.google.com/?q=Gurugram,India',
-      btnText: 'Gurugram / Delhi NCR',
+      link: 'https://maps.google.com/?q=India',
+      btnText: 'India',
       color: '#00e676',
       glowRgb: '0, 230, 118',
       badge: 'LOCATION'
@@ -142,7 +132,7 @@ export default function ContactSection({ activeTab }) {
           {/* Quick Contact Specs Strip */}
           <div className="d-flex flex-wrap align-items-center mt-4 p-3" style={{ gap: '10px', backgroundColor: 'rgba(255, 255, 255, 0.02)', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
             <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              📍 Gurugram, NCR, India
+              📍 India
             </span>
             <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               ⚡ 100% Response Rate • Under 24h
