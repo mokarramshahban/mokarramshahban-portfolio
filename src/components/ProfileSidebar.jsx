@@ -67,6 +67,7 @@ function getISTStatus() {
 
 export default function ProfileSidebar({ setActiveTab, activeTab }) {
   const [copied, setCopied] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const [statusInfo, setStatusInfo] = useState(() => getISTStatus());
   const { themeConfig, persona } = usePersonalization();
 
@@ -118,15 +119,29 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
               transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
             }}
           >
+            {!imgLoaded && (
+              <div
+                className="skeleton"
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  inset: '3px',
+                  borderRadius: '17px',
+                  minHeight: '260px',
+                }}
+              />
+            )}
             <img 
               src="assets/images/banner/ms-profile-dark.jpg" 
-              alt="Mokarram Shahban Profile" 
+              alt="Mokarram Shahban Profile"
+              onLoad={() => setImgLoaded(true)}
               style={{
                 borderRadius: '17px',
                 width: '100%',
                 display: 'block',
                 objectFit: 'cover',
-                transition: 'transform 0.5s ease',
+                opacity: imgLoaded ? 1 : 0,
+                transition: 'opacity 0.35s ease, transform 0.5s ease',
               }}
             />
 

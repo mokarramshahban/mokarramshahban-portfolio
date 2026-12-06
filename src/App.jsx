@@ -1,16 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import ProfileSidebar from './components/ProfileSidebar';
-import HomeSection from './components/HomeSection';
-import AboutSection from './components/AboutSection';
-import ProjectsSection from './components/ProjectsSection';
-import ServicesSection from './components/ServicesSection';
-import ContactSection from './components/ContactSection';
+import PageSkeleton from './components/PageSkeleton';
 import Modals from './components/Modals';
 import ChatWidget from './components/ChatWidget';
 import { PersonalizationProvider } from './context/PersonalizationContext';
 import PersonalizationBadge from './components/PersonalizationBadge';
+
+const HomeSection = lazy(() => import('./components/HomeSection'));
+const AboutSection = lazy(() => import('./components/AboutSection'));
+const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
+const ServicesSection = lazy(() => import('./components/ServicesSection'));
+const ContactSection = lazy(() => import('./components/ContactSection'));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -41,11 +43,13 @@ export default function App() {
 
                   {/* Right Tab Content Container */}
                   <div className="col-xl-8 tab-content">
-                    <HomeSection activeTab={activeTab} setActiveTab={setActiveTab} />
-                    <AboutSection activeTab={activeTab} setActiveTab={setActiveTab} />
-                    <ProjectsSection activeTab={activeTab} />
-                    <ServicesSection activeTab={activeTab} />
-                    <ContactSection activeTab={activeTab} />
+                    <Suspense fallback={<PageSkeleton variant={activeTab} />}>
+                      {activeTab === 'home' && <HomeSection activeTab={activeTab} setActiveTab={setActiveTab} />}
+                      {activeTab === 'profile' && <AboutSection activeTab={activeTab} setActiveTab={setActiveTab} />}
+                      {activeTab === 'projects' && <ProjectsSection activeTab={activeTab} />}
+                      {activeTab === 'service' && <ServicesSection activeTab={activeTab} setActiveTab={setActiveTab} />}
+                      {activeTab === 'contact' && <ContactSection activeTab={activeTab} />}
+                    </Suspense>
                   </div>
                 </div>
               </div>
