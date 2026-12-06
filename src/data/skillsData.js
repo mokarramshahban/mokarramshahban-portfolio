@@ -2,6 +2,33 @@
  * Comprehensive Technical Skill Matrix & Synonym Map for Job Description Matching Engine
  */
 
+export const candidateProfileSummary = {
+  name: 'Mokarram Shahban',
+  role: 'AI-Focused Software Engineer',
+  location: 'Gurugram, India',
+  summary:
+    'AI-focused Software Engineer with experience across Python, Java, and Node.js. Builds RAG-based document Q&A and internal tools with Python, FastAPI, and PostgreSQL (pgvector); works on a Java and Python platform that uses Apache Kafka; maintains production Java applications. Earlier built REST APIs with Node.js and React and delivered 5+ client web projects as co-founder of a freelance agency.',
+  skills: {
+    languages: ['Python', 'Java', 'Go (Golang)', 'Rust', 'JavaScript (ES6+)', 'TypeScript', 'SQL', 'HTML5', 'CSS3'],
+    generativeAI: ['LLMs', 'RAG', 'LangChain', 'OpenAI API', 'Prompt Engineering', 'Embeddings', 'Semantic Search', 'pgvector'],
+    backendAndAPIs: ['FastAPI', 'Node.js', 'Express.js', 'Apache Kafka', 'REST APIs', 'SQLAlchemy', 'Alembic', 'Firebase Authentication', 'RBAC', 'Google OR-Tools'],
+    frontend: ['React', 'Redux Toolkit', 'Vite', 'Tailwind CSS', 'Responsive Design'],
+    databases: ['PostgreSQL', 'MongoDB'],
+    devopsAndCloud: ['Docker', 'Docker Compose', 'CI/CD', 'AWS', 'Vercel', 'Git', 'GitHub', 'Linux'],
+    testingAndTools: ['Jest', 'Postman', 'Jira', 'Agile/Scrum', 'AI-assisted development (Cursor, Claude Code, GitHub Copilot)']
+  },
+  experienceHighlights: [
+    'Software Developer at Vizva Consultancy Services (Jul 2026 – Present): Internal developer dashboard (Java, Python/FastAPI, Kafka, React); RAG-based document Q&A pipeline with Python & PostgreSQL/pgvector; output checks; legacy Java maintenance; Docker & CI/CD; Best Performer of the Month (Sep 2026).',
+    'Full Stack Developer Intern at AOSC Technologies India Pvt. Ltd. (Jan 2026 – Jun 2026): REST APIs with Node.js, Express.js, TypeScript, React.js, MongoDB; query refactoring; Jest unit/integration tests.',
+    'Co-Founder & Freelance Web Developer at MS.NEXT.IN (May 2023 – May 2024): Delivered 5+ paid client websites end-to-end.'
+  ],
+  keyProjects: [
+    'Schedaro (2026): Multi-institution timetable platform with React/TypeScript, FastAPI, SQLAlchemy, PostgreSQL, Docker Compose, Google OR-Tools CP-SAT, and Rust (PyO3) scheduling engine.',
+    'Appifyra (2026): Certificate issuing/verification platform with React (Vite), Node/Express, MongoDB, Firebase Auth, Helmet, Nodemailer, deployed on Vercel.',
+    'FlixFusion (Mar–Apr 2026): Netflix-style app with React 19, Redux Toolkit, Firebase, TMDB API, and OpenAI natural-language recommendations.'
+  ]
+};
+
 export const skillsMatrix = [
   // --- FRONTEND ---
   {

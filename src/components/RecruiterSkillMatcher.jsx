@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { skillsMatrix, sampleJobDescriptions } from '../data/skillsData.js';
-import { analyzeJobDescription } from '../utils/skillMatcher.js';
+import { analyzeJobDescriptionWithAI } from '../utils/skillMatcher.js';
 import projectsData from '../data/projects.js';
 
 /**
@@ -10,17 +10,22 @@ import projectsData from '../data/projects.js';
 export default function RecruiterSkillMatcher() {
   const [jdText, setJdText] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [error, setError] = useState(null);
   const [matchResult, setMatchResult] = useState(null);
 
-  const handleAnalyze = (textToAnalyze = jdText) => {
+  const handleAnalyze = async (textToAnalyze = jdText) => {
     if (!textToAnalyze || textToAnalyze.trim().length === 0) return;
 
     setIsAnalyzing(true);
-    setTimeout(() => {
-      const result = analyzeJobDescription(textToAnalyze, skillsMatrix);
+    setError(null);
+    try {
+      const result = await analyzeJobDescriptionWithAI(textToAnalyze, skillsMatrix);
       setMatchResult(result);
+    } catch (err) {
+      setError('Unable to complete AI analysis. Please try again.');
+    } finally {
       setIsAnalyzing(false);
-    }, 150);
+    }
   };
 
   const handleSampleClick = (sampleText) => {
@@ -186,7 +191,7 @@ export default function RecruiterSkillMatcher() {
         >
           {isAnalyzing ? (
             <>
-              <i className="fa-solid fa-spinner fa-spin"></i> Parsing Tokens...
+              <i className="fa-solid fa-spinner fa-spin"></i> Analyzing with Puter.js AI...
             </>
           ) : (
             <>
@@ -197,9 +202,15 @@ export default function RecruiterSkillMatcher() {
         </button>
 
         <span style={{ fontSize: '12px', color: '#606878', whiteSpace: 'nowrap' }}>
-          ⚡ Tokenization & matching computed 100% in-browser
+          🤖 Semantic AI matching powered by Puter.js
         </span>
       </div>
+
+      {error && (
+        <div className="p-3 mb-3 rounded-3" style={{ backgroundColor: 'rgba(234, 67, 53, 0.12)', border: '1px solid rgba(234, 67, 53, 0.35)', color: '#ff8a80', fontSize: '13px' }}>
+          {error}
+        </div>
+      )}
 
       {/* Match Result Display Panel */}
       {matchResult && (
@@ -207,8 +218,8 @@ export default function RecruiterSkillMatcher() {
           className="p-4 rounded-4 position-relative overflow-hidden"
           style={{
             backgroundColor: '#0d121c',
-            border: `1px solid ${matchResult.matchScore >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'rgba(0, 163, 255, 0.35)'}`,
-            boxShadow: `0 0 28px ${matchResult.matchScore >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'rgba(0, 163, 255, 0.12)'}`
+            border: `1px solid ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'rgba(0, 163, 255, 0.35)'}`,
+            boxShadow: `0 0 28px ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'rgba(0, 163, 255, 0.12)'}`
           }}
         >
           <div className="row g-4 align-items-center">
@@ -222,13 +233,13 @@ export default function RecruiterSkillMatcher() {
                     width: '94px',
                     height: '94px',
                     borderRadius: '50%',
-                    backgroundColor: matchResult.matchScore >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'rgba(0, 163, 255, 0.12)',
-                    border: `3px solid ${matchResult.matchScore >= 80 ? '#00e676' : '#00a3ff'}`,
-                    boxShadow: `0 0 24px ${matchResult.matchScore >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'rgba(0, 163, 255, 0.35)'}`
+                    backgroundColor: matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'rgba(0, 163, 255, 0.12)',
+                    border: `3px solid ${matchResult.score >= 80 ? '#00e676' : '#00a3ff'}`,
+                    boxShadow: `0 0 24px ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'rgba(0, 163, 255, 0.35)'}`
                   }}
                 >
-                  <span style={{ fontSize: '26px', fontWeight: '900', color: matchResult.matchScore >= 80 ? '#00e676' : '#00a3ff' }}>
-                    {matchResult.matchScore}%
+                  <span style={{ fontSize: '26px', fontWeight: '900', color: matchResult.score >= 80 ? '#00e676' : '#00a3ff' }}>
+                    {matchResult.score}%
                   </span>
                 </div>
                 <h5 style={{ color: '#ffffff', fontSize: '16px', fontWeight: '800', margin: '4px 0 2px 0' }}>
@@ -243,7 +254,7 @@ export default function RecruiterSkillMatcher() {
             {/* Summary & Skills Breakdown Column */}
             <div className="col-lg-8 col-12">
               <p style={{ color: '#d0d8e8', fontSize: '14px', lineHeight: '1.6', fontWeight: '600', marginBottom: '14px' }}>
-                {matchResult.summaryText}
+                {matchResult.summary}
               </p>
 
               {/* Matched Skills Glass Pills */}
@@ -252,9 +263,9 @@ export default function RecruiterSkillMatcher() {
                   ✅ Matched Candidate Skills ({matchResult.matchedSkills.length})
                 </span>
                 <div className="d-flex flex-wrap gap-2">
-                  {matchResult.matchedSkills.map((skill) => (
+                  {matchResult.matchedSkills.map((skill, sIdx) => (
                     <span
-                      key={skill.id}
+                      key={sIdx}
                       style={{
                         fontSize: '11.5px',
                         color: '#00e676',
@@ -269,7 +280,7 @@ export default function RecruiterSkillMatcher() {
                       }}
                     >
                       <span>🟢</span>
-                      <span>{skill.name}</span>
+                      <span>{typeof skill === 'string' ? skill : skill.name}</span>
                     </span>
                   ))}
                 </div>
