@@ -199,12 +199,12 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                   letterSpacing: '0.2px',
                 }}
               >
-                Software Developer
+                Software Developer • AI & Full-Stack
               </span>
             </div>
 
             <p style={{ fontSize: '13px', color: '#a0a8c0', lineHeight: '1.5', marginBottom: '16px', padding: '0 4px' }}>
-              Building high-performance, AI-integrated & scalable web applications. Experienced with Govt audits & React/Next.js architectures.
+              AI-focused software engineer building across the stack with Python, Java, Node.js, and React.
             </p>
 
             {/* Bento Quick Stats Row */}
@@ -217,8 +217,8 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                   borderRadius: '14px',
                 }}
               >
-                <div style={{ fontSize: '16px', fontWeight: '800', color: '#ffffff' }}>29+</div>
-                <div style={{ fontSize: '10.5px', color: '#8a95b0', fontWeight: '600' }}>Projects</div>
+                <div style={{ fontSize: '16px', fontWeight: '800', color: '#ffffff' }}>5+</div>
+                <div style={{ fontSize: '10.5px', color: '#8a95b0', fontWeight: '600' }}>Client Projects</div>
               </div>
               <div 
                 className="flex-grow-1 p-2 text-center"
@@ -228,8 +228,8 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                   borderRadius: '14px',
                 }}
               >
-                <div style={{ fontSize: '16px', fontWeight: '800', color: 'var(--persona-accent)' }}>2+</div>
-                <div style={{ fontSize: '10.5px', color: '#8a95b0', fontWeight: '600' }}>Govt Audits</div>
+                <div style={{ fontSize: '16px', fontWeight: '800', color: 'var(--persona-accent)' }}>2</div>
+                <div style={{ fontSize: '10.5px', color: '#8a95b0', fontWeight: '600' }}>Govt UX Audits</div>
               </div>
               <div 
                 className="flex-grow-1 p-2 text-center"
@@ -239,8 +239,8 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                   borderRadius: '14px',
                 }}
               >
-                <div style={{ fontSize: '16px', fontWeight: '800', color: '#10b981' }}>1.2k+</div>
-                <div style={{ fontSize: '10.5px', color: '#8a95b0', fontWeight: '600' }}>Fest Attendees</div>
+                <div style={{ fontSize: '16px', fontWeight: '800', color: '#10b981' }}>Sep '26</div>
+                <div style={{ fontSize: '10.5px', color: '#8a95b0', fontWeight: '600' }}>Best Performer</div>
               </div>
             </div>
 

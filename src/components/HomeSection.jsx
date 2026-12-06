@@ -4,77 +4,86 @@ import AIFeaturesSection from './AIFeaturesSection.jsx';
 export default function HomeSection({ activeTab, setActiveTab }) {
   const experienceItems = [
     { 
-      date: 'July 2026 – Present', 
+      date: 'Jul 2026 – Present', 
       company: 'Vizva Consultancy Services', 
       role: 'Software Developer', 
-      desc: 'Building scalable full-stack web apps, REST APIs & AI integrations.',
+      desc: 'Built an internal developer dashboard (Java, Python/FastAPI, Kafka, React) and a RAG-based document Q&A pipeline with pgvector. Best Performer of the Month, Sep 2026.',
       badgeColor: '#00a3ff',
       isCurrent: true 
     },
     { 
-      date: 'Jan 2026 – June 2026', 
-      company: 'AOSC Technologies India', 
-      role: 'Full Stack Web Dev Intern', 
-      desc: 'Full-stack engineering with React, Node.js & database schema design.',
+      date: 'Jan 2026 – Jun 2026', 
+      company: 'AOSC Technologies India Pvt. Ltd.', 
+      role: 'Full Stack Developer Intern', 
+      desc: 'Built REST APIs with Node.js, Express.js and TypeScript connected to React.js frontends and MongoDB; wrote Jest unit/integration tests.',
       badgeColor: '#ea4335',
       isCurrent: false 
     },
     { 
       date: 'May 2023 – May 2024', 
-      company: 'MxNext.in', 
-      role: 'Web Developer & Co-Founder', 
-      desc: 'Co-founded web agency & delivered client web platforms.',
+      company: 'MS.NEXT.IN', 
+      role: 'Co-Founder & Freelance Web Developer', 
+      desc: 'Delivered 5+ paid, project-based websites for commercial and educational clients; handled requirements, UI/UX, development, deployment and handover.',
       badgeColor: '#06b6d4',
       isCurrent: false 
     },
     { 
-      date: 'Sept 2023 – March 2024', 
+      date: 'Sep 2023 – Mar 2024', 
       company: 'Green Apple Media Solution', 
-      role: 'Trainee – Web Designing', 
-      desc: 'UI/UX design, HTML5/CSS3 & responsive layout architectures.',
+      role: 'Web Development Trainee', 
+      desc: 'Training in front-end and back-end web development, including Java; practice projects.',
       badgeColor: '#47a248',
+      isCurrent: false 
+    },
+    { 
+      date: 'Aug 2023 – Nov 2023', 
+      company: 'ARKD Enterprises', 
+      role: 'Website Developer (Freelance)', 
+      desc: 'Web apps and custom CMS solutions with JavaScript, HTML, CSS and WordPress.',
+      badgeColor: '#a855f7',
       isCurrent: false 
     },
   ];
 
   const expertSkills = [
-    { name: 'React.js', icon: <i className="fa-brands fa-react" style={{ fontSize: '24px', color: '#61DAFB' }}></i> },
-    { name: 'Next.js', icon: <svg width="22" height="22" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="90" r="90" fill="white"/><path d="M149.508 157.52L69.143 54H54V125.97H66.8136V69.2155L138.564 162.247C142.441 162.247 146.096 159.26 149.508 157.52Z" fill="black"/><rect x="115" y="54" width="13" height="72" fill="black"/></svg> },
-    { name: 'TypeScript', icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="#3178C6"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0H1.125zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-1.194-.48 5.72 5.72 0 0 0-1.272-.143c-.63 0-1.1.128-1.41.383-.31.256-.465.617-.465 1.083 0 .341.096.619.288.835.192.215.467.4.825.555.358.155.795.31 1.311.465.733.22 1.341.465 1.824.735.483.27.864.606 1.143 1.008.279.402.419.912.419 1.53 0 .864-.249 1.57-.747 2.118-.498.548-1.18.932-2.046 1.152-.866.22-1.859.33-2.979.33a10.02 10.02 0 0 1-1.743-.15 7.74 7.74 0 0 1-1.635-.453v-2.58a7.04 7.04 0 0 0 1.545.642 6.06 6.06 0 0 0 1.83.255c.66 0 1.164-.135 1.512-.405.348-.27.522-.64.522-1.11 0-.348-.1-.632-.3-.852-.2-.22-.486-.412-.858-.577a15.82 15.82 0 0 0-1.392-.495c-.71-.233-1.3-.49-1.77-.772a3.84 3.84 0 0 1-1.122-1.028c-.27-.427-.405-.96-.405-1.6 0-.816.246-1.492.738-2.028.492-.536 1.157-.91 1.995-1.122.838-.212 1.782-.318 2.832-.318zM11.31 9.96v2.325H8.76v9.33H5.73v-9.33H3.18V9.96h8.13z"/></svg> },
-    { name: 'Tailwind CSS', icon: <i className="fa-brands fa-css3-alt" style={{ fontSize: '24px', color: '#06B6D4' }}></i> },
-    { name: 'Node.js', icon: <i className="fa-brands fa-node-js" style={{ fontSize: '24px', color: '#68A063' }}></i> },
     { name: 'Python', icon: <i className="fa-brands fa-python" style={{ fontSize: '24px', color: '#3776AB' }}></i> },
     { name: 'FastAPI', icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="#009688"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1 18.5l-2.5-6.5H7.5L13 3.5l-1 6.5h3.5L13 18.5z"/></svg> },
-    { name: 'MongoDB', icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="#47A248"><path d="M17.193 9.555c-1.264-4.802-4.426-7.854-5.048-8.435a.252.252 0 0 0-.345 0c-.622.58-3.784 3.633-5.048 8.435-1.455 5.529.585 10.25 4.965 13.385a.732.732 0 0 0 .867 0c4.38-3.135 6.42-7.856 4.965-13.385zM12 21.65c-.247-.184-3.568-2.732-4.148-7.65.654 1.258 2.008 2.05 3.548 2.05s2.894-.792 3.548-2.05c-.58 4.918-3.901 7.466-4.148 7.65z"/></svg> },
+    { name: 'Java', icon: <i className="fa-brands fa-java" style={{ fontSize: '24px', color: '#f89820' }}></i> },
+    { name: 'Rust', icon: <i className="fa-brands fa-rust" style={{ fontSize: '24px', color: '#dea584' }}></i> },
+    { name: 'Apache Kafka', icon: <i className="fa-solid fa-stream" style={{ fontSize: '20px', color: '#ffffff' }}></i> },
+    { name: 'RAG / LLMs', icon: <i className="fa-solid fa-brain" style={{ fontSize: '20px', color: '#a855f7' }}></i> },
     { name: 'PostgreSQL', icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="#4169E1"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.82 8.78c-.06.72-.34 1.83-1.07 2.85-.92 1.28-2.3 2.1-3.66 2.37.14.49.27 1.05.35 1.63.1.72.07 1.48-.12 2.17-.18.66-.54 1.26-1.07 1.69-.53.43-1.2.69-1.92.74-.72.05-1.45-.1-2.07-.44-.62-.34-1.12-.85-1.45-1.47-.33-.62-.48-1.34-.43-2.06.05-.72.3-1.41.72-1.99.42-.58.99-1.02 1.65-1.27v-1.1c-.69.04-1.38.22-2.01.52-.63.3-1.19.72-1.64 1.24s-.78 1.13-.97 1.8c-.19.67-.23 1.38-.11 2.08.12.7.4 1.36.82 1.92.42.56.97 1 1.61 1.29.64.29 1.35.42 2.06.37.71-.05 1.4-.28 2-.67.6-.39 1.09-.92 1.43-1.55.34-.63.52-1.34.52-2.06 0-.66-.15-1.31-.43-1.91z"/></svg> },
-    { name: 'Git / GitHub', icon: <i className="fa-brands fa-github" style={{ fontSize: '24px', color: '#ffffff' }}></i> },
+    { name: 'Node.js', icon: <i className="fa-brands fa-node-js" style={{ fontSize: '24px', color: '#68A063' }}></i> },
+    { name: 'React', icon: <i className="fa-brands fa-react" style={{ fontSize: '24px', color: '#61DAFB' }}></i> },
+    { name: 'TypeScript', icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="#3178C6"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0H1.125zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-1.194-.48 5.72 5.72 0 0 0-1.272-.143c-.63 0-1.1.128-1.41.383-.31.256-.465.617-.465 1.083 0 .341.096.619.288.835.192.215.467.4.825.555.358.155.795.31 1.311.465.733.22 1.341.465 1.824.735.483.27.864.606 1.143 1.008.279.402.419.912.419 1.53 0 .864-.249 1.57-.747 2.118-.498.548-1.18.932-2.046 1.152-.866.22-1.859.33-2.979.33a10.02 10.02 0 0 1-1.743-.15 7.74 7.74 0 0 1-1.635-.453v-2.58a7.04 7.04 0 0 0 1.545.642 6.06 6.06 0 0 0 1.83.255c.66 0 1.164-.135 1.512-.405.348-.27.522-.64.522-1.11 0-.348-.1-.632-.3-.852-.2-.22-.486-.412-.858-.577a15.82 15.82 0 0 0-1.392-.495c-.71-.233-1.3-.49-1.77-.772a3.84 3.84 0 0 1-1.122-1.028c-.27-.427-.405-.96-.405-1.6 0-.816.246-1.492.738-2.028.492-.536 1.157-.91 1.995-1.122.838-.212 1.782-.318 2.832-.318zM11.31 9.96v2.325H8.76v9.33H5.73v-9.33H3.18V9.96h8.13z"/></svg> },
+    { name: 'Docker', icon: <i className="fa-brands fa-docker" style={{ fontSize: '24px', color: '#2496ED' }}></i> },
   ];
 
   const statHighlights = [
-    { number: '29+', label: 'GitHub Projects', sub: 'Full Stack & Open Source', icon: 'fa-regular fa-code-branch' },
-    { number: '2', label: 'Govt UI/UX Audits', sub: 'Jharkhand Transport & Legal Depts', icon: 'fa-regular fa-landmark' },
-    { number: '1,200+', label: 'Fest Attendees', sub: 'Tech Urja Lead Organiser', icon: 'fa-regular fa-users' },
-    { number: '15%', label: 'Speed Boost', sub: 'React Speed & Core Vitals', icon: 'fa-regular fa-bolt' }
+    { number: '5+', label: 'Client Projects', sub: 'Delivered as MS.NEXT.IN Co-Founder', icon: 'fa-regular fa-briefcase' },
+    { number: 'Sep 2026', label: 'Best Performer', sub: 'Vizva Consultancy Services', icon: 'fa-regular fa-award' },
+    { number: '2', label: 'Govt UX Audits', sub: 'Jharkhand Transport & Legal Affairs', icon: 'fa-regular fa-landmark' },
+    { number: 'Mar 2025', label: 'Best Poster Award', sub: 'KCET Amritsar', icon: 'fa-regular fa-trophy' }
   ];
 
   const featuredSpotlightProjects = [
     {
-      name: 'DevTinder',
-      tech: 'Node.js, Express, MongoDB, JWT',
-      desc: 'Full-stack developer networking platform with tech-stack peer discovery & connection workflows.',
-      link: 'https://github.com/mokarramshahban/devtinder'
+      name: 'Schedaro',
+      tech: 'React, TypeScript, FastAPI, PostgreSQL, Rust (PyO3), OR-Tools',
+      desc: 'Multi-institution timetable platform with automatic CP-SAT scheduling, RBAC, versioned drafts, and PDF export.',
+      link: 'https://github.com/mokarramshahban/Schedaro'
     },
     {
-      name: 'Food Delivery App UI',
-      tech: 'React 19, Redux Toolkit, Tailwind CSS',
-      desc: 'Production-grade food ordering app with dynamic category filters, cart state, and Jest unit tests.',
-      link: 'https://github.com/mokarramshahban/food-delivery-app-ui-react.js'
+      name: 'Appifyra',
+      tech: 'React (Vite), Node.js, Express.js, MongoDB, Firebase Auth',
+      desc: 'Certificate issuing and verification platform for industrial training students, deployed on Vercel.',
+      link: 'https://github.com/mokarramshahban/appifyra'
     },
     {
       name: 'FlixFusion',
-      tech: 'React.js, TMDB API, Custom Hooks',
-      desc: 'Interactive movie streaming portal with real-time TMDB API integration and responsive previews.',
-      link: 'https://github.com/mokarramshahban/flixfusion'
+      tech: 'React 19, Redux Toolkit, Firebase, TMDB API, OpenAI',
+      desc: 'Netflix-style discovery app with real-time TMDB search and OpenAI natural-language recommendations.',
+      link: 'https://github.com/mokarramshahban/FlixFusion'
     }
   ];
 
@@ -101,12 +110,41 @@ export default function HomeSection({ activeTab, setActiveTab }) {
             </div>
 
             <h1 style={{ color: '#ffffff', fontSize: '26px', fontWeight: '800', lineHeight: '1.3', margin: '0 0 10px 0' }}>
-              Building Scalable, AI-Powered <span style={{ color: '#00a3ff' }}>Full-Stack Web Applications</span>
+              AI-Focused Software Engineer <span style={{ color: '#00a3ff' }}>Building Across the Stack</span>
             </h1>
             
-            <p style={{ color: '#a0a8b6', fontSize: '14px', lineHeight: '1.6', margin: 0, maxWidth: '780px' }}>
-              Software Developer at <strong>Vizva Consultancy Services</strong>. Crafting high-throughput REST APIs, responsive React & Next.js user interfaces, and database architectures across MongoDB & PostgreSQL. Experienced in conducting UI/UX audits directly for Government of India departments.
+            <p style={{ color: '#a0a8b6', fontSize: '14px', lineHeight: '1.6', margin: '0 0 16px 0', maxWidth: '780px' }}>
+              Software Developer at <strong>Vizva Consultancy Services</strong>. Building RAG-based document Q&A, internal tools with Python, FastAPI, PostgreSQL (pgvector), Java, Kafka, and React. Open to roles in AI/LLM engineering, forward-deployed & solutions engineering, Python/Java/Node.js backend, and full-stack.
             </p>
+
+            <div className="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab && setActiveTab('projects')}
+                className="btn btn-sm"
+                style={{ backgroundColor: '#00a3ff', color: '#ffffff', fontWeight: '600', borderRadius: '8px', padding: '8px 16px' }}
+              >
+                <i className="fa-regular fa-code-branch me-2"></i>View Projects
+              </button>
+              {/* TODO: Replace href with actual CV PDF path once provided in ./public/ */}
+              <a
+                href="/Mokarram_Shahban_CV.pdf"
+                download
+                className="btn btn-sm"
+                style={{ backgroundColor: 'rgba(255,255,255,0.08)', color: '#ffffff', border: '1px solid rgba(255,255,255,0.2)', fontWeight: '600', borderRadius: '8px', padding: '8px 16px' }}
+              >
+                <i className="fa-regular fa-file-arrow-down me-2"></i>Download CV
+              </a>
+              <a
+                href="https://www.linkedin.com/in/mokarram-shahban/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-sm"
+                style={{ backgroundColor: 'rgba(0, 119, 181, 0.2)', color: '#ffffff', border: '1px solid rgba(0, 119, 181, 0.5)', fontWeight: '600', borderRadius: '8px', padding: '8px 16px' }}
+              >
+                <i className="fa-brands fa-linkedin-in me-2"></i>LinkedIn
+              </a>
+            </div>
             <div className="tmp-light light-left"></div>
           </div>
         </div>
