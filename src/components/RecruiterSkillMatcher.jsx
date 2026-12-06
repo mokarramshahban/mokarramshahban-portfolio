@@ -36,7 +36,8 @@ export default function RecruiterSkillMatcher() {
 
   const handleSampleClick = (sampleText) => {
     setJdText(sampleText);
-    handleAnalyze(sampleText);
+    setError(null);
+    setMatchResult(null);
   };
 
   const handleClear = () => {
@@ -131,9 +132,8 @@ export default function RecruiterSkillMatcher() {
           value={jdText}
           onChange={(e) => {
             setJdText(e.target.value);
-            if (e.target.value.trim().length > 10) {
-              handleAnalyze(e.target.value);
-            } else if (e.target.value.trim().length === 0) {
+            if (error) setError(null);
+            if (e.target.value.trim().length === 0) {
               setMatchResult(null);
             }
           }}
