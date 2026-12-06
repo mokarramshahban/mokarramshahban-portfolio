@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { usePersonalization } from '../context/PersonalizationContext';
 
 /**
@@ -68,7 +68,14 @@ function getISTStatus() {
 export default function ProfileSidebar({ setActiveTab, activeTab }) {
   const [copied, setCopied] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef(null);
   const [statusInfo, setStatusInfo] = useState(() => getISTStatus());
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setImgLoaded(true);
+    }
+  }, []);
   const { themeConfig, persona } = usePersonalization();
 
   // Periodically evaluate IST availability every minute
@@ -128,10 +135,13 @@ export default function ProfileSidebar({ setActiveTab, activeTab }) {
                   inset: '3px',
                   borderRadius: '17px',
                   minHeight: '260px',
+                  backgroundColor: '#0d121c',
+                  zIndex: 1,
                 }}
               />
             )}
             <img 
+              ref={imgRef}
               src="assets/images/banner/ms-profile-dark.jpg" 
               alt="Mokarram Shahban Profile"
               onLoad={() => setImgLoaded(true)}

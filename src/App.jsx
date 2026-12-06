@@ -1,5 +1,26 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+
+class SectionErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="p-4 mt--50 rounded-4" style={{ backgroundColor: '#10151f', border: '1px solid rgba(234, 67, 53, 0.35)', color: '#ffffff' }}>
+          <h5 style={{ color: '#ff8a80' }}>Unable to load this section</h5>
+          <p style={{ color: '#9098a8', fontSize: '13px', margin: 0 }}>Please refresh the page or switch to another tab.</p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 import Header from './components/Header';
 import ProfileSidebar from './components/ProfileSidebar';
 import PageSkeleton from './components/PageSkeleton';
@@ -43,13 +64,15 @@ export default function App() {
 
                   {/* Right Tab Content Container */}
                   <div className="col-xl-8 tab-content">
-                    <Suspense fallback={<PageSkeleton variant={activeTab} />}>
-                      {activeTab === 'home' && <HomeSection activeTab={activeTab} setActiveTab={setActiveTab} />}
-                      {activeTab === 'profile' && <AboutSection activeTab={activeTab} setActiveTab={setActiveTab} />}
-                      {activeTab === 'projects' && <ProjectsSection activeTab={activeTab} />}
-                      {activeTab === 'service' && <ServicesSection activeTab={activeTab} setActiveTab={setActiveTab} />}
-                      {activeTab === 'contact' && <ContactSection activeTab={activeTab} />}
-                    </Suspense>
+                    <SectionErrorBoundary key={activeTab}>
+                      <Suspense fallback={<PageSkeleton variant={activeTab} />}>
+                        {activeTab === 'home' && <HomeSection activeTab={activeTab} setActiveTab={setActiveTab} />}
+                        {activeTab === 'profile' && <AboutSection activeTab={activeTab} setActiveTab={setActiveTab} />}
+                        {activeTab === 'projects' && <ProjectsSection activeTab={activeTab} />}
+                        {activeTab === 'service' && <ServicesSection activeTab={activeTab} setActiveTab={setActiveTab} />}
+                        {(activeTab === 'contactme' || activeTab === 'contact') && <ContactSection activeTab={activeTab} />}
+                      </Suspense>
+                    </SectionErrorBoundary>
                   </div>
                 </div>
               </div>
