@@ -246,7 +246,7 @@ export default function RecruiterSkillMatcher() {
                   Stack Alignment Score
                 </h5>
                 <p style={{ color: '#9098a8', fontSize: '12.5px', margin: 0 }}>
-                  {matchResult.matchedSkills.length} Core Skills Matched
+                  {(matchResult.matchedSkills || []).length} Core Skills Matched
                 </p>
               </div>
             </div>
@@ -260,10 +260,10 @@ export default function RecruiterSkillMatcher() {
               {/* Matched Skills Glass Pills */}
               <div className="mb-3">
                 <span style={{ fontSize: '11px', color: '#00e676', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '8px' }}>
-                  ✅ Matched Candidate Skills ({matchResult.matchedSkills.length})
+                  ✅ Matched Candidate Skills ({(matchResult.matchedSkills || []).length})
                 </span>
                 <div className="d-flex flex-wrap gap-2">
-                  {matchResult.matchedSkills.map((skill, sIdx) => (
+                  {(matchResult.matchedSkills || []).map((skill, sIdx) => (
                     <span
                       key={sIdx}
                       style={{
@@ -287,13 +287,13 @@ export default function RecruiterSkillMatcher() {
               </div>
 
               {/* Missing / Additional Tech Skills */}
-              {matchResult.missingSkills.length > 0 && (
-                <div>
+              {(matchResult.missingSkills || []).length > 0 && (
+                <div className="mb-3">
                   <span style={{ fontSize: '11px', color: '#9098a8', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '6px' }}>
                     ℹ️ Additional Stack Items Mentioned in JD
                   </span>
                   <div className="d-flex flex-wrap gap-1.5">
-                    {matchResult.missingSkills.map((tech, tIdx) => (
+                    {(matchResult.missingSkills || []).map((tech, tIdx) => (
                       <span
                         key={tIdx}
                         style={{
@@ -312,11 +312,39 @@ export default function RecruiterSkillMatcher() {
                 </div>
               )}
 
+              {/* Transferable Strengths */}
+              {(matchResult.transferableStrengths || []).length > 0 && (
+                <div className="mb-3">
+                  <span style={{ fontSize: '11px', color: '#00a3ff', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '6px' }}>
+                    💡 Transferable Strengths
+                  </span>
+                  <ul className="m-0 ps-3" style={{ color: '#b8c2d4', fontSize: '12.5px', lineHeight: '1.6' }}>
+                    {(matchResult.transferableStrengths || []).map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Interview Talking Points */}
+              {(matchResult.interviewTalkingPoints || []).length > 0 && (
+                <div>
+                  <span style={{ fontSize: '11px', color: '#a855f7', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '6px' }}>
+                    🎯 Interview Talking Points
+                  </span>
+                  <ul className="m-0 ps-3" style={{ color: '#b8c2d4', fontSize: '12.5px', lineHeight: '1.6' }}>
+                    {(matchResult.interviewTalkingPoints || []).map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
             </div>
           </div>
 
           {/* Enclosed Glass Sub-Card for Relevant Repositories */}
-          {matchResult.topProjectIds.length > 0 && (
+          {(matchResult.topProjectIds || []).length > 0 && (
             <div 
               className="mt-4 p-3 rounded-3"
               style={{

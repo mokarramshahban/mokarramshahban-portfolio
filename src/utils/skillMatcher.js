@@ -91,7 +91,11 @@ STRICT RULES:
 }`;
 
   try {
-    const response = await puter.ai.chat(prompt);
+    const aiChat = puter?.ai?.chat || (typeof window !== 'undefined' ? window.puter?.ai?.chat : null);
+    if (!aiChat) {
+      return localFallbackAnalyze(jdText, skillsMatrix);
+    }
+    const response = await aiChat(prompt);
     const content =
       typeof response === 'string'
         ? response
