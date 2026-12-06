@@ -1,5 +1,8 @@
 import puter from '@heyputer/puter.js';
 import { candidateProfileSummary } from '../data/skillsData.js';
+import { getCachedResult, setCachedResult } from './aiCache.js';
+
+const JD_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Strips markdown code fences and parses JSON safely.
@@ -69,6 +72,11 @@ export async function analyzeJobDescriptionWithAI(jdText = '', skillsMatrix = []
     return localFallbackAnalyze(jdText, skillsMatrix, 'Input too short');
   }
 
+  const cached = getCachedResult('jd_match', jdText);
+  if (cached) {
+    return { ...cached, fromCache: true };
+  }
+
   const prompt = `You are a technical recruiter assistant. Compare the candidate's CV against the Job Description (JD) and return ONLY valid JSON (no markdown, no extra text).
 
 CANDIDATE CV:
@@ -105,15 +113,19 @@ STRICT RULES:
 
     const parsed = parseStrictJson(content);
 
-    return {
+    const result = {
       score: typeof parsed.score === 'number' ? Math.max(0, Math.min(100, parsed.score)) : 0,
       summary: parsed.summary || 'Analysis completed.',
       matchedSkills: Array.isArray(parsed.matchedSkills) ? parsed.matchedSkills : [],
       missingSkills: Array.isArray(parsed.missingSkills) ? parsed.missingSkills : [],
       transferableStrengths: Array.isArray(parsed.transferableStrengths) ? parsed.transferableStrengths : [],
       interviewTalkingPoints: Array.isArray(parsed.interviewTalkingPoints) ? parsed.interviewTalkingPoints : [],
-      isFallback: false
+      isFallback: false,
+      fromCache: false
     };
+
+    setCachedResult('jd_match', jdText, result, JD_CACHE_TTL_MS);
+    return result;
   } catch (err) {
     console.error('Puter AI error:', err);
     const reason = err?.message || (typeof err === 'string' ? err : JSON.stringify(err)) || 'Unknown Puter.js error';

@@ -289,6 +289,11 @@ export default function RecruiterSkillMatcher() {
                 <p style={{ color: '#9098a8', fontSize: '12.5px', margin: 0 }}>
                   {(matchResult.matchedSkills || []).length} Core Skills Matched
                 </p>
+                {matchResult.fromCache && (
+                  <span className="mt-2" style={{ fontSize: '10.5px', color: '#00e676', backgroundColor: 'rgba(0, 230, 118, 0.12)', border: '1px solid rgba(0, 230, 118, 0.25)', padding: '2px 8px', borderRadius: '12px', fontWeight: '600' }}>
+                    ⚡ Instant Cached Result
+                  </span>
+                )}
               </div>
             </div>
 
