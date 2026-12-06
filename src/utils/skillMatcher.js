@@ -1,150 +1,122 @@
-/**
- * Pure JavaScript Skill Parsing & Job Description Matching Engine.
- * Tokenizes text, extracts technical keywords, calculates match scores, and provides project recommendations.
- */
-
-// Common English Stopwords to filter out non-technical words
-const STOPWORDS = new Set([
-  'a', 'about', 'above', 'after', 'again', 'against', 'all', 'am', 'an', 'and', 'any', 'are', 'aren\'t', 'as', 'at',
-  'be', 'because', 'been', 'before', 'being', 'below', 'between', 'both', 'but', 'by', 'can', 'cant', 'cannot', 'could',
-  'did', 'do', 'does', 'doing', 'don\'t', 'down', 'during', 'each', 'few', 'for', 'from', 'further', 'had', 'has', 'have',
-  'having', 'he', 'her', 'here', 'hers', 'herself', 'him', 'himself', 'his', 'how', 'i', 'if', 'in', 'into', 'is', 'it',
-  'its', 'itself', 'just', 'me', 'more', 'most', 'my', 'myself', 'no', 'nor', 'not', 'of', 'off', 'on', 'once', 'only',
-  'or', 'other', 'our', 'ours', 'ourselves', 'out', 'over', 'own', 'same', 'should', 'so', 'some', 'such', 'than', 'that',
-  'the', 'their', 'theirs', 'them', 'themselves', 'then', 'there', 'these', 'they', 'this', 'those', 'through', 'to',
-  'too', 'under', 'until', 'up', 'very', 'was', 'we', 'were', 'what', 'when', 'where', 'which', 'while', 'who', 'whom',
-  'why', 'with', 'would', 'you', 'your', 'yours', 'yourself', 'yourselves', 'looking', 'seeking', 'proficient', 'experience',
-  'work', 'working', 'ability', 'strong', 'skills', 'role', 'team', 'company', 'developer', 'engineer', 'building', 'must'
-]);
-
-// Secondary industry keywords for transparency tracking of missing stack items
-const INDUSTRY_TECH_DICTIONARY = [
-  { name: 'Docker / Containers', key: 'docker' },
-  { name: 'Kubernetes', key: 'kubernetes' },
-  { name: 'AWS Cloud', key: 'aws' },
-  { name: 'GraphQL', key: 'graphql' },
-  { name: 'Vue.js', key: 'vue' },
-  { name: 'Angular', key: 'angular' },
-  { name: 'Java / Spring', key: 'java' },
-  { name: 'Golang', key: 'golang' },
-  { name: 'C# / .NET', key: 'c#' }
-];
+import puter from '@heyputer/puter.js';
+import { candidateProfileSummary } from '../data/skillsData.js';
 
 /**
- * Tokenizes and cleans raw text.
- * @param {string} text 
- * @returns {Array<string>} List of cleaned lowercase tokens
+ * Strips markdown code fences and parses JSON safely.
+ * @param {string} rawText
+ * @returns {Object}
  */
-export function tokenizeAndClean(text) {
-  if (!text || typeof text !== 'string') return [];
-
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9#+.\s-]/g, ' ')
-    .split(/\s+/)
-    .filter(token => token.length > 1 && !STOPWORDS.has(token));
+function parseStrictJson(rawText) {
+  const cleaned = String(rawText || '')
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  return JSON.parse(cleaned);
 }
 
 /**
- * Analyzes a Job Description against the portfolio Skill Matrix.
- * 
- * @param {string} jdText - Full raw text of the job description
- * @param {Array<Object>} skillsMatrix - Dataset of candidate skills & aliases
- * @returns {Object} Comprehensive match report
+ * Lightweight local fallback matcher used only if Puter.js AI is unavailable
+ * or the user cancels the Puter.js sign-in popup.
  */
-export function analyzeJobDescription(jdText = '', skillsMatrix = []) {
-  if (!jdText || jdText.trim().length === 0) {
+export function localFallbackAnalyze(jdText = '', skillsMatrix = [], fallbackReason = '') {
+  const normalizedJd = (jdText || '').toLowerCase();
+  const wordCount = normalizedJd.trim().split(/\s+/).filter(Boolean).length;
+
+  if (wordCount < 15) {
     return {
-      matchScore: 0,
+      score: 0,
+      summary: 'Please paste a full job description (at least 15 words) to analyze.',
       matchedSkills: [],
       missingSkills: [],
-      detectedCategoryCounts: {},
-      suggestedProjects: [],
-      summaryText: 'Paste a Job Description above to generate a real-time compatibility report.'
+      transferableStrengths: [],
+      interviewTalkingPoints: [],
+      isFallback: true,
+      fallbackReason
     };
   }
 
-  const normalizedJd = jdText.toLowerCase();
-  const tokens = tokenizeAndClean(jdText);
-  const tokenSet = new Set(tokens);
+  const matchedSkills = skillsMatrix
+    .filter(skill =>
+      (skill.aliases || []).some(alias => normalizedJd.includes(alias.toLowerCase()))
+    )
+    .map(skill => skill.name);
 
-  const matchedSkills = [];
-  const detectedCategories = {};
-  const projectPointTracker = {};
-
-  let totalDetectedRequirementWeight = 0;
-  let totalMatchedWeight = 0;
-
-  // 1. Scan Candidate Skill Matrix
-  skillsMatrix.forEach(skill => {
-    // Check if any alias or skill name exists in raw JD text or token set
-    const isMatched = skill.aliases.some(alias => {
-      const lowerAlias = alias.toLowerCase();
-      // Handle multi-word aliases (e.g. "unit testing", "react toolkit") vs single word
-      if (lowerAlias.includes(' ') || lowerAlias.includes('.')) {
-        return normalizedJd.includes(lowerAlias);
-      }
-      return tokenSet.has(lowerAlias) || normalizedJd.includes(` ${lowerAlias} `);
-    });
-
-    if (isMatched) {
-      matchedSkills.push(skill);
-      totalMatchedWeight += skill.weight || 1.0;
-      totalDetectedRequirementWeight += skill.weight || 1.0;
-
-      // Track category match counts
-      const category = skill.category || 'General';
-      detectedCategories[category] = (detectedCategories[category] || 0) + 1;
-
-      // Weight related project relevance
-      (skill.relatedProjects || []).forEach(projId => {
-        projectPointTracker[projId] = (projectPointTracker[projId] || 0) + 2;
-      });
-    }
-  });
-
-  // 2. Scan Industry Dictionary for Transparency (Missing Skills)
-  const missingSkills = [];
-  INDUSTRY_TECH_DICTIONARY.forEach(tech => {
-    if (normalizedJd.includes(tech.key)) {
-      missingSkills.push(tech.name);
-      totalDetectedRequirementWeight += 0.8; // Add to requirement pool for accurate ratio
-    }
-  });
-
-  // 3. Compute Percentage Score (0% - 100%)
-  let rawScore = 0;
-  if (totalDetectedRequirementWeight > 0) {
-    rawScore = Math.round((totalMatchedWeight / totalDetectedRequirementWeight) * 100);
-  } else if (matchedSkills.length > 0) {
-    rawScore = Math.min(95, 70 + (matchedSkills.length * 5));
-  } else {
-    rawScore = 35; // Baseline default if generic JD text
-  }
-
-  // Boost score slightly if multiple core stack items match (React + Node + Mongo/FastAPI)
-  const finalMatchScore = Math.min(98, Math.max(15, rawScore));
-
-  // 4. Determine Top Suggested Projects based on matched tech stack
-  const sortedProjectIds = Object.keys(projectPointTracker)
-    .sort((a, b) => projectPointTracker[b] - projectPointTracker[a]);
-
-  // Generate dynamic summary statement
-  let summaryText = '';
-  if (finalMatchScore >= 85) {
-    summaryText = `🔥 Excellent Match! (${finalMatchScore}% Alignment) Your job description strongly matches Mokarram's core stack in ${Object.keys(detectedCategories).join(', ')}.`;
-  } else if (finalMatchScore >= 65) {
-    summaryText = `⚡ Good Technical Fit! (${finalMatchScore}% Alignment) Strong overlap detected in ${matchedSkills.slice(0, 3).map(s => s.name).join(', ')}.`;
-  } else {
-    summaryText = `💡 Partial Compatibility (${finalMatchScore}% Alignment). Matched ${matchedSkills.length} key skills.`;
-  }
+  const score = matchedSkills.length > 0 ? Math.min(95, Math.max(20, matchedSkills.length * 10)) : 0;
 
   return {
-    matchScore: finalMatchScore,
+    score,
+    summary: `Local keyword fallback: matched ${matchedSkills.length} skill(s) from your CV.${fallbackReason ? ` (Puter.js error: ${fallbackReason})` : ''}`,
     matchedSkills,
-    missingSkills,
-    detectedCategoryCounts: detectedCategories,
-    topProjectIds: sortedProjectIds.slice(0, 2),
-    summaryText
+    missingSkills: [],
+    transferableStrengths: [],
+    interviewTalkingPoints: [],
+    isFallback: true,
+    fallbackReason
   };
+}
+
+/**
+ * Analyzes a Job Description against Mokarram Shahban's CV using Puter.js LLM.
+ *
+ * @param {string} jdText - Raw job description text
+ * @param {Array<Object>} skillsMatrix - Fallback skill matrix
+ * @returns {Promise<Object>} Structured compatibility report
+ */
+export async function analyzeJobDescriptionWithAI(jdText = '', skillsMatrix = []) {
+  const wordCount = (jdText || '').trim().split(/\s+/).filter(Boolean).length;
+  if (wordCount < 15) {
+    return localFallbackAnalyze(jdText, skillsMatrix, 'Input too short');
+  }
+
+  const prompt = `You are a technical recruiter assistant. Compare the candidate's CV against the Job Description (JD) and return ONLY valid JSON (no markdown, no extra text).
+
+CANDIDATE CV:
+${JSON.stringify(candidateProfileSummary, null, 2)}
+
+JOB DESCRIPTION:
+${jdText}
+
+STRICT RULES:
+1. Never mark any skill already present in the candidate's CV (including Docker, AWS, Java, Go/Golang, Rust, Python, FastAPI, Kafka, PostgreSQL, pgvector, MongoDB, React, TypeScript, Node.js, Express.js, Jest, CI/CD) as missing.
+2. If the input is gibberish, random keywords, or does not appear to be a real job description, return score: 0, empty matchedSkills/missingSkills/transferableStrengths/interviewTalkingPoints, and a summary explaining that the input does not appear to be a job description.
+3. Return ONLY a JSON object with these exact keys:
+{
+  "score": <number 0-100>,
+  "summary": "<2-3 sentence executive fit summary>",
+  "matchedSkills": ["<skill1>", "<skill2>"],
+  "missingSkills": ["<only genuine gaps not in CV>"],
+  "transferableStrengths": ["<strength1>", "<strength2>"],
+  "interviewTalkingPoints": ["<talkingPoint1>", "<talkingPoint2>"]
+}`;
+
+  try {
+    const aiChat = puter?.ai?.chat || (typeof window !== 'undefined' ? window.puter?.ai?.chat : null);
+    if (!aiChat) {
+      const reason = 'puter.ai.chat is not available at runtime';
+      console.error('Puter AI error:', reason);
+      return localFallbackAnalyze(jdText, skillsMatrix, reason);
+    }
+    const response = await aiChat(prompt, { model: 'gpt-4o-mini' });
+    const content =
+      typeof response === 'string'
+        ? response
+        : response?.message?.content || response?.text || '';
+
+    const parsed = parseStrictJson(content);
+
+    return {
+      score: typeof parsed.score === 'number' ? Math.max(0, Math.min(100, parsed.score)) : 0,
+      summary: parsed.summary || 'Analysis completed.',
+      matchedSkills: Array.isArray(parsed.matchedSkills) ? parsed.matchedSkills : [],
+      missingSkills: Array.isArray(parsed.missingSkills) ? parsed.missingSkills : [],
+      transferableStrengths: Array.isArray(parsed.transferableStrengths) ? parsed.transferableStrengths : [],
+      interviewTalkingPoints: Array.isArray(parsed.interviewTalkingPoints) ? parsed.interviewTalkingPoints : [],
+      isFallback: false
+    };
+  } catch (err) {
+    console.error('Puter AI error:', err);
+    const reason = err?.message || (typeof err === 'string' ? err : JSON.stringify(err)) || 'Unknown Puter.js error';
+    return localFallbackAnalyze(jdText, skillsMatrix, reason);
+  }
 }
