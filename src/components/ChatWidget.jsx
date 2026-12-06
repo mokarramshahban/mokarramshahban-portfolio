@@ -1,9 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { knowledgeBase } from '../data/knowledgeBase';
+import puter from '@heyputer/puter.js';
+import { knowledgeBase, formatKnowledgeBaseForAI } from '../data/knowledgeBase';
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [inputMessage, setInputMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [aiMode, setAiMode] = useState('ai');
+  const [fallbackReason, setFallbackReason] = useState('');
   const [messages, setMessages] = useState([
     {
       sender: 'assistant',
@@ -151,20 +155,84 @@ export default function ChatWidget() {
     };
   };
 
-  const handleSendMessage = (textToSend) => {
-    const text = textToSend || inputMessage;
-    if (!text.trim()) return;
+  const handleSendMessage = async (textToSend) => {
+    const text = (textToSend || inputMessage).trim();
+    if (!text || isLoading) return;
 
-    // Add User Message
     const userMsg = { sender: 'user', text };
-    const structuredResponse = queryKnowledgeBase(text);
-
-    setMessages(prev => [
-      ...prev, 
-      userMsg, 
-      { sender: 'assistant', ...structuredResponse }
-    ]);
     setInputMessage('');
+
+    // Quick-action chips render instant structured cards
+    const isQuickChip = ['experience', 'skills', 'projects', 'audits'].includes(text.toLowerCase());
+    if (isQuickChip) {
+      const structuredResponse = queryKnowledgeBase(text);
+      setMessages(prev => [...prev, userMsg, { sender: 'assistant', ...structuredResponse }]);
+      return;
+    }
+
+    // Free-form question: use Puter.js LLM with streaming + conversation history
+    const aiChat = puter?.ai?.chat || (typeof window !== 'undefined' ? window.puter?.ai?.chat : null);
+    if (!aiChat) {
+      setAiMode('fallback');
+      const fallback = queryKnowledgeBase(text);
+      setMessages(prev => [...prev, userMsg, { sender: 'assistant', ...fallback }]);
+      return;
+    }
+
+    setIsLoading(true);
+    setMessages(prev => [
+      ...prev,
+      userMsg,
+      { sender: 'assistant', contentType: 'text', text: '' }
+    ]);
+
+    try {
+      const systemPrompt = `You are Mokarram Shahban's helpful portfolio assistant. Answer concisely and accurately using ONLY the portfolio data below. Do not invent facts.\n\n${formatKnowledgeBaseForAI(knowledgeBase)}`;
+      const historyText = messages
+        .slice(-6)
+        .filter(m => m.text)
+        .map(m => `${m.sender === 'user' ? 'User' : 'Assistant'}: ${m.text}`)
+        .join('\n');
+
+      const prompt = `${systemPrompt}\n\nCONVERSATION HISTORY:\n${historyText}\n\nUser: ${text}\nAssistant:`;
+      const response = await aiChat(prompt, { model: 'gpt-4o-mini' });
+      const replyText =
+        typeof response === 'string'
+          ? response
+          : response?.message?.content || response?.text || '';
+
+      if (!replyText) {
+        throw new Error('Empty response from Puter.js');
+      }
+
+      setMessages(prev => {
+        const updated = [...prev];
+        updated[updated.length - 1] = {
+          sender: 'assistant',
+          contentType: 'text',
+          text: replyText
+        };
+        return updated;
+      });
+      setAiMode('ai');
+      setFallbackReason('');
+    } catch (err) {
+      console.error('ChatWidget Puter error:', err);
+      const reason = err?.message || (typeof err === 'string' ? err : JSON.stringify(err)) || 'Unavailable';
+      setAiMode('fallback');
+      setFallbackReason(reason.slice(0, 40));
+      const fallback = queryKnowledgeBase(text);
+      setMessages(prev => {
+        const updated = [...prev];
+        updated[updated.length - 1] = {
+          sender: 'assistant',
+          ...fallback
+        };
+        return updated;
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   /**
@@ -460,8 +528,10 @@ export default function ChatWidget() {
                 <h6 className="m-0" style={{ color: '#ffffff', fontWeight: '700', fontSize: '13px', whiteSpace: 'nowrap' }}>
                   Portfolio Assistant
                 </h6>
-                <span style={{ fontSize: '10px', color: '#00a3ff', whiteSpace: 'nowrap' }}>
-                  ⚡ Instant Zero-Friction Chat
+                <span style={{ fontSize: '10px', color: aiMode === 'ai' ? '#00a3ff' : '#f59e0b', whiteSpace: 'nowrap' }}>
+                  {aiMode === 'ai'
+                    ? '🤖 AI Mode (Puter.js)'
+                    : `⚡ Local Fallback${fallbackReason ? ` (${fallbackReason})` : ''}`}
                 </span>
               </div>
             </div>
@@ -622,7 +692,7 @@ export default function ChatWidget() {
               }}
             />
             <div
-              onClick={() => inputMessage.trim() && handleSendMessage()}
+              onClick={() => !isLoading && inputMessage.trim() && handleSendMessage()}
               role="button"
               tabIndex={0}
               style={{
@@ -634,11 +704,11 @@ export default function ChatWidget() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                cursor: !inputMessage.trim() ? 'not-allowed' : 'pointer',
-                opacity: !inputMessage.trim() ? 0.5 : 1
+                cursor: isLoading || !inputMessage.trim() ? 'not-allowed' : 'pointer',
+                opacity: isLoading || !inputMessage.trim() ? 0.5 : 1
               }}
             >
-              <i className="fa-solid fa-paper-plane" style={{ fontSize: '11px' }}></i>
+              <i className={`fa-solid ${isLoading ? 'fa-spinner fa-spin' : 'fa-paper-plane'}`} style={{ fontSize: '11px' }}></i>
             </div>
           </form>
         </div>
