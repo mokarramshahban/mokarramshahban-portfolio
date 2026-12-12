@@ -102,13 +102,6 @@ export default function HomeSection({ activeTab, setActiveTab }) {
               transition: 'all 0.3s ease-in-out'
             }}
           >
-            <div className="d-flex align-items-center mb-3">
-              <div className="d-inline-flex align-items-center gap-2 px-3 py-1" style={{ backgroundColor: 'rgba(0, 163, 255, 0.12)', border: '1px solid rgba(0, 163, 255, 0.3)', borderRadius: '20px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#00e676', display: 'inline-block', boxShadow: '0 0 8px #00e676' }}></span>
-                <span style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '600' }}>Available for Software Developer Roles</span>
-              </div>
-            </div>
-
             <h1 style={{ color: '#ffffff', fontSize: '26px', fontWeight: '800', lineHeight: '1.3', margin: '0 0 10px 0' }}>
               AI-Focused Software Engineer <span style={{ color: '#00a3ff' }}>Building Across the Stack</span>
             </h1>

@@ -113,11 +113,8 @@ export default function AboutSection({ activeTab, setActiveTab }) {
         <div className="banner-personal-portfolio tmponhover paralax-image tmp-card-body with-bento-about-banner tmp-profile-card position-relative mb--30 p-4 p-md-5" style={{ borderRadius: '16px', background: '#10151f', border: '1px solid rgba(0, 163, 255, 0.25)' }}>
           <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h4 className="subtitle theme-gradient m-0" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
-              <i className="fa-regular fa-user me-2"></i> BIOGRAPHY & PROFILE
+              <i className="fa-regular fa-user me-2"></i> BIOGRAPHY &amp; PROFILE
             </h4>
-            <span style={{ fontSize: '11px', color: '#00e676', backgroundColor: 'rgba(0, 230, 118, 0.12)', padding: '3px 12px', borderRadius: '20px', border: '1px solid rgba(0, 230, 118, 0.3)', fontWeight: '600' }}>
-              🟢 Available for Software Developer Roles
-            </span>
           </div>
 
           <h1 style={{ fontSize: '28px', color: '#ffffff', fontWeight: '800', lineHeight: '1.3' }}>
