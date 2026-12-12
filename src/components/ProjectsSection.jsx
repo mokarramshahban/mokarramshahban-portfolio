@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import projectsData from '../data/projects.json';
+import { getProjectArchitecture } from '../data/projectArchitectures';
+import ArchitectureDiagram from './ArchitectureDiagram';
 import ProjectRecommendations from './ProjectRecommendations.jsx';
 import { usePersonalization } from '../context/PersonalizationContext';
 import { sortProjectsByPersona } from '../utils/personaEngine';
@@ -7,6 +9,7 @@ import { sortProjectsByPersona } from '../utils/personaEngine';
 export default function ProjectsSection({ activeTab }) {
   const [selectedTag, setSelectedTag] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedArchProject, setSelectedArchProject] = useState(null);
   const { trackInteraction, themeConfig } = usePersonalization();
 
   // Curate high-impact tech tags for dropdown filtering
@@ -280,7 +283,25 @@ export default function ProjectsSection({ activeTab }) {
                     </div>
 
                     {/* Learn More / View Project Action Button */}
-                    <div className="discover-btn mt-2">
+                    <div className="discover-btn mt-2 d-flex flex-column gap-2">
+                      {getProjectArchitecture(project) && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedArchProject(project)}
+                          className="w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
+                          style={{
+                            backgroundColor: 'var(--persona-accent-soft, rgba(56, 189, 248, 0.12))',
+                            border: '1px solid var(--persona-accent-border, rgba(56, 189, 248, 0.35))',
+                            borderRadius: '10px',
+                            color: 'var(--persona-accent, #38bdf8)',
+                            fontWeight: '700',
+                            fontSize: '13px',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          <span>⚡ View Architecture</span>
+                        </button>
+                      )}
                       {project.isPrivate || !project.repoUrl ? (
                         <div
                           className="w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
@@ -335,6 +356,74 @@ export default function ProjectsSection({ activeTab }) {
         />
 
       </div>
+      {/* Project Architecture Detail Modal */}
+      {selectedArchProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedArchProject.name} Architecture`}
+          onClick={() => setSelectedArchProject(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10055,
+            backgroundColor: 'rgba(6, 10, 18, 0.8)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '760px',
+              maxHeight: '88vh',
+              overflowY: 'auto',
+              backgroundColor: '#10151f',
+              borderRadius: '18px',
+              border: '1px solid var(--persona-accent-border, rgba(56, 189, 248, 0.3))',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.7)',
+              padding: '24px',
+              color: '#ffffff'
+            }}
+          >
+            <div className="d-flex align-items-start justify-content-between gap-3 mb-3">
+              <div>
+                <h5 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#ffffff' }}>
+                  {selectedArchProject.name}
+                </h5>
+                <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#94a3b8' }}>
+                  {selectedArchProject.summary}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedArchProject(null)}
+                aria-label="Close architecture modal"
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  color: '#cbd5e1',
+                  flexShrink: 0,
+                  cursor: 'pointer',
+                  padding: 0
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <ArchitectureDiagram architecture={getProjectArchitecture(selectedArchProject)} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
