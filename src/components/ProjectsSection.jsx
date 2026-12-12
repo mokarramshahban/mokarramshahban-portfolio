@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import projectsData from '../data/projects.json';
 import { getProjectArchitecture } from '../data/projectArchitectures';
 import ArchitectureDiagram from './ArchitectureDiagram';
+import GitHubActivityPulse from './GitHubActivityPulse';
 import ProjectRecommendations from './ProjectRecommendations.jsx';
 import { usePersonalization } from '../context/PersonalizationContext';
 import { sortProjectsByPersona } from '../utils/personaEngine';
@@ -145,6 +146,9 @@ export default function ProjectsSection({ activeTab }) {
 
         {/* Projects Area using exact template service hover glow card structure */}
         <div className="tmp-service-area mb-4 banner-personal-portfolio signle-section">
+          {/* Live GitHub Activity Pulse */}
+          <GitHubActivityPulse />
+
           <div className="row g-4 service-wrapper animation-action-3">
             {personaSortedProjects.length === 0 ? (
               <div className="col-12 text-center py-5">

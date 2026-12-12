@@ -182,13 +182,13 @@ export const projectArchitectures = {
       },
       {
         id: 'fastapi-service',
-        label: 'FastAPI REST Service',
+        label: 'FastAPI + Rust Engine',
         layer: 'API',
-        stack: ['FastAPI', 'Pydantic'],
-        role: 'Async scheduling endpoints, Pydantic validation & conflict checks.',
+        stack: ['FastAPI', 'Rust', 'Pydantic'],
+        role: 'Async scheduling endpoints, Pydantic validation, and Rust-accelerated conflict/timetable solving.',
         dataIn: 'Validated JSON requests',
         dataOut: 'Conflict-free schedule responses',
-        tradeOff: 'FastAPI gives automatic OpenAPI docs and async throughput over heavier monolith frameworks.'
+        tradeOff: 'Combining FastAPI with Rust for constraint solving delivers high-throughput scheduling without rewriting the entire API.'
       },
       {
         id: 'sqlalchemy-postgres',
