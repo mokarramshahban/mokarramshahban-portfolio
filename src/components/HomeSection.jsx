@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import AIFeaturesSection from './AIFeaturesSection.jsx';
 
-export default function HomeSection({ activeTab, setActiveTab }) {
+export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, onOpenTerminal }) {
+  const [hubTab, setHubTab] = useState('tools'); // 'tools' | 'ai'
   const experienceItems = [
     { 
       date: 'Jul 2026 – Present', 
@@ -630,8 +631,118 @@ export default function HomeSection({ activeTab, setActiveTab }) {
           </div>
         </div>
 
-        {/* Explore AI Capabilities Section */}
-        <AIFeaturesSection setActiveTab={setActiveTab} />
+        {/* Unified Interactive Hub (Power Tools + AI Systems) */}
+        <div
+          className="banner-personal-portfolio signle-section mb--30 p-4 p-md-5"
+          style={{
+            backgroundColor: '#10151f',
+            borderRadius: '20px',
+            border: '1px solid var(--persona-accent-border, rgba(56, 189, 248, 0.25))',
+            boxShadow: '0 10px 32px rgba(0, 0, 0, 0.35)'
+          }}
+        >
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+              <h4 className="subtitle theme-gradient m-0" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
+                <i className="fa-solid fa-terminal me-2" style={{ color: 'var(--persona-accent, #38bdf8)' }}></i> INTERACTIVE HUB
+              </h4>
+              <h2 style={{ fontSize: '22px', color: '#ffffff', fontWeight: '800', margin: '4px 0 0 0' }}>
+                Power Tools &amp; <span style={{ color: 'var(--persona-accent, #38bdf8)' }}>AI Systems</span>
+              </h2>
+            </div>
+
+            <div className="hub-tab-group" role="tablist" aria-label="Interactive Hub sections">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={hubTab === 'tools'}
+                className={`hub-tab-btn ${hubTab === 'tools' ? 'is-active' : ''}`}
+                onClick={() => setHubTab('tools')}
+              >
+                Power Tools (4)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={hubTab === 'ai'}
+                className={`hub-tab-btn ${hubTab === 'ai' ? 'is-active' : ''}`}
+                onClick={() => setHubTab('ai')}
+              >
+                AI Systems (4)
+              </button>
+            </div>
+          </div>
+
+          {hubTab === 'tools' ? (
+            <div className="workspace-launchers-grid">
+              <button
+                type="button"
+                className="workspace-launcher-tile"
+                onClick={() => onOpenPalette?.()}
+                aria-label="Open Command Palette (Ctrl+K)"
+              >
+                <div className="workspace-tile-top">
+                  <span className="workspace-tile-title">⌘K Command Palette</span>
+                  <span className="workspace-tile-kbd">Ctrl K</span>
+                </div>
+                <p className="workspace-tile-sub">Quick-jump sections, switch themes, or copy email.</p>
+                <span className="workspace-tile-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                type="button"
+                className="workspace-launcher-tile"
+                onClick={() => onOpenTerminal?.()}
+                aria-label="Open Developer CLI Terminal (~)"
+              >
+                <div className="workspace-tile-top">
+                  <span className="workspace-tile-title">&gt;_ Developer CLI</span>
+                  <span className="workspace-tile-kbd">~</span>
+                </div>
+                <p className="workspace-tile-sub">Run <code>whoami</code>, <code>ls projects</code>, <code>neofetch</code>, or switch themes.</p>
+                <span className="workspace-tile-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                type="button"
+                className="workspace-launcher-tile"
+                onClick={() => {
+                  setActiveTab('projects');
+                  setTimeout(() => {
+                    window.dispatchEvent(new CustomEvent('open-project-architecture', { detail: 'Schedaro' }));
+                  }, 80);
+                }}
+                aria-label="Inspect System Architectures"
+              >
+                <div className="workspace-tile-top">
+                  <span className="workspace-tile-title">⚡ System Architectures</span>
+                  <span className="workspace-tile-pill">Interactive</span>
+                </div>
+                <p className="workspace-tile-sub">Inspect interactive data flows &amp; engineering trade-offs.</p>
+                <span className="workspace-tile-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                type="button"
+                className="workspace-launcher-tile"
+                onClick={() => setActiveTab('projects')}
+                aria-label="View Live GitHub Pulse"
+              >
+                <div className="workspace-tile-top">
+                  <span className="workspace-tile-title">● Live GitHub Pulse</span>
+                  <span className="workspace-tile-live">
+                    <span className="workspace-live-dot" aria-hidden="true" />
+                    Live
+                  </span>
+                </div>
+                <p className="workspace-tile-sub">Real-time public commits &amp; active repositories.</p>
+                <span className="workspace-tile-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          ) : (
+            <AIFeaturesSection setActiveTab={setActiveTab} />
+          )}
+        </div>
 
       </div>
     </div>
