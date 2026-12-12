@@ -2,7 +2,7 @@ import React from 'react';
 import { usePuterConsent } from '../context/PuterConsentContext';
 
 export default function Header({ activeTab, setActiveTab }) {
-  const { isPuterSignedIn, signOutPuter } = usePuterConsent();
+  const { isPuterSignedIn, signOutPuter, signInWithPuter } = usePuterConsent();
   const tabs = [
     { id: 'home', label: 'Home', icon: 'fa-light fa-house-chimney' },
     { id: 'profile', label: 'About', icon: 'fa-regular fa-user' },
@@ -76,6 +76,75 @@ export default function Header({ activeTab, setActiveTab }) {
           >
             🎨
           </a>
+
+          {isPuterSignedIn ? (
+            <button
+              type="button"
+              onClick={signOutPuter}
+              title="Sign out of Puter AI"
+              aria-label="Sign out of Puter AI"
+              className="puter-mobile-signout-btn"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                width: 'fit-content',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                padding: '5px 10px',
+                fontSize: '11.5px',
+                fontWeight: '600',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                border: '1px solid rgba(16, 185, 129, 0.35)',
+                color: '#6ee7b7',
+                cursor: 'pointer',
+                transition: 'background-color 0.2s ease, border-color 0.2s ease'
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: '6px',
+                  height: '6px',
+                  borderRadius: '50%',
+                  backgroundColor: '#10b981',
+                  display: 'inline-block'
+                }}
+              />
+              <span>Sign Out</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={signInWithPuter}
+              title="Login with Puter AI"
+              aria-label="Login with Puter AI"
+              className="puter-header-login-pill"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                width: 'fit-content',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                padding: '5px 10px',
+                fontSize: '11.5px',
+                fontWeight: '600',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                border: '1px solid rgba(56, 189, 248, 0.32)',
+                color: '#7dd3fc',
+                cursor: 'pointer',
+                transition: 'background-color 0.2s ease, border-color 0.2s ease'
+              }}
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+              </svg>
+              <span>AI Login</span>
+            </button>
+          )}
 
           <a 
             href="#"
@@ -162,11 +231,12 @@ export default function Header({ activeTab, setActiveTab }) {
                   ))}
                 </ul>
                 <div className="header-right-info d-flex align-items-center" style={{ gap: '10px' }}>
-                  {isPuterSignedIn && (
+                  {isPuterSignedIn ? (
                     <button
                       type="button"
                       onClick={signOutPuter}
-                      title="Sign out of Puter.js"
+                      title="Sign out of Puter AI"
+                      aria-label="Sign out of Puter AI"
                       className="puter-header-signout-pill"
                       style={{
                         display: 'inline-flex',
@@ -198,6 +268,36 @@ export default function Header({ activeTab, setActiveTab }) {
                       />
                       Puter AI • Sign Out
                     </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={signInWithPuter}
+                      title="Login with Puter AI"
+                      aria-label="Login with Puter AI"
+                      className="puter-header-login-pill"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        width: 'fit-content',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0,
+                        padding: '6px 12px',
+                        fontSize: '12px',
+                        fontWeight: '600',
+                        borderRadius: '999px',
+                        backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                        border: '1px solid rgba(56, 189, 248, 0.32)',
+                        color: '#7dd3fc',
+                        cursor: 'pointer',
+                        transition: 'background-color 0.2s ease, border-color 0.2s ease'
+                      }}
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+                      </svg>
+                      Login with Puter AI
+                    </button>
                   )}
                   <a 
                     className="tmp-btn hover-icon-reverse btn-border tmp-modern-button download-icon w-100 btn-md"
@@ -224,9 +324,14 @@ export default function Header({ activeTab, setActiveTab }) {
         </nav>
       </header>
       <style>{`
-        .puter-header-signout-pill:hover {
+        .puter-header-signout-pill:hover,
+        .puter-mobile-signout-btn:hover {
           background-color: rgba(16, 185, 129, 0.22) !important;
           border-color: rgba(16, 185, 129, 0.5) !important;
+        }
+        .puter-header-login-pill:hover {
+          background-color: rgba(56, 189, 248, 0.22) !important;
+          border-color: rgba(56, 189, 248, 0.5) !important;
         }
       `}</style>
     </>
