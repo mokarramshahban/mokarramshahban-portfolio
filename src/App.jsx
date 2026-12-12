@@ -30,6 +30,7 @@ import { PersonalizationProvider } from './context/PersonalizationContext';
 import { PuterConsentProvider } from './context/PuterConsentContext';
 import PersonalizationBadge from './components/PersonalizationBadge';
 import MiniTerminal from './components/MiniTerminal';
+import CommandPalette from './components/CommandPalette';
 
 const HomeSection = lazy(() => import('./components/HomeSection'));
 const AboutSection = lazy(() => import('./components/AboutSection'));
@@ -41,6 +42,22 @@ const PrivacyPolicySection = lazy(() => import('./components/PrivacyPolicySectio
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+
+  const openTerminal = () => {
+    setIsPaletteOpen(false);
+    setIsTerminalOpen(true);
+  };
+
+  const toggleTerminal = () => {
+    setIsPaletteOpen(false);
+    setIsTerminalOpen((prev) => !prev);
+  };
+
+  const togglePalette = () => {
+    setIsTerminalOpen(false);
+    setIsPaletteOpen((prev) => !prev);
+  };
 
   // Scroll to top whenever activeTab changes
   useEffect(() => {
@@ -56,7 +73,7 @@ export default function App() {
       <PuterConsentProvider onOpenPrivacyPolicy={() => setActiveTab('privacy')}>
       <div id="tmp-page-content-bento">
         {/* Header Navigation */}
-        <Header activeTab={activeTab} setActiveTab={setActiveTab} onOpenTerminal={() => setIsTerminalOpen(true)} />
+        <Header activeTab={activeTab} setActiveTab={setActiveTab} onOpenTerminal={openTerminal} />
 
         {/* Main Content Body */}
         <div className="main-page-content" style={{ paddingTop: '8px' }}>
@@ -132,8 +149,17 @@ export default function App() {
         <MiniTerminal
           isOpen={isTerminalOpen}
           onClose={() => setIsTerminalOpen(false)}
-          onToggle={() => setIsTerminalOpen((prev) => !prev)}
+          onToggle={toggleTerminal}
           setActiveTab={setActiveTab}
+        />
+
+        {/* Raycast/Linear-Style Command Palette (Ctrl+K / Cmd+K) */}
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          onToggle={togglePalette}
+          setActiveTab={setActiveTab}
+          onOpenTerminal={openTerminal}
         />
 
         {/* Vercel Analytics */}

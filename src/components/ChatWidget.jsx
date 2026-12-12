@@ -33,6 +33,12 @@ export default function ChatWidget() {
     }
   }, [messages, isOpen]);
 
+  useEffect(() => {
+    const handleOpenChat = () => setIsOpen(true);
+    window.addEventListener('open-ai-chatbot', handleOpenChat);
+    return () => window.removeEventListener('open-ai-chatbot', handleOpenChat);
+  }, []);
+
   // Quick Category Suggestion Chips with Icons
   const categoryChips = [
     { label: "Experience", icon: "fa-regular fa-briefcase", key: "experience", fullTitle: "Work Experience" },
