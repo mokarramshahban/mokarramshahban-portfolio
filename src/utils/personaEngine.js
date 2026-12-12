@@ -207,9 +207,19 @@ export function applyThemeToRoot(themeVars) {
   // Remap template's own primary color tokens so the whole site adapts
   const accent = themeVars['--persona-accent'];
   const gradient = themeVars['--persona-gradient'];
+  const soft = themeVars['--persona-accent-soft'];
+  const glow = themeVars['--persona-accent-glow'];
   if (accent) {
     root.style.setProperty('--color-primary', accent);
     root.style.setProperty('--color-primary-alt', accent);
+    root.style.setProperty('--accent-primary', accent);
+    root.style.setProperty('--accent-secondary', accent);
+  }
+  if (soft) {
+    root.style.setProperty('--accent-soft', soft);
+  }
+  if (glow) {
+    root.style.setProperty('--accent-glow', glow);
   }
   if (gradient) {
     root.style.setProperty('--theme-gradient', gradient);

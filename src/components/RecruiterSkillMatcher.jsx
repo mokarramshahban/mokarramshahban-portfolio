@@ -63,10 +63,10 @@ export default function RecruiterSkillMatcher() {
       {/* Widget Header & Title */}
       <div className="mb-3">
         <h4 className="subtitle theme-gradient m-0" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
-          <i className="fa-solid fa-bolt me-2" style={{ color: '#00a3ff' }}></i> RECRUITER & HIRING WIDGET
+          <i className="fa-solid fa-bolt me-2" style={{ color: 'var(--persona-accent, #00a3ff)' }}></i> RECRUITER & HIRING WIDGET
         </h4>
         <h2 style={{ fontSize: '22px', color: '#ffffff', fontWeight: '800', margin: '4px 0 0 0' }}>
-          Job Description <span style={{ color: '#00a3ff' }}>Skill Matcher</span>
+          Job Description <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Skill Matcher</span>
         </h2>
         <p style={{ color: '#9098a8', fontSize: '13.5px', margin: '4px 0 0 0' }}>
           Paste a Job Description below to evaluate tech stack alignment in real-time.
@@ -91,7 +91,7 @@ export default function RecruiterSkillMatcher() {
                 backgroundColor: '#0d121c',
                 border: '1px solid rgba(0, 163, 255, 0.3)',
                 borderRadius: '10px',
-                color: '#00a3ff',
+                color: 'var(--persona-accent, #00a3ff)',
                 fontWeight: '700',
                 padding: '8px 36px 8px 14px',
                 fontSize: '13px',
@@ -118,7 +118,7 @@ export default function RecruiterSkillMatcher() {
                 right: '14px', 
                 top: '50%', 
                 transform: 'translateY(-50%)', 
-                color: '#00a3ff', 
+                color: 'var(--persona-accent, #00a3ff)', 
                 pointerEvents: 'none',
                 fontSize: '12px'
               }}
@@ -188,7 +188,7 @@ export default function RecruiterSkillMatcher() {
           disabled={!jdText || isAnalyzing}
           className="btn px-4 py-2.5 d-inline-flex align-items-center justify-content-center gap-2"
           style={{
-            backgroundColor: !jdText ? 'rgba(255, 255, 255, 0.05)' : '#00a3ff',
+            backgroundColor: !jdText ? 'rgba(255, 255, 255, 0.05)' : 'var(--persona-accent, #00a3ff)',
             color: !jdText ? '#606575' : '#ffffff',
             border: 'none',
             borderRadius: '10px',
@@ -229,7 +229,7 @@ export default function RecruiterSkillMatcher() {
           aria-label="Evaluating CV alignment with Puter.js AI"
           className="p-4 rounded-4 skeleton-card"
         >
-          <div className="d-flex align-items-center gap-2 mb-3" style={{ color: '#00a3ff', fontSize: '12.5px', fontWeight: '700' }}>
+          <div className="d-flex align-items-center gap-2 mb-3" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12.5px', fontWeight: '700' }}>
             <span className="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
             <span>Evaluating CV alignment with Puter.js AI...</span>
           </div>
@@ -263,8 +263,8 @@ export default function RecruiterSkillMatcher() {
           className="p-4 rounded-4 position-relative overflow-hidden"
           style={{
             backgroundColor: '#0d121c',
-            border: `1px solid ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'rgba(0, 163, 255, 0.35)'}`,
-            boxShadow: `0 0 28px ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'rgba(0, 163, 255, 0.12)'}`
+            border: `1px solid ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'var(--persona-accent-border, rgba(0, 163, 255, 0.35))'}`,
+            boxShadow: `0 0 28px ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))'}`
           }}
         >
           <div className="row g-4 align-items-center">
@@ -278,12 +278,12 @@ export default function RecruiterSkillMatcher() {
                     width: '94px',
                     height: '94px',
                     borderRadius: '50%',
-                    backgroundColor: matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'rgba(0, 163, 255, 0.12)',
-                    border: `3px solid ${matchResult.score >= 80 ? '#00e676' : '#00a3ff'}`,
-                    boxShadow: `0 0 24px ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'rgba(0, 163, 255, 0.35)'}`
+                    backgroundColor: matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.12)' : 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))',
+                    border: `3px solid ${matchResult.score >= 80 ? '#00e676' : 'var(--persona-accent, #00a3ff)'}`,
+                    boxShadow: `0 0 24px ${matchResult.score >= 80 ? 'rgba(0, 230, 118, 0.35)' : 'var(--persona-accent-border, rgba(0, 163, 255, 0.35))'}`
                   }}
                 >
-                  <span style={{ fontSize: '26px', fontWeight: '900', color: matchResult.score >= 80 ? '#00e676' : '#00a3ff' }}>
+                  <span style={{ fontSize: '26px', fontWeight: '900', color: matchResult.score >= 80 ? '#00e676' : 'var(--persona-accent, #00a3ff)' }}>
                     {matchResult.score}%
                   </span>
                 </div>
@@ -365,7 +365,7 @@ export default function RecruiterSkillMatcher() {
               {/* Transferable Strengths */}
               {(matchResult.transferableStrengths || []).length > 0 && (
                 <div className="mb-3">
-                  <span style={{ fontSize: '11px', color: '#00a3ff', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '6px' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--persona-accent, #00a3ff)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '6px' }}>
                     💡 Transferable Strengths
                   </span>
                   <ul className="m-0 ps-3" style={{ color: '#b8c2d4', fontSize: '12.5px', lineHeight: '1.6' }}>
@@ -403,7 +403,7 @@ export default function RecruiterSkillMatcher() {
                 border: '1px solid rgba(255, 255, 255, 0.06)'
               }}
             >
-              <span style={{ fontSize: '11px', color: '#00a3ff', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '8px' }}>
+              <span style={{ fontSize: '11px', color: 'var(--persona-accent, #00a3ff)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '8px' }}>
                 🚀 Relevant Repositories Demonstrating This Stack:
               </span>
               <div className="d-flex flex-wrap gap-2">
@@ -428,7 +428,7 @@ export default function RecruiterSkillMatcher() {
                         transition: 'all 0.2s ease'
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.25)';
+                        e.currentTarget.style.backgroundColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.25))';
                         e.currentTarget.style.color = '#ffffff';
                       }}
                       onMouseLeave={(e) => {

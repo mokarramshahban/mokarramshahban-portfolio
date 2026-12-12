@@ -12,7 +12,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
       company: 'Vizva Consultancy Services', 
       role: 'Software Developer', 
       desc: 'Built an internal developer dashboard (Java, Python/FastAPI, Kafka, React) and a RAG-based document Q&A pipeline with pgvector. Best Performer of the Month, Sep 2026.',
-      badgeColor: '#00a3ff',
+      badgeColor: 'var(--persona-accent, #00a3ff)',
       isCurrent: true 
     },
     { 
@@ -102,12 +102,12 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
             style={{ 
               borderRadius: '16px', 
               background: 'linear-gradient(135deg, rgba(20, 26, 38, 0.95) 0%, rgba(10, 15, 24, 0.98) 100%)', 
-              border: '1px solid rgba(0, 163, 255, 0.25)',
+              border: '1px solid var(--persona-accent-border, rgba(0, 163, 255, 0.25))',
               transition: 'all 0.3s ease-in-out'
             }}
           >
             <h1 style={{ color: '#ffffff', fontSize: '26px', fontWeight: '800', lineHeight: '1.3', margin: '0 0 10px 0' }}>
-              AI-Focused Software Engineer <span style={{ color: '#00a3ff' }}>Building Across the Stack</span>
+              AI-Focused Software Engineer <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Building Across the Stack</span>
             </h1>
             
             <p style={{ color: '#a0a8b6', fontSize: '14px', lineHeight: '1.6', margin: '0 0 16px 0', maxWidth: '780px' }}>
@@ -119,7 +119,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                 type="button"
                 onClick={() => setActiveTab && setActiveTab('projects')}
                 className="btn btn-sm"
-                style={{ backgroundColor: '#00a3ff', color: '#ffffff', fontWeight: '600', borderRadius: '8px', padding: '8px 16px' }}
+                style={{ backgroundColor: 'var(--persona-accent, #00a3ff)', color: '#ffffff', fontWeight: '600', borderRadius: '8px', padding: '8px 16px', border: 'none' }}
               >
                 <i className="fa-regular fa-code-branch me-2"></i>View Projects
               </button>
@@ -143,7 +143,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                     cursor: 'default'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.4)';
+                    e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.4))';
                     e.currentTarget.style.transform = 'translateY(-4px)';
                     e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 163, 255, 0.15)';
                   }}
@@ -153,11 +153,11 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                     e.currentTarget.style.boxShadow = 'none';
                   }}
                 >
-                  <div className="mb-1 d-flex align-items-center justify-content-center" style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#00a3ff', fontSize: '16px' }}>
+                  <div className="mb-1 d-flex align-items-center justify-content-center" style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: 'var(--persona-accent, #00a3ff)', fontSize: '16px' }}>
                     <i className={stat.icon}></i>
                   </div>
                   <h3 className="m-0" style={{ color: '#ffffff', fontSize: '22px', fontWeight: '800' }}>{stat.number}</h3>
-                  <span style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700' }}>{stat.label}</span>
+                  <span style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700' }}>{stat.label}</span>
                   <span style={{ color: '#7e8796', fontSize: '10px', marginTop: '2px' }}>{stat.sub}</span>
                 </div>
               </div>
@@ -176,7 +176,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               transition: 'all 0.3s ease-in-out'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
+              e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
               e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.4)';
             }}
             onMouseLeave={(e) => {
@@ -196,7 +196,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                 onClick={() => setActiveTab && setActiveTab('projects')}
                 role="button"
                 tabIndex={0}
-                style={{ color: '#00a3ff', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
+                style={{ color: 'var(--persona-accent, #00a3ff)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}
               >
                 Explore All 29 Repos <i className="fa-regular fa-arrow-right ms-1"></i>
               </div>
@@ -214,8 +214,8 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                       transition: 'all 0.2s ease-in-out'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.08)';
-                      e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
+                      e.currentTarget.style.backgroundColor = 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))';
+                      e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
                       e.currentTarget.style.transform = 'translateY(-2px)';
                     }}
                     onMouseLeave={(e) => {
@@ -227,9 +227,9 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                     <div>
                       <div className="d-flex justify-content-between align-items-center mb-2">
                         <h5 style={{ color: '#ffffff', fontSize: '15px', fontWeight: '700', margin: 0 }}>{proj.name}</h5>
-                        <i className="fa-brands fa-github" style={{ color: '#00a3ff', fontSize: '16px' }}></i>
+                        <i className="fa-brands fa-github" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '16px' }}></i>
                       </div>
-                      <span style={{ display: 'inline-block', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#00a3ff', fontSize: '10px', fontWeight: '600', padding: '2px 8px', borderRadius: '6px', marginBottom: '8px' }}>
+                      <span style={{ display: 'inline-block', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: 'var(--persona-accent, #00a3ff)', fontSize: '10px', fontWeight: '600', padding: '2px 8px', borderRadius: '6px', marginBottom: '8px' }}>
                         {proj.tech}
                       </span>
                       <p style={{ color: '#a0a8b6', fontSize: '12px', lineHeight: '1.4', margin: 0 }}>
@@ -240,7 +240,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                       href={proj.link} 
                       target="_blank" 
                       rel="noreferrer" 
-                      style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '600', textDecoration: 'none', marginTop: '12px', display: 'inline-block' }}
+                      style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '600', textDecoration: 'none', marginTop: '12px', display: 'inline-block' }}
                     >
                       View GitHub Source <i className="fa-regular fa-arrow-up-right-from-square ms-1" style={{ fontSize: '10px' }}></i>
                     </a>
@@ -262,7 +262,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               transition: 'all 0.3s ease-in-out'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
+              e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
               e.currentTarget.style.transform = 'translateY(-3px)';
               e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 163, 255, 0.12)';
             }}
@@ -279,7 +279,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                   onClick={() => setActiveTab && setActiveTab('profile')}
                   role="button"
                   tabIndex={0}
-                  style={{ color: '#00a3ff', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
+                  style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
                 >
                   Full Resume <i className="fa-regular fa-arrow-right ms-1"></i>
                 </div>
@@ -369,7 +369,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               transition: 'all 0.3s ease-in-out'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
+              e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
               e.currentTarget.style.transform = 'translateY(-3px)';
               e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 163, 255, 0.12)';
             }}
@@ -387,7 +387,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                 onClick={() => setActiveTab && setActiveTab('profile')}
                 role="button"
                 tabIndex={0}
-                style={{ color: '#00a3ff', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
+                style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '11px', fontWeight: '600', cursor: 'pointer' }}
               >
                 All Skills <i className="fa-regular fa-arrow-right ms-1"></i>
               </div>
@@ -407,8 +407,8 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                     cursor: 'pointer'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.12)';
-                    e.currentTarget.style.borderColor = '#00a3ff';
+                    e.currentTarget.style.backgroundColor = 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))';
+                    e.currentTarget.style.borderColor = 'var(--persona-accent, #00a3ff)';
                     e.currentTarget.style.transform = 'translateY(-3px)';
                   }}
                   onMouseLeave={(e) => {
@@ -431,14 +431,14 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
             <div 
               className="mt-3 px-3 py-2 d-flex flex-wrap justify-content-between align-items-center gap-2"
               style={{
-                backgroundColor: 'rgba(0, 163, 255, 0.08)',
+                backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))',
                 border: '1px solid rgba(0, 163, 255, 0.2)',
                 borderRadius: '10px',
                 fontSize: '11px'
               }}
             >
               <div className="d-flex align-items-center gap-1.5" style={{ color: '#d0d5e5', fontWeight: '500' }}>
-                <span style={{ color: '#00a3ff', fontSize: '12px' }}>⚡</span>
+                <span style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px' }}>⚡</span>
                 <span>Full-Stack & REST API Architecture</span>
               </div>
 
@@ -447,7 +447,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                 role="button"
                 tabIndex={0}
                 style={{
-                  color: '#00a3ff',
+                  color: 'var(--persona-accent, #00a3ff)',
                   fontWeight: '700',
                   cursor: 'pointer',
                   textDecoration: 'none',
@@ -476,7 +476,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               transition: 'all 0.3s ease-in-out'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
+              e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
               e.currentTarget.style.transform = 'translateY(-3px)';
               e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 163, 255, 0.12)';
             }}
@@ -490,20 +490,20 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               <h3 className="card-title m-0" style={{ fontSize: '18px', color: '#ffffff', fontWeight: '700' }}>
                 🏆 Key Honors & Audits
               </h3>
-              <span style={{ fontSize: '10px', color: '#00a3ff', fontWeight: '600', backgroundColor: 'rgba(0, 163, 255, 0.12)', padding: '2px 8px', borderRadius: '10px' }}>
+              <span style={{ fontSize: '10px', color: 'var(--persona-accent, #00a3ff)', fontWeight: '600', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))', padding: '2px 8px', borderRadius: '10px' }}>
                 3 Highlights
               </span>
             </div>
 
             <div className="d-flex flex-column" style={{ marginTop: '12px', gap: '10px' }}>
               <div className="px-3 py-2.5 d-flex align-items-center gap-3" style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#00a3ff', flexShrink: 0, fontSize: '15px' }}>
+                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: 'var(--persona-accent, #00a3ff)', flexShrink: 0, fontSize: '15px' }}>
                   <i className="fa-regular fa-landmark"></i>
                 </div>
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="d-flex justify-content-between align-items-center" style={{ marginBottom: '2px' }}>
                     <h5 style={{ color: '#ffffff', fontSize: '13px', fontWeight: '700', margin: 0 }}>Govt UI/UX Audits</h5>
-                    <span style={{ fontSize: '9px', backgroundColor: 'rgba(0, 163, 255, 0.18)', color: '#00a3ff', padding: '1px 6px', borderRadius: '4px', fontWeight: '600' }}>Govt Auditor</span>
+                    <span style={{ fontSize: '9px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.18))', color: 'var(--persona-accent, #00a3ff)', padding: '1px 6px', borderRadius: '4px', fontWeight: '600' }}>Govt Auditor</span>
                   </div>
                   <span style={{ color: '#9098a8', fontSize: '11px' }}>Jharkhand Transport & Legal Depts</span>
                 </div>
@@ -549,7 +549,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               transition: 'all 0.3s ease-in-out'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
+              e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
               e.currentTarget.style.transform = 'translateY(-3px)';
               e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 163, 255, 0.12)';
             }}
@@ -563,40 +563,40 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               <h3 className="card-title m-0" style={{ fontSize: '18px', color: '#ffffff', fontWeight: '700' }}>
                 🎯 Current Focus
               </h3>
-              <span style={{ fontSize: '10px', color: '#00a3ff', fontWeight: '600', backgroundColor: 'rgba(0, 163, 255, 0.12)', padding: '2px 8px', borderRadius: '10px' }}>
+              <span style={{ fontSize: '10px', color: 'var(--persona-accent, #00a3ff)', fontWeight: '600', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))', padding: '2px 8px', borderRadius: '10px' }}>
                 2026 Focus
               </span>
             </div>
 
             <div className="d-flex flex-column" style={{ marginTop: '12px', gap: '10px' }}>
               <div className="px-3 py-2.5 d-flex align-items-center gap-3" style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#00a3ff', flexShrink: 0, fontSize: '15px' }}>
+                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: 'var(--persona-accent, #00a3ff)', flexShrink: 0, fontSize: '15px' }}>
                   <i className="fa-regular fa-brain"></i>
                 </div>
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="d-flex justify-content-between align-items-center" style={{ marginBottom: '2px' }}>
                     <h5 style={{ color: '#ffffff', fontSize: '13px', fontWeight: '700', margin: 0 }}>AI & LLM Integration</h5>
-                    <span style={{ fontSize: '9px', backgroundColor: 'rgba(0, 163, 255, 0.18)', color: '#00a3ff', padding: '1px 6px', borderRadius: '4px', fontWeight: '600' }}>Next-Gen AI</span>
+                    <span style={{ fontSize: '9px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.18))', color: 'var(--persona-accent, #00a3ff)', padding: '1px 6px', borderRadius: '4px', fontWeight: '600' }}>Next-Gen AI</span>
                   </div>
                   <span style={{ color: '#9098a8', fontSize: '11px' }}>Intelligent Agents & API Workflows</span>
                 </div>
               </div>
 
               <div className="px-3 py-2.5 d-flex align-items-center gap-3" style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#00a3ff', flexShrink: 0, fontSize: '15px' }}>
+                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: 'var(--persona-accent, #00a3ff)', flexShrink: 0, fontSize: '15px' }}>
                   <i className="fa-regular fa-bolt"></i>
                 </div>
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="d-flex justify-content-between align-items-center" style={{ marginBottom: '2px' }}>
                     <h5 style={{ color: '#ffffff', fontSize: '13px', fontWeight: '700', margin: 0 }}>Backend Microservices</h5>
-                    <span style={{ fontSize: '9px', backgroundColor: 'rgba(0, 163, 255, 0.18)', color: '#00a3ff', padding: '1px 6px', borderRadius: '4px', fontWeight: '600' }}>REST & DBs</span>
+                    <span style={{ fontSize: '9px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.18))', color: 'var(--persona-accent, #00a3ff)', padding: '1px 6px', borderRadius: '4px', fontWeight: '600' }}>REST & DBs</span>
                   </div>
                   <span style={{ color: '#9098a8', fontSize: '11px' }}>FastAPI, Node.js & DB Schema Design</span>
                 </div>
               </div>
 
-              <div className="px-3 py-2.5 d-flex align-items-center gap-3" style={{ backgroundColor: 'rgba(0, 163, 255, 0.08)', borderRadius: '10px', border: '1px solid rgba(0, 163, 255, 0.25)' }}>
-                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: '#00a3ff', color: '#ffffff', flexShrink: 0, fontSize: '15px' }}>
+              <div className="px-3 py-2.5 d-flex align-items-center gap-3" style={{ backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))', borderRadius: '10px', border: '1px solid rgba(0, 163, 255, 0.25)' }}>
+                <div className="d-flex align-items-center justify-content-center" style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'var(--persona-accent, #00a3ff)', color: '#ffffff', flexShrink: 0, fontSize: '15px' }}>
                   <i className="fa-regular fa-paper-plane"></i>
                 </div>
                 <div style={{ minWidth: 0, flex: 1 }}>
@@ -604,7 +604,7 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                   <a 
                     href="#" 
                     onClick={(e) => { e.preventDefault(); setActiveTab && setActiveTab('contactme'); }} 
-                    style={{ color: '#00a3ff', fontSize: '11px', fontWeight: '700', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '11px', fontWeight: '700', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                   >
                     <span>Get In Touch Direct</span>
                     <i className="fa-regular fa-arrow-right" style={{ fontSize: '10px' }}></i>

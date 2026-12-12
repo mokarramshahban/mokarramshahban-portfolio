@@ -88,6 +88,7 @@ export function PersonalizationProvider({ children }) {
   const [clickHistory, setClickHistory] = useState(() => loadFromSession());
   const [overrideId, setOverrideId] = useState(() => loadOverride());
   const [telemetry, setTelemetry] = useState(() => loadTelemetry());
+  const [autoPersona, setAutoPersona] = useState('frontend');
   const cooldownRef = useRef({});
 
   const scores = useMemo(() => {
@@ -100,18 +101,39 @@ export function PersonalizationProvider({ children }) {
     };
   }, [clickHistory, telemetry.scores]);
 
-  // Auto-adaptive threshold: >= 4 pts and ahead of runner-up by >= 2 pts
-  const dominantPersona = useMemo(() => {
-    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-    const [topKey, topVal] = sorted[0] || ['fullstack', 0];
-    const runnerVal = sorted[1]?.[1] || 0;
-    if (topVal >= 4 && topVal - runnerVal >= 2) {
-      return topKey;
-    }
-    return 'frontend';
+  const evaluateAutoPersona = useCallback(() => {
+    setAutoPersona((current) => {
+      const entries = Object.entries(scores);
+      entries.sort((a, b) => b[1] - a[1]);
+      const [topKey, topVal] = entries[0] || ['frontend', 0];
+      if (topVal < 3) return 'frontend';
+      if (topKey === current) return current;
+
+      const currentScore = scores[current] || 0;
+      if (currentScore >= 3) {
+        return topVal >= currentScore + 2 ? topKey : current;
+      }
+      return topVal > currentScore ? topKey : current;
+    });
   }, [scores]);
 
-  const activePersona = overrideId || dominantPersona;
+  useEffect(() => {
+    if (!overrideId) {
+      evaluateAutoPersona();
+    }
+  }, [overrideId, evaluateAutoPersona]);
+
+  useEffect(() => {
+    if (overrideId) return;
+    const interval = setInterval(() => {
+      if (!document.hidden) {
+        evaluateAutoPersona();
+      }
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [overrideId, evaluateAutoPersona]);
+
+  const activePersona = overrideId || autoPersona;
   const themeConfig = getThemeConfig(activePersona);
   const totalPoints = scores.frontend + scores.backend + scores.fullstack + scores.ai;
   const isPersonaActive = totalPoints >= 2 || overrideId !== null;
@@ -138,14 +160,18 @@ export function PersonalizationProvider({ children }) {
   const trackInteraction = useCallback((tag) => {
     if (!tag) return;
     setClickHistory((prev) => [...prev, tag]);
+    const tagScores = calculateScores([tag]);
+    const best = Object.entries(tagScores).sort((a, b) => b[1] - a[1])[0];
+    const mapped = best && best[1] > 0 ? best[0] : 'fullstack';
+    const label = CATEGORY_LABELS[mapped] || 'Full-Stack';
     setTelemetry((prev) => ({
       ...prev,
-      lastSignal: `Clicked ${tag}`,
+      lastSignal: `Clicked ${tag} (+1 ${label})`,
       signalHistory: [
         {
           reason: `Clicked ${tag}`,
-          category: 'fullstack',
-          label: 'Tag',
+          category: mapped,
+          label,
           points: 1,
           timestamp: Date.now(),
         },

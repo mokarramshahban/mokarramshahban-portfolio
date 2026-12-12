@@ -28,7 +28,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
       company: 'Vizva Consultancy Services',
       location: 'India',
       date: 'Jul 2026 – Present',
-      badgeColor: '#00a3ff',
+      badgeColor: 'var(--persona-accent, #00a3ff)',
       iconText: 'V',
       isCurrent: true,
       tags: ['Java', 'Python', 'FastAPI', 'Kafka', 'React', 'PostgreSQL (pgvector)', 'Docker', 'CI/CD'],
@@ -118,8 +118,8 @@ export default function AboutSection({ activeTab, setActiveTab }) {
           </div>
 
           <h1 style={{ fontSize: '28px', color: '#ffffff', fontWeight: '800', lineHeight: '1.3' }}>
-            Hi, I'm <span style={{ color: '#00a3ff' }}>Mokarram Shahban</span> — <br />
-            an <span style={{ color: '#00a3ff' }}>AI-Focused Software Engineer</span>.
+            Hi, I'm <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Mokarram Shahban</span> — <br />
+            an <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>AI-Focused Software Engineer</span>.
           </h1>
 
           <p className="mt-3" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
@@ -142,13 +142,13 @@ export default function AboutSection({ activeTab, setActiveTab }) {
               border: '1px solid rgba(255, 255, 255, 0.06)' 
             }}
           >
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               📍 India
             </span>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               🎓 B.Tech CSE (2022 – 2026)
             </span>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               🏆 2 Govt UI/UX Audits
             </span>
           </div>
@@ -200,11 +200,11 @@ export default function AboutSection({ activeTab, setActiveTab }) {
         {/* 3. WORK EXPERIENCE PATHWAY */}
         <div className="mb--50 banner-personal-portfolio experience-style-list signle-section mt-5">
           <div className="section-header pb--30">
-            <h4 className="subtitle" style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '700' }}>
+            <h4 className="subtitle" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '13px', fontWeight: '700' }}>
               <i className="fa-regular fa-briefcase me-2"></i> PROFESSIONAL CAREER PATHWAY
             </h4>
             <h2 className="title" style={{ fontSize: '24px', color: '#ffffff', fontWeight: '700' }}>
-              Work Experience & <span style={{ color: '#00a3ff' }}>Career Journey</span>
+              Work Experience & <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Career Journey</span>
             </h2>
           </div>
 
@@ -301,7 +301,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                           </span>
                         </div>
                         <h4 style={{ color: '#ffffff', fontSize: '16px', fontWeight: '700', margin: 0 }}>{item.role}</h4>
-                        <span style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '600' }}>
+                        <span style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '13px', fontWeight: '600' }}>
                           {item.company} — <span style={{ color: '#8c96a5', fontWeight: '400' }}>{item.location}</span>
                         </span>
                       </div>
@@ -332,7 +332,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                             fontSize: '11px',
                             fontWeight: '600',
                             color: '#70c8ff',
-                            backgroundColor: 'rgba(0, 163, 255, 0.08)',
+                            backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))',
                             padding: '4px 10px',
                             borderRadius: '6px',
                             border: '1px solid rgba(0, 163, 255, 0.25)',
@@ -341,7 +341,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                             gap: '4px'
                           }}
                         >
-                          <span style={{ fontSize: '9px', opacity: 0.8, color: '#00a3ff' }}>⚡</span> {tag}
+                          <span style={{ fontSize: '9px', opacity: 0.8, color: 'var(--persona-accent, #00a3ff)' }}>⚡</span> {tag}
                         </span>
                       ))}
                     </div>
@@ -400,7 +400,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                   <h3 style={{ color: '#ffffff', fontSize: '20px', fontWeight: '800', margin: '4px 0 2px 0' }}>
                     B.Tech in Computer Science & Engineering
                   </h3>
-                  <span style={{ color: '#00a3ff', fontSize: '14px', fontWeight: '600' }}>
+                  <span style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '14px', fontWeight: '600' }}>
                     Khalsa College of Engineering & Technology, India
                   </span>
                 </div>
@@ -446,11 +446,11 @@ export default function AboutSection({ activeTab, setActiveTab }) {
         {/* 5. CORE TECHNICAL STACK & PROFICIENCY GRID */}
         <div className="mb--50 banner-personal-portfolio signle-section">
           <div className="section-header pb--30">
-            <h4 className="subtitle" style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '700' }}>
+            <h4 className="subtitle" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '13px', fontWeight: '700' }}>
               <i className="fa-solid fa-layer-group me-2"></i> TECHNICAL SPECIALIZATIONS
             </h4>
             <h2 className="title" style={{ fontSize: '24px', color: '#ffffff', fontWeight: '700' }}>
-              Core Technical <span style={{ color: '#00a3ff' }}>Stack & Proficiency</span>
+              Core Technical <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Stack & Proficiency</span>
             </h2>
           </div>
 
@@ -541,11 +541,11 @@ export default function AboutSection({ activeTab, setActiveTab }) {
         {/* Achievements & Awards Section */}
         <div className="mb--50 banner-personal-portfolio experience-style-list signle-section">
           <div className="section-header pb--30">
-            <h4 className="subtitle" style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '700' }}>
+            <h4 className="subtitle" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '13px', fontWeight: '700' }}>
               <i className="fa-regular fa-trophy me-2"></i> HONORS & AUDITS
             </h4>
             <h2 className="title" style={{ fontSize: '24px', color: '#ffffff', fontWeight: '700' }}>
-              Key Achievements & <span style={{ color: '#00a3ff' }}>Govt Audits</span>
+              Key Achievements & <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Govt Audits</span>
             </h2>
           </div>
 
@@ -564,12 +564,12 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-5px)';
-                  e.currentTarget.style.borderColor = '#00a3ff';
+                  e.currentTarget.style.borderColor = 'var(--persona-accent, #00a3ff)';
                   e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 163, 255, 0.3)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
+                  e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
                   e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 163, 255, 0.08)';
                 }}
               >
@@ -581,8 +581,8 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                         width: '50px', 
                         height: '50px', 
                         borderRadius: '14px', 
-                        backgroundColor: 'rgba(0, 163, 255, 0.15)', 
-                        color: '#00a3ff', 
+                        backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', 
+                        color: 'var(--persona-accent, #00a3ff)', 
                         fontSize: '22px', 
                         border: '1px solid rgba(0, 163, 255, 0.4)',
                         boxShadow: '0 0 16px rgba(0, 163, 255, 0.25)'
@@ -590,13 +590,13 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                     >
                       <i className="fa-regular fa-landmark"></i>
                     </div>
-                    <span style={{ fontSize: '11px', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#61dafb', padding: '4px 12px', borderRadius: '20px', fontWeight: '700', border: '1px solid rgba(0, 163, 255, 0.35)', letterSpacing: '0.5px' }}>
+                    <span style={{ fontSize: '11px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: '#61dafb', padding: '4px 12px', borderRadius: '20px', fontWeight: '700', border: '1px solid rgba(0, 163, 255, 0.35)', letterSpacing: '0.5px' }}>
                       🏛️ GOVT AUDITOR
                     </span>
                   </div>
 
                   <h5 style={{ color: '#ffffff', fontSize: '18px', fontWeight: '800', margin: '0 0 4px 0' }}>Govt UI/UX Audits</h5>
-                  <span style={{ fontSize: '12.5px', color: '#00a3ff', fontWeight: '600', display: 'block', marginBottom: '12px' }}>Jharkhand Transport & Legal Depts</span>
+                  <span style={{ fontSize: '12.5px', color: 'var(--persona-accent, #00a3ff)', fontWeight: '600', display: 'block', marginBottom: '12px' }}>Jharkhand Transport & Legal Depts</span>
                   <p style={{ fontSize: '13.5px', color: '#9098a8', lineHeight: '1.6', margin: 0 }}>
                     Conducted comprehensive UI/UX audits directly for two Government of India departments, optimizing citizen portal accessibility and user flows.
                   </p>
@@ -606,7 +606,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                   className="d-flex align-items-center justify-content-center mt-4 py-2 px-3" 
                   style={{ 
                     gap: '8px', 
-                    backgroundColor: 'rgba(0, 163, 255, 0.12)', 
+                    backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))', 
                     borderRadius: '10px', 
                     border: '1px solid rgba(0, 163, 255, 0.3)',
                     fontSize: '12px',
@@ -614,7 +614,7 @@ export default function AboutSection({ activeTab, setActiveTab }) {
                     fontWeight: '700'
                   }}
                 >
-                  <i className="fa-regular fa-check-circle" style={{ color: '#00a3ff' }}></i>
+                  <i className="fa-regular fa-check-circle" style={{ color: 'var(--persona-accent, #00a3ff)' }}></i>
                   <span>2 Government Portals Audited</span>
                 </div>
 

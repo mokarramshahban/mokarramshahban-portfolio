@@ -1,77 +1,120 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { usePersonalization } from '../context/PersonalizationContext';
+import '../styles/ServicesSection.css';
+
+const CAPABILITIES = [
+  {
+    id: 'ai',
+    category: 'ai',
+    title: 'AI & RAG Systems',
+    sub: 'LLMs · pgvector',
+    badge: 'LLMS & PGVECTOR',
+    desc: 'Production-ready RAG document Q&A pipelines with ingestion, semantic search, and output validation.',
+    proof: 'Proof: Built pgvector RAG Q&A pipelines at Vizva Consultancy Services.',
+    deliverables: [
+      'End-to-end document ingestion & pgvector retrieval',
+      'Structured JSON output checks to reduce hallucinations',
+      'Client-side caching & fallback strategies for reliability'
+    ],
+    tags: ['Python', 'LLMs', 'RAG', 'pgvector', 'OpenAI API', 'Embeddings']
+  },
+  {
+    id: 'systems',
+    category: 'systems',
+    title: 'Backend & Distributed APIs',
+    sub: 'Python · Java · Kafka',
+    badge: 'SYSTEMS & APIS',
+    desc: 'High-throughput REST APIs, event-driven services, and containerized backend architectures.',
+    proof: 'Proof: Engineered Schedaro FastAPI + Rust scheduling engine with PostgreSQL.',
+    deliverables: [
+      'Zero-downtime Dockerized APIs & RBAC auth',
+      'Relational & NoSQL schema design with ACID guarantees',
+      'Event-driven pipelines with Apache Kafka & CI/CD'
+    ],
+    tags: ['FastAPI', 'Rust', 'Java', 'Node.js', 'Kafka', 'PostgreSQL', 'Docker']
+  },
+  {
+    id: 'fullstack',
+    category: 'fullstack',
+    title: 'Full-Stack Web Apps',
+    sub: 'React · TypeScript · Node',
+    badge: 'END-TO-END DELIVERY',
+    desc: 'Responsive full-stack web applications and internal developer dashboards built for speed and maintainability.',
+    proof: 'Proof: Shipped DevTinder social platform & multi-institution React portals.',
+    deliverables: [
+      'Type-safe React + TypeScript component architecture',
+      'RESTful API integration with JWT / session auth',
+      'Automated unit & integration testing with Jest'
+    ],
+    tags: ['React', 'TypeScript', 'Redux Toolkit', 'Node.js', 'MongoDB', 'Jest']
+  },
+  {
+    id: 'ui',
+    category: 'ui',
+    title: 'UI/UX & Performance Audits',
+    sub: 'WCAG · Core Web Vitals',
+    badge: 'AUDITS & VITALS',
+    desc: 'Deep-dive accessibility, responsive layout, and Core Web Vitals optimization for high-traffic web portals.',
+    proof: 'Proof: Conducted 2 Government Department UX & accessibility audits.',
+    deliverables: [
+      'WCAG accessibility compliance & keyboard navigation fixes',
+      '15% – 40% speed gains via bundle splitting & asset tuning',
+      'Clean responsive Bento & mobile-first layout polish'
+    ],
+    tags: ['Core Web Vitals', 'WCAG', 'Vite', 'Tailwind CSS', 'Lighthouse']
+  }
+];
+
+const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Discovery & Architecture',
+    desc: 'Mapping system requirements, database schemas, and performance/UI baselines before writing code.'
+  },
+  {
+    step: '02',
+    title: 'Iterative Build',
+    desc: 'Shipping modular React/TypeScript UIs and FastAPI/Node.js services in clean, testable increments.'
+  },
+  {
+    step: '03',
+    title: 'Testing & Hardening',
+    desc: 'Profiling Core Web Vitals, validating API contracts, and tightening auth and error recovery.'
+  },
+  {
+    step: '04',
+    title: 'Deploy & Handoff',
+    desc: 'Containerized CI/CD delivery with clear architecture docs and long-term maintainability.'
+  }
+];
 
 export default function ServicesSection({ activeTab, setActiveTab }) {
-  const services = [
-    { 
-      title: 'AI & RAG Applications', 
-      icon: 'fa-regular fa-brain-circuit', 
-      badge: 'LLMS & PGVECTOR',
-      color: '#ea4335',
-      tags: ['LLMs', 'RAG', 'LangChain', 'OpenAI API', 'Embeddings', 'Semantic Search', 'pgvector'],
-      desc: 'Building RAG-based document Q&A pipelines with ingestion, embeddings, semantic search using Python and PostgreSQL (pgvector), and output checks to reduce unsupported AI answers.' 
-    },
-    { 
-      title: 'Backend APIs & Distributed Systems', 
-      icon: 'fa-regular fa-server', 
-      badge: 'PYTHON, JAVA & NODE.JS',
-      color: '#06b6d4',
-      tags: ['FastAPI', 'Java', 'Node.js', 'Express.js', 'Apache Kafka', 'PostgreSQL', 'MongoDB', 'Docker'],
-      desc: 'Designing and maintaining REST APIs, event-driven services with Apache Kafka, SQL/NoSQL database schemas, RBAC, and containerized Python/Java services with Docker and CI/CD.' 
-    },
-    { 
-      title: 'Full-Stack Web Development', 
-      icon: 'fa-regular fa-code', 
-      badge: 'END-TO-END DELIVERY',
-      color: '#00a3ff',
-      tags: ['React', 'TypeScript', 'Redux Toolkit', 'Vite', 'Tailwind CSS', 'Firebase Auth'],
-      desc: 'Building responsive full-stack web applications and internal developer dashboards with React, TypeScript, and modern backend APIs, tested with Jest.' 
-    }
-  ];
+  const { trackInterest } = usePersonalization();
+  const [selectedId, setSelectedId] = useState(CAPABILITIES[0].id);
 
-  const workflowSteps = [
-    {
-      step: '01',
-      title: 'Discovery & System Audit',
-      icon: 'fa-regular fa-compass',
-      color: '#00a3ff',
-      tag: '⚡ Requirements & Audit',
-      desc: 'Analyzing system requirements, mapping database data flows, and conducting initial performance & UI/UX audits.'
-    },
-    {
-      step: '02',
-      title: 'Architecture & Schema Design',
-      icon: 'fa-regular fa-sitemap',
-      color: '#06b6d4',
-      tag: '📐 Type-Safe DB Models',
-      desc: 'Structuring type-safe component libraries, REST API endpoints, and scalable PostgreSQL/MongoDB database models.'
-    },
-    {
-      step: '03',
-      title: 'Full-Stack Development',
-      icon: 'fa-regular fa-code',
-      color: '#00e6a8',
-      tag: '🚀 React & Backend APIs',
-      desc: 'Building responsive React/Next.js frontends, FastAPI backends, and seamless third-party AI integrations.'
-    },
-    {
-      step: '04',
-      title: 'Speed Tuning & Deployment',
-      icon: 'fa-regular fa-rocket',
-      color: '#00e676',
-      tag: '⚡ 95+ Core Web Vitals',
-      desc: 'Profiling load speeds, optimizing Core Web Vitals, setting up CI/CD, and delivering clean technical documentation.'
-    }
-  ];
+  const activeCap = CAPABILITIES.find((c) => c.id === selectedId) || CAPABILITIES[0];
+
+  const handleSelectCapability = (cap) => {
+    setSelectedId(cap.id);
+    trackInterest(cap.category, 2, `Explored ${cap.title}`);
+  };
 
   return (
     <div className={`tab-pane fade pl--30 pl_md--10 pl_sm--10 ${activeTab === 'service' ? 'show active' : ''}`} id="service" role="tabpanel">
       <div className="personal-portfolio-right-inner-wrapper mt--50 about-tab in-bentogrid">
-        
+
         {/* Banner Card Header */}
-        <div className="banner-personal-portfolio tmponhover paralax-image tmp-card-body with-bento-about-banner tmp-profile-card position-relative mb--30 p-4 p-md-5" style={{ borderRadius: '16px', background: '#10151f', border: '1px solid rgba(0, 163, 255, 0.25)' }}>
+        <div
+          className="banner-personal-portfolio tmponhover paralax-image tmp-card-body with-bento-about-banner tmp-profile-card position-relative mb--30 p-4 p-md-5"
+          style={{
+            borderRadius: '16px',
+            background: '#10151f',
+            border: '1px solid var(--persona-accent-border, rgba(56, 189, 248, 0.25))'
+          }}
+        >
           <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h4 className="subtitle theme-gradient m-0" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
-              <i className="fa-solid fa-layer-group me-2"></i> SERVICES & SPECIALIZATIONS
+              <i className="fa-solid fa-layer-group me-2"></i> SERVICES &amp; SPECIALIZATIONS
             </h4>
             <span style={{ fontSize: '11px', color: '#00e676', backgroundColor: 'rgba(0, 230, 118, 0.12)', padding: '3px 12px', borderRadius: '20px', border: '1px solid rgba(0, 230, 118, 0.3)', fontWeight: '600' }}>
               🟢 Available for Engineering Projects
@@ -79,361 +122,128 @@ export default function ServicesSection({ activeTab, setActiveTab }) {
           </div>
 
           <h1 style={{ fontSize: '28px', color: '#ffffff', fontWeight: '800', lineHeight: '1.3' }}>
-            Engineering Scalable <span style={{ color: '#00a3ff' }}>Full-Stack Web Apps</span> <br />
-            & AI Integrations.
+            Engineering Scalable <span style={{ color: 'var(--persona-accent, #38bdf8)' }}>Full-Stack Web Apps</span> <br />
+            &amp; AI Integrations.
           </h1>
 
           <p className="mt-3" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
-            Delivering end-to-end software solutions — from responsive frontend interfaces and AI pipelines to high-throughput REST APIs and Government-level UI/UX audits.
+            Delivering end-to-end software solutions—from responsive frontend interfaces and AI pipelines to high-throughput REST APIs and Government-level UI/UX audits.
           </p>
 
-          {/* Hero Service Stats Strip */}
-          <div className="d-flex flex-wrap align-items-center mt-4 p-3" style={{ gap: '10px', backgroundColor: 'rgba(255, 255, 255, 0.02)', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              ⚡ 6 Core Specializations
-            </span>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              🚀 15% – 40% Speed Gains
-            </span>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              🏛️ 2 Govt Department Audits
-            </span>
+          {/* 3-Column Mini-Metric Strip */}
+          <div className="services-hero-metrics">
+            <div className="services-metric-card">
+              <span className="services-metric-value">4 Core Pillars</span>
+              <span className="services-metric-label">AI, Backend, Full-Stack, UX Audits</span>
+            </div>
+            <div className="services-metric-card">
+              <span className="services-metric-value">15% – 40%</span>
+              <span className="services-metric-label">Speed &amp; Vitals Gains</span>
+            </div>
+            <div className="services-metric-card">
+              <span className="services-metric-value">2</span>
+              <span className="services-metric-label">Govt Department Audits</span>
+            </div>
           </div>
 
           <div className="tmp-light light-left"></div>
         </div>
 
-        {/* Services Bento Grid */}
+        {/* Interactive Capability Explorer */}
         <div className="mb--50 banner-personal-portfolio signle-section">
-          <div className="section-header pb--30">
-            <h4 className="subtitle" style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '700' }}>
-              <i className="fa-regular fa-gears me-2"></i> WHAT I OFFER
+          <div className="section-header pb--20">
+            <h4 className="subtitle" style={{ color: 'var(--persona-accent, #38bdf8)', fontSize: '13px', fontWeight: '700' }}>
+              <i className="fa-regular fa-gears me-2"></i> CAPABILITY EXPLORER
             </h4>
-            <h2 className="title" style={{ fontSize: '24px', color: '#ffffff', fontWeight: '700' }}>
-              Technical Services & <span style={{ color: '#00a3ff' }}>Capabilities</span>
+            <h2 className="title" style={{ fontSize: '24px', fontWeight: '800', color: '#ffffff' }}>
+              Technical Services &amp; <span style={{ color: 'var(--persona-accent, #38bdf8)' }}>Capabilities</span>
             </h2>
           </div>
 
-          <div className="row g-4">
-            {services.map((item, index) => (
-              <div className="col-lg-6 col-12" key={index}>
-                <div 
-                  className="p-4 h-100 d-flex flex-column justify-content-between position-relative"
-                  style={{
-                    backgroundColor: '#10151f',
-                    borderRadius: '16px',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)',
-                    transition: 'all 0.2s ease-in-out'
-                  }}
-                >
-                  <div>
-                    <div className="d-flex justify-content-between align-items-start mb-3">
-                      <div className="d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: `${item.color}15`, border: `1px solid ${item.color}35`, color: item.color, fontSize: '22px' }}>
-                        <i className={item.icon}></i>
-                      </div>
+          <div className="capability-explorer">
+            <div className="capability-selector" role="tablist" aria-label="Engineering Capabilities">
+              {CAPABILITIES.map((cap) => {
+                const isActive = cap.id === activeCap.id;
+                return (
+                  <button
+                    key={cap.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`capability-tab-btn ${isActive ? 'is-active' : ''}`}
+                    onClick={() => handleSelectCapability(cap)}
+                  >
+                    <span className="capability-tab-title">{cap.title}</span>
+                    <span className="capability-tab-sub">{cap.sub}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-                      <span style={{ fontSize: '10px', backgroundColor: `${item.color}18`, color: item.color, padding: '3px 10px', borderRadius: '4px', fontWeight: '800', border: `1px solid ${item.color}35`, letterSpacing: '0.5px' }}>
-                        {item.badge}
-                      </span>
-                    </div>
-
-                    <h4 style={{ color: '#ffffff', fontSize: '18px', fontWeight: '700', marginBottom: '8px' }}>
-                      {item.title}
-                    </h4>
-
-                    <p style={{ fontSize: '14px', color: '#9098a8', lineHeight: '1.6', margin: '0 0 14px 0' }}>
-                      {item.desc}
-                    </p>
+            <div className="capability-detail-panel" role="tabpanel" aria-label={activeCap.title}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <div>
+                  <div className="capability-detail-header">
+                    <h3 className="capability-detail-title">{activeCap.title}</h3>
+                    <span className="capability-detail-badge">{activeCap.badge}</span>
                   </div>
+                  <p className="capability-detail-desc">{activeCap.desc}</p>
+                </div>
 
-                  {/* Uniform Enclosed Tech Skill Box matching About Page */}
-                  <div>
-                    <div 
-                      className="d-flex flex-wrap align-items-center p-2.5 mb-3" 
-                      style={{ 
-                        gap: '8px', 
-                        backgroundColor: 'rgba(255, 255, 255, 0.02)', 
-                        borderRadius: '10px', 
-                        border: '1px solid rgba(255, 255, 255, 0.05)' 
-                      }}
-                    >
-                      {item.tags.map((tag, tIndex) => (
-                        <span 
-                          key={tIndex}
-                          style={{
-                            fontSize: '11px',
-                            fontWeight: '600',
-                            color: '#70c8ff',
-                            backgroundColor: 'rgba(0, 163, 255, 0.08)',
-                            padding: '4px 10px',
-                            borderRadius: '6px',
-                            border: '1px solid rgba(0, 163, 255, 0.25)',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px'
-                          }}
-                        >
-                          <span style={{ fontSize: '9px', opacity: 0.8, color: '#00a3ff' }}>⚡</span> {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                <div className="capability-proof-callout">{activeCap.proof}</div>
 
-                  <div className="tmp-light light-left"></div>
+                <ul className="capability-deliverables">
+                  {activeCap.deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <div className="capability-tech-pills">
+                  {activeCap.tags.map((tag) => (
+                    <span key={tag} className="capability-tech-pill">{tag}</span>
+                  ))}
                 </div>
               </div>
-            ))}
+
+              <div className="capability-actions">
+                <button
+                  type="button"
+                  className="capability-btn-primary"
+                  onClick={() => setActiveTab?.('contactme')}
+                >
+                  Discuss this scope →
+                </button>
+                <button
+                  type="button"
+                  className="capability-btn-secondary"
+                  onClick={() => setActiveTab?.('projects')}
+                >
+                  View Related Projects
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Engineering Workflow / Integrated Node Pathway Timeline */}
-        <div className="mb--50 banner-personal-portfolio experience-style-list signle-section position-relative">
-          <div className="section-header pb--40">
-            <h4 className="subtitle" style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '700' }}>
-              <i className="fa-regular fa-timeline me-2"></i> WORKFLOW & METHODOLOGY
+        {/* 2x2 Methodology / Process Grid */}
+        <div className="mb--30 banner-personal-portfolio signle-section">
+          <div className="section-header pb--20">
+            <h4 className="subtitle" style={{ color: 'var(--persona-accent, #38bdf8)', fontSize: '13px', fontWeight: '700' }}>
+              <i className="fa-regular fa-diagram-project me-2"></i> METHODOLOGY
             </h4>
-            <h2 className="title" style={{ fontSize: '24px', color: '#ffffff', fontWeight: '700' }}>
-              How I Engineer <span style={{ color: '#00a3ff' }}>Solutions</span>
+            <h2 className="title" style={{ fontSize: '24px', fontWeight: '800', color: '#ffffff' }}>
+              How I <span style={{ color: 'var(--persona-accent, #38bdf8)' }}>Deliver</span>
             </h2>
           </div>
 
-          <div className="position-relative pt-3">
-            {/* Horizontal Pathway Glow Line passing through node centers */}
-            <div 
-              className="d-none d-lg-block position-absolute" 
-              style={{ 
-                top: '27px', 
-                left: '10%', 
-                right: '10%', 
-                height: '4px', 
-                background: 'linear-gradient(90deg, #00a3ff 0%, #00d2ff 33%, #00e6a8 66%, #00e676 100%)', 
-                borderRadius: '4px',
-                boxShadow: '0 0 16px rgba(0, 163, 255, 0.6)',
-                zIndex: 0 
-              }}
-            >
-              {/* Moving Glow Pulse Dot */}
-              <div 
-                style={{
-                  width: '14px',
-                  height: '14px',
-                  borderRadius: '50%',
-                  backgroundColor: '#ffffff',
-                  boxShadow: '0 0 18px #00e676, 0 0 28px #00a3ff',
-                  position: 'absolute',
-                  top: '-5px',
-                  animation: 'servicePathwayPulse 3.5s infinite linear'
-                }}
-              ></div>
-            </div>
-
-            <style>{`
-              @keyframes servicePathwayPulse {
-                0% { left: 0%; opacity: 0.3; }
-                10% { opacity: 1; }
-                90% { opacity: 1; }
-                100% { left: 100%; opacity: 0.3; }
-              }
-            `}</style>
-
-            <div className="row g-4 position-relative" style={{ zIndex: 1 }}>
-              {workflowSteps.map((step, sIndex) => (
-                <div className="col-lg-3 col-md-6 col-12 d-flex flex-column align-items-center" key={sIndex}>
-                  
-                  {/* Glowing Node Circle ON the line */}
-                  <div 
-                    className="d-flex align-items-center justify-content-center mb-4 position-relative"
-                    style={{
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: '50%',
-                      backgroundColor: '#0c1017',
-                      border: `3px solid ${step.color}`,
-                      color: '#ffffff',
-                      fontSize: '17px',
-                      fontWeight: '900',
-                      boxShadow: `0 0 24px ${step.color}80, 0 0 10px ${step.color}40`,
-                      zIndex: 2,
-                      transition: 'transform 0.3s ease, boxShadow 0.3s ease',
-                      background: `radial-gradient(circle, ${step.color}25 0%, #0c1017 80%)`,
-                    }}
-                  >
-                    <span style={{ textShadow: `0 0 10px ${step.color}` }}>{step.step}</span>
-                  </div>
-
-                  {/* Step Bento Card */}
-                  <div 
-                    className="p-4 w-100 h-100 d-flex flex-column justify-content-between position-relative overflow-hidden"
-                    style={{
-                      backgroundColor: '#0d121c',
-                      borderRadius: '20px',
-                      border: `1px solid ${step.color}40`,
-                      borderTop: `3px solid ${step.color}`,
-                      boxShadow: `0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px ${step.color}15`,
-                      transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                      cursor: 'pointer',
-                      backdropFilter: 'blur(12px)',
-                      WebkitBackdropFilter: 'blur(12px)',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'translateY(-8px)';
-                      e.currentTarget.style.borderColor = step.color;
-                      e.currentTarget.style.boxShadow = `0 16px 40px ${step.color}45, 0 0 25px ${step.color}25`;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = 'translateY(0)';
-                      e.currentTarget.style.borderColor = `${step.color}40`;
-                      e.currentTarget.style.boxShadow = `0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px ${step.color}15`;
-                    }}
-                  >
-                    <div>
-                      <div className="d-flex align-items-center justify-content-between mb-3">
-                        <div 
-                          className="d-flex align-items-center justify-content-center"
-                          style={{
-                            width: '44px',
-                            height: '44px',
-                            borderRadius: '14px',
-                            backgroundColor: `${step.color}18`,
-                            border: `1px solid ${step.color}45`,
-                            color: step.color,
-                            fontSize: '19px',
-                            boxShadow: `0 0 12px ${step.color}25`
-                          }}
-                        >
-                          <i className={step.icon}></i>
-                        </div>
-
-                        <span 
-                          style={{ 
-                            fontSize: '10.5px', 
-                            backgroundColor: `${step.color}18`, 
-                            color: step.color, 
-                            padding: '4px 12px', 
-                            borderRadius: '20px', 
-                            fontWeight: '800', 
-                            border: `1px solid ${step.color}45`, 
-                            letterSpacing: '0.6px',
-                            boxShadow: `0 0 10px ${step.color}15`
-                          }}
-                        >
-                          PHASE {step.step}
-                        </span>
-                      </div>
-
-                      <h5 style={{ color: '#ffffff', fontSize: '17px', fontWeight: '800', marginBottom: '10px', letterSpacing: '-0.3px' }}>
-                        {step.title}
-                      </h5>
-
-                      <p style={{ fontSize: '13.5px', color: '#a0a8c0', lineHeight: '1.65', margin: 0 }}>
-                        {step.desc}
-                      </p>
-                    </div>
-
-                    {/* Deliverable Sub-Card Box */}
-                    <div 
-                      className="d-flex align-items-center justify-content-center mt-4 p-2.5"
-                      style={{
-                        backgroundColor: `${step.color}10`,
-                        borderRadius: '12px',
-                        border: `1px solid ${step.color}30`
-                      }}
-                    >
-                      <span 
-                        style={{
-                          fontSize: '11.5px',
-                          color: step.color,
-                          fontWeight: '700',
-                          textAlign: 'center',
-                          letterSpacing: '0.2px'
-                        }}
-                      >
-                        {step.tag}
-                      </span>
-                    </div>
-
-                    <div className="tmp-light light-left"></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Direct Call To Action Card */}
-        <div className="banner-personal-portfolio signle-section mt--40">
-          <div className="p-4 p-md-5 text-center position-relative overflow-hidden" style={{ borderRadius: '18px', background: 'linear-gradient(135deg, rgba(0, 163, 255, 0.08) 0%, #10151f 100%)', border: '1px solid rgba(0, 163, 255, 0.3)', boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)' }}>
-            <h3 style={{ color: '#ffffff', fontSize: '22px', fontWeight: '800', marginBottom: '8px' }}>Need a High-Performance Full-Stack Application?</h3>
-            <p style={{ color: '#9098a8', fontSize: '14.5px', maxWidth: '580px', margin: '0 auto 24px auto', lineHeight: '1.6' }}>
-              Let's collaborate to build your web app, AI feature integration, backend REST API, or conduct a Government-grade UI/UX audit.
-            </p>
-
-            <div className="d-flex flex-wrap align-items-center justify-content-center" style={{ gap: '14px' }}>
-              <button 
-                onClick={() => setActiveTab && setActiveTab('contactme')}
-                className="btn py-2.5 px-4"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: 'linear-gradient(135deg, #00a3ff 0%, #0066ff 100%)',
-                  border: 'none',
-                  borderRadius: '10px',
-                  color: '#ffffff',
-                  fontWeight: '700',
-                  fontSize: '14px',
-                  boxShadow: '0 4px 16px rgba(0, 163, 255, 0.35)',
-                  transition: 'all 0.2s ease-in-out',
-                  width: 'auto'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 22px rgba(0, 163, 255, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 4px 16px rgba(0, 163, 255, 0.35)';
-                }}
-              >
-                <span>Get In Touch</span>
-                <i className="fa-regular fa-paper-plane"></i>
-              </button>
-
-              <a 
-                href="https://github.com/mokarramshahban" 
-                target="_blank" 
-                rel="noreferrer"
-                className="btn py-2.5 px-4"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '10px',
-                  color: '#ffffff',
-                  fontWeight: '600',
-                  fontSize: '14px',
-                  transition: 'all 0.2s ease-in-out',
-                  width: 'auto'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.04)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                <span>GitHub Profile</span>
-                <i className="fa-brands fa-github"></i>
-              </a>
-            </div>
-            <div className="tmp-light light-center"></div>
+          <div className="methodology-grid">
+            {WORKFLOW_STEPS.map((step) => (
+              <div key={step.step} className="methodology-step-card">
+                <span className="methodology-step-num">{step.step}</span>
+                <h4 className="methodology-step-title">{step.title}</h4>
+                <p className="methodology-step-desc">{step.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
 

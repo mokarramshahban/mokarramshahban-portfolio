@@ -123,7 +123,7 @@ export default function ProjectsSection({ activeTab }) {
                     backgroundColor: '#141821',
                     border: '1px solid rgba(255, 255, 255, 0.2)',
                     borderRadius: '12px',
-                    color: '#00a3ff',
+                    color: 'var(--persona-accent, #00a3ff)',
                     fontWeight: '600',
                     padding: '10px 36px 10px 16px',
                     fontSize: '14px',
@@ -148,7 +148,7 @@ export default function ProjectsSection({ activeTab }) {
                     right: '16px', 
                     top: '50%', 
                     transform: 'translateY(-50%)', 
-                    color: '#00a3ff', 
+                    color: 'var(--persona-accent, #00a3ff)', 
                     pointerEvents: 'none',
                     fontSize: '12px'
                   }}
@@ -172,9 +172,9 @@ export default function ProjectsSection({ activeTab }) {
                 <button 
                   onClick={() => { setSelectedTag('All'); setSearchQuery(''); }}
                   style={{
-                    backgroundColor: 'rgba(0, 163, 255, 0.15)',
+                    backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))',
                     border: '1px solid rgba(0, 163, 255, 0.4)',
-                    color: '#00a3ff',
+                    color: 'var(--persona-accent, #00a3ff)',
                     borderRadius: '8px',
                     padding: '6px 16px',
                     fontSize: '13px',
@@ -202,8 +202,8 @@ export default function ProjectsSection({ activeTab }) {
                                 fontWeight: '600', 
                                 padding: '2px 8px', 
                                 borderRadius: '6px', 
-                                backgroundColor: 'rgba(0, 163, 255, 0.15)', 
-                                color: '#00a3ff' 
+                                backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', 
+                                color: 'var(--persona-accent, #00a3ff)' 
                               }}
                             >
                               {project.language || 'Code'}
@@ -266,12 +266,12 @@ export default function ProjectsSection({ activeTab }) {
                         <div 
                           className="p-3 mb-3" 
                           style={{ 
-                            backgroundColor: 'rgba(0, 163, 255, 0.05)', 
+                            backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.05))', 
                             borderLeft: '3px solid #00a3ff',
                             borderRadius: '0 8px 8px 0'
                           }}
                         >
-                          <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px', color: '#00a3ff', fontWeight: '700', display: 'block', marginBottom: '4px' }}>
+                          <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--persona-accent, #00a3ff)', fontWeight: '700', display: 'block', marginBottom: '4px' }}>
                             💡 Key Takeaway / Highlight
                           </span>
                           <p style={{ color: '#d0d5e5', fontSize: '13px', margin: 0, fontStyle: 'italic' }}>
