@@ -27,7 +27,7 @@ import PageSkeleton from './components/PageSkeleton';
 import Modals from './components/Modals';
 import ChatWidget from './components/ChatWidget';
 import { PersonalizationProvider } from './context/PersonalizationContext';
-import { PuterConsentProvider } from './context/PuterConsentContext';
+import { PuterConsentProvider, usePuterConsent } from './context/PuterConsentContext';
 import PersonalizationBadge from './components/PersonalizationBadge';
 
 const HomeSection = lazy(() => import('./components/HomeSection'));
@@ -36,6 +36,46 @@ const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
 const ServicesSection = lazy(() => import('./components/ServicesSection'));
 const ContactSection = lazy(() => import('./components/ContactSection'));
 const PrivacyPolicySection = lazy(() => import('./components/PrivacyPolicySection'));
+
+function PuterFooterPill() {
+  const { isPuterSignedIn, signOutPuter } = usePuterConsent();
+  if (!isPuterSignedIn) return null;
+
+  return (
+    <>
+      <span className="mx-2">·</span>
+      <button
+        type="button"
+        onClick={signOutPuter}
+        title="Sign out of Puter.js"
+        style={{
+          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          border: '1px solid rgba(16, 185, 129, 0.3)',
+          borderRadius: '999px',
+          padding: '2px 10px',
+          color: '#6ee7b7',
+          fontSize: '11.5px',
+          fontWeight: '600',
+          cursor: 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '6px'
+        }}
+      >
+        <span
+          style={{
+            width: '6px',
+            height: '6px',
+            borderRadius: '50%',
+            backgroundColor: '#10b981',
+            display: 'inline-block'
+          }}
+        />
+        Puter AI • Sign Out
+      </button>
+    </>
+  );
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -112,6 +152,7 @@ export default function App() {
           >
             Privacy Policy
           </button>
+          <PuterFooterPill />
         </footer>
 
         {/* Vercel Analytics */}

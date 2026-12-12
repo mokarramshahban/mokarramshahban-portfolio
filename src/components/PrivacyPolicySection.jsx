@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
+import { usePuterConsent } from '../context/PuterConsentContext';
 
 export default function PrivacyPolicySection({ setActiveTab }) {
+  const { isPuterSignedIn, puterUser, signOutPuter } = usePuterConsent();
   const [resetMessage, setResetMessage] = useState('');
+  const [signOutMessage, setSignOutMessage] = useState('');
+
+  const handleSignOut = async () => {
+    await signOutPuter();
+    setSignOutMessage('Signed out of Puter.js.');
+  };
 
   const handleResetConsentAndCache = () => {
     try {
@@ -94,6 +102,57 @@ export default function PrivacyPolicySection({ setActiveTab }) {
             <p style={{ margin: 0 }}>
               This portfolio <strong>does not collect, view, or store</strong> any Puter login details, passwords, tokens, or account data. All authentication and AI session handling are managed independently by Puter directly in your browser under Puter&apos;s own terms and privacy policy.
             </p>
+
+            <div className="mt-3 d-flex flex-wrap align-items-center gap-3">
+              <span
+                style={{
+                  fontSize: '12.5px',
+                  fontWeight: '600',
+                  color: isPuterSignedIn ? '#10b981' : '#94a3b8',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <span
+                  style={{
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    backgroundColor: isPuterSignedIn ? '#10b981' : '#64748b',
+                    display: 'inline-block'
+                  }}
+                />
+                {isPuterSignedIn
+                  ? `Connected to Puter.js${puterUser?.username ? ` (${puterUser.username})` : ''}`
+                  : 'Not signed in'}
+              </span>
+
+              {isPuterSignedIn && (
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="btn btn-sm"
+                  style={{
+                    backgroundColor: 'rgba(239, 68, 68, 0.14)',
+                    color: '#fca5a5',
+                    border: '1px solid rgba(239, 68, 68, 0.35)',
+                    borderRadius: '10px',
+                    padding: '6px 12px',
+                    fontSize: '12.5px',
+                    fontWeight: '700'
+                  }}
+                >
+                  Sign Out of Puter
+                </button>
+              )}
+
+              {signOutMessage && (
+                <span style={{ fontSize: '12.5px', color: '#10b981', fontWeight: '600' }}>
+                  {signOutMessage}
+                </span>
+              )}
+            </div>
           </div>
 
           <div

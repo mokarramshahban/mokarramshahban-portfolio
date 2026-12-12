@@ -1,16 +1,28 @@
-import React, { createContext, useContext, useState, useRef, useCallback } from 'react';
+import React, { createContext, useContext, useState, useRef, useCallback, useEffect } from 'react';
 import puter from '@heyputer/puter.js';
 import PuterConsentModal from '../components/PuterConsentModal';
 
 const PuterConsentContext = createContext({
-  requestPuterConsent: async () => false
+  requestPuterConsent: async () => false,
+  isPuterSignedIn: false,
+  puterUser: null,
+  signOutPuter: async () => {},
+  refreshPuterAuthState: async () => {}
 });
 
 const CONSENT_STORAGE_KEY = 'puter_ai_consent';
 
-function isPuterSignedIn() {
+function getPuterAuth() {
   try {
-    const auth = puter?.auth || (typeof window !== 'undefined' ? window.puter?.auth : null);
+    return puter?.auth || (typeof window !== 'undefined' ? window.puter?.auth : null);
+  } catch {
+    return null;
+  }
+}
+
+function checkPuterSignedIn() {
+  try {
+    const auth = getPuterAuth();
     return Boolean(auth?.isSignedIn?.());
   } catch {
     return false;
@@ -27,10 +39,39 @@ function hasStoredConsent() {
 
 export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isPuterSignedIn, setIsPuterSignedIn] = useState(() => checkPuterSignedIn());
+  const [puterUser, setPuterUser] = useState(null);
   const resolverRef = useRef(null);
 
+  const refreshPuterAuthState = useCallback(async () => {
+    const signedIn = checkPuterSignedIn();
+    setIsPuterSignedIn(signedIn);
+    if (signedIn) {
+      try {
+        const auth = getPuterAuth();
+        const user = await auth?.getUser?.();
+        setPuterUser(user || null);
+      } catch {
+        setPuterUser(null);
+      }
+    } else {
+      setPuterUser(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshPuterAuthState();
+
+    const handleFocus = () => {
+      refreshPuterAuthState();
+    };
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
+  }, [refreshPuterAuthState]);
+
   const requestPuterConsent = useCallback(() => {
-    if (hasStoredConsent() || isPuterSignedIn()) {
+    if (hasStoredConsent() || checkPuterSignedIn()) {
+      refreshPuterAuthState();
       return Promise.resolve(true);
     }
 
@@ -43,7 +84,7 @@ export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
       resolverRef.current = resolve;
       setIsOpen(true);
     });
-  }, []);
+  }, [refreshPuterAuthState]);
 
   const handleAccept = useCallback(() => {
     try {
@@ -58,7 +99,8 @@ export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
       resolverRef.current(true);
       resolverRef.current = null;
     }
-  }, []);
+    refreshPuterAuthState();
+  }, [refreshPuterAuthState]);
 
   const handleCancel = useCallback(() => {
     setIsOpen(false);
@@ -79,8 +121,34 @@ export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
     }
   }, [onOpenPrivacyPolicy]);
 
+  const signOutPuter = useCallback(async () => {
+    try {
+      const auth = getPuterAuth();
+      await auth?.signOut?.();
+    } catch {
+      // Ignore sign-out errors
+    }
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    setIsPuterSignedIn(false);
+    setPuterUser(null);
+  }, []);
+
   return (
-    <PuterConsentContext.Provider value={{ requestPuterConsent }}>
+    <PuterConsentContext.Provider
+      value={{
+        requestPuterConsent,
+        isPuterSignedIn,
+        puterUser,
+        signOutPuter,
+        refreshPuterAuthState
+      }}
+    >
       {children}
       <PuterConsentModal
         isOpen={isOpen}
