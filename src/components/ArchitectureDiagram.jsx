@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { usePersonalization } from '../context/PersonalizationContext';
 import '../styles/ArchitectureDiagram.css';
 
 export default function ArchitectureDiagram({ architecture }) {
+  const { trackInterest } = usePersonalization();
   const nodes = architecture?.nodes || [];
   const edges = architecture?.edges || [];
   const [activeId, setActiveId] = useState(() => nodes[0]?.id || null);
@@ -58,7 +60,11 @@ export default function ArchitectureDiagram({ architecture }) {
                 role="tab"
                 aria-selected={isActive}
                 className={`arch-node-btn ${isActive ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}`}
-                onClick={() => setActiveId(node.id)}
+                onClick={() => {
+                  setActiveId(node.id);
+                  const cat = node.layer === 'Client' ? 'ui' : 'systems';
+                  trackInterest(cat, 1, `Explored ${node.label} node`);
+                }}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
               >
                 <div className="arch-node-layer">

@@ -8,6 +8,7 @@ import { usePersonalization } from '../context/PersonalizationContext';
 import { sortProjectsByPersona } from '../utils/personaEngine';
 
 export default function ProjectsSection({ activeTab }) {
+  const { trackInteraction, trackInterest, themeConfig } = usePersonalization();
   const [selectedTag, setSelectedTag] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedArchProject, setSelectedArchProject] = useState(null);
@@ -18,13 +19,15 @@ export default function ProjectsSection({ activeTab }) {
       if (!targetName) return;
       const match = projectsData.find((p) => p.name.toLowerCase() === targetName);
       if (match) {
+        const isSys = /schedaro/i.test(match.name);
+        trackInterest(isSys ? 'systems' : 'fullstack', 3, `Inspected ${match.name} Architecture`);
         setSelectedArchProject(match);
       }
     };
     window.addEventListener('open-project-architecture', handleOpenArch);
     return () => window.removeEventListener('open-project-architecture', handleOpenArch);
-  }, []);
-  const { trackInteraction, themeConfig } = usePersonalization();
+  }, [trackInterest]);
+
 
   // Curate high-impact tech tags for dropdown filtering
   const featuredTags = ['All', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'Full Stack', 'Tailwind CSS', 'REST API', 'Socket.io', 'UI/UX Design'];
@@ -304,7 +307,11 @@ export default function ProjectsSection({ activeTab }) {
                       {getProjectArchitecture(project) && (
                         <button
                           type="button"
-                          onClick={() => setSelectedArchProject(project)}
+                          onClick={() => {
+                            const isSys = /schedaro/i.test(project.name);
+                            trackInterest(isSys ? 'systems' : 'fullstack', 3, `Inspected ${project.name} Architecture`);
+                            setSelectedArchProject(project);
+                          }}
                           className="w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
                           style={{
                             backgroundColor: 'var(--persona-accent-soft, rgba(56, 189, 248, 0.12))',

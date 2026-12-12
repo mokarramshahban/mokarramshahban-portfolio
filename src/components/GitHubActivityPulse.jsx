@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { fetchGitHubActivity, formatRelativeTime } from '../services/githubActivity';
+import { usePersonalization } from '../context/PersonalizationContext';
 import '../styles/GitHubActivityPulse.css';
 
 const REFRESH_COOLDOWN_MS = 15000;
 
 export default function GitHubActivityPulse() {
+  const { trackInterest } = usePersonalization();
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [lastRefreshAt, setLastRefreshAt] = useState(0);
@@ -99,6 +101,7 @@ export default function GitHubActivityPulse() {
                     rel="noopener noreferrer"
                     className="gh-commit-msg"
                     title={c.message}
+                    onClick={() => trackInterest('systems', 1, 'Inspected GitHub Commit')}
                   >
                     {c.message}
                   </a>

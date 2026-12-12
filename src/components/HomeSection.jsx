@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import AIFeaturesSection from './AIFeaturesSection.jsx';
+import PortfolioTelemetry from './PortfolioTelemetry.jsx';
+import { usePersonalization } from '../context/PersonalizationContext';
 
 export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, onOpenTerminal }) {
+  const { trackInterest } = usePersonalization();
   const [hubTab, setHubTab] = useState('tools'); // 'tools' | 'ai'
   const experienceItems = [
     { 
@@ -120,24 +123,6 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
               >
                 <i className="fa-regular fa-code-branch me-2"></i>View Projects
               </button>
-              {/* TODO: Replace href with actual CV PDF path once provided in ./public/ */}
-              <a
-                href="/Mokarram_Shahban_CV.pdf"
-                download
-                className="btn btn-sm"
-                style={{ backgroundColor: 'rgba(255,255,255,0.08)', color: '#ffffff', border: '1px solid rgba(255,255,255,0.2)', fontWeight: '600', borderRadius: '8px', padding: '8px 16px' }}
-              >
-                <i className="fa-regular fa-file-arrow-down me-2"></i>Download CV
-              </a>
-              <a
-                href="https://www.linkedin.com/in/mokarram-shahban/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm"
-                style={{ backgroundColor: 'rgba(0, 119, 181, 0.2)', color: '#ffffff', border: '1px solid rgba(0, 119, 181, 0.5)', fontWeight: '600', borderRadius: '8px', padding: '8px 16px' }}
-              >
-                <i className="fa-brands fa-linkedin-in me-2"></i>LinkedIn
-              </a>
             </div>
             <div className="tmp-light light-left"></div>
           </div>
@@ -666,7 +651,10 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
                 role="tab"
                 aria-selected={hubTab === 'ai'}
                 className={`hub-tab-btn ${hubTab === 'ai' ? 'is-active' : ''}`}
-                onClick={() => setHubTab('ai')}
+                onClick={() => {
+                  setHubTab('ai');
+                  trackInterest('ai', 2, 'Explored AI Systems');
+                }}
               >
                 AI Systems (4)
               </button>
@@ -743,6 +731,9 @@ export default function HomeSection({ activeTab, setActiveTab, onOpenPalette, on
             <AIFeaturesSection setActiveTab={setActiveTab} />
           )}
         </div>
+
+        {/* Live Portfolio Telemetry Strip */}
+        <PortfolioTelemetry />
 
       </div>
     </div>

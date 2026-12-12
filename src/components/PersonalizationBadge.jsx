@@ -45,7 +45,18 @@ function ScoreBar({ label, emoji, value, max, color }) {
 // Main Badge Component
 // ---------------------------------------------------------------------------
 export default function PersonalizationBadge() {
-  const { activePersona, themeConfig, scores, resetPersona, overridePersona } = usePersonalization();
+  const {
+    activePersona,
+    themeConfig,
+    scores,
+    isManualOverride,
+    lastSignal,
+    signalHistory,
+    resetPersona,
+    overridePersona,
+    resumeAutoAdaptive,
+  } = usePersonalization();
+  const [showDetails, setShowDetails] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   const maxScore = Math.max(...Object.values(scores), 1);
@@ -183,8 +194,42 @@ export default function PersonalizationBadge() {
 
           {/* Header */}
           <div className="mb-3" style={{ paddingRight: '36px' }}>
-            <div style={{ fontSize: '10px', color: themeConfig.theme['--persona-badge-color'], fontWeight: '800', letterSpacing: '1px', marginBottom: '3px' }}>
-              ADAPTIVE THEME ENGINE
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+              <span style={{ fontSize: '10px', color: themeConfig.theme['--persona-badge-color'], fontWeight: '800', letterSpacing: '1px' }}>
+                ADAPTIVE THEME ENGINE
+              </span>
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontWeight: '700',
+                  padding: '2px 8px',
+                  borderRadius: '999px',
+                  backgroundColor: isManualOverride ? 'rgba(245, 158, 11, 0.14)' : 'rgba(16, 185, 129, 0.14)',
+                  border: isManualOverride ? '1px solid rgba(245, 158, 11, 0.35)' : '1px solid rgba(16, 185, 129, 0.35)',
+                  color: isManualOverride ? '#fbbf24' : '#6ee7b7',
+                }}
+              >
+                {isManualOverride ? 'Manual Override' : 'Auto-Adaptive'}
+              </span>
+              {isManualOverride && (
+                <button
+                  type="button"
+                  onClick={resumeAutoAdaptive}
+                  style={{
+                    width: 'auto',
+                    fontSize: '10px',
+                    fontWeight: '700',
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                    backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                    border: '1px solid rgba(56, 189, 248, 0.35)',
+                    color: '#38bdf8',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Resume Auto
+                </button>
+              )}
             </div>
             <h5 style={{ color: '#fff', fontWeight: '800', fontSize: '16px', margin: 0 }}>
               {themeConfig.emoji} {themeConfig.label}
@@ -192,7 +237,7 @@ export default function PersonalizationBadge() {
           </div>
 
           <p style={{ fontSize: '12.5px', color: '#9098a8', lineHeight: '1.5', marginBottom: '18px' }}>
-            Your portfolio theme adapts automatically based on your interactions, or you can pick a manual theme below.
+            This portfolio&apos;s theme adapts automatically based on your interactions, or you can pick a manual theme below.
           </p>
 
           {/* Score Breakdown */}
@@ -210,6 +255,90 @@ export default function PersonalizationBadge() {
                 color={p.theme['--persona-badge-color']}
               />
             ))}
+            <div style={{ marginTop: '10px', fontSize: '11.5px', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+                <span aria-hidden="true">⚡</span>
+                <span>
+                  {lastSignal
+                    ? `Last signal: ${lastSignal}`
+                    : 'Interact with tools, projects, or skills to see live scoring'}
+                </span>
+              </div>
+              {signalHistory.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowDetails((prev) => !prev)}
+                  style={{
+                    width: 'auto',
+                    flex: '0 0 auto',
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    color: '#38bdf8',
+                    fontSize: '11px',
+                    fontWeight: '700',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {showDetails ? 'Hide details ▴' : 'View details ▾'}
+                </button>
+              )}
+            </div>
+
+            {showDetails && signalHistory.length > 0 && (
+              <div
+                style={{
+                  marginTop: '8px',
+                  maxHeight: '140px',
+                  overflowY: 'auto',
+                  backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderRadius: '10px',
+                  padding: '8px 10px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                }}
+              >
+                {signalHistory.filter((item) => item && typeof item === 'object').map((item, idx) => {
+                  const CATEGORY_COLORS = {
+                    frontend: '#00a3ff',
+                    ui: '#00a3ff',
+                    backend: '#10b981',
+                    systems: '#10b981',
+                    fullstack: '#a855f7',
+                    ai: '#f59e0b',
+                  };
+                  const pillColor = CATEGORY_COLORS[item?.category] || '#38bdf8';
+                  const ts = typeof item?.timestamp === 'number' ? item.timestamp : null;
+                  const mins = ts ? Math.max(0, Math.floor((Date.now() - ts) / 60000)) : null;
+                  const relTime = mins === null ? 'recently' : mins < 1 ? 'just now' : `${mins}m ago`;
+                  return (
+                    <div
+                      key={`${ts || idx}-${idx}`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        fontSize: '11px',
+                      }}
+                    >
+                      <span style={{ color: '#cbd5e1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {item?.reason || 'Portfolio interaction'}
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                        <span style={{ color: pillColor, fontWeight: '700' }}>
+                          +{item?.points ?? 1} {item?.label || 'Signal'}
+                        </span>
+                        <span style={{ color: '#64748b' }}>{relTime}</span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Manual Theme Override Grid */}

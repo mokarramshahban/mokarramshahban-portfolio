@@ -1,41 +1,54 @@
 /**
  * Personalization Context Provider
  *
- * Maintains visitor interaction state (clickHistory, activePersona, scoreBreakdown)
- * across the entire portfolio session. Persists to sessionStorage so navigation
- * between tabs preserves the detected persona.
- *
- * Usage:
- *   const { trackInteraction, activePersona, themeConfig, scores } = usePersonalization();
+ * Maintains visitor interaction state (clickHistory, interestScores, activePersona, lastSignal)
+ * across the portfolio. Persists to localStorage so scores and theme preferences survive reloads.
  */
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import {
-  calculateDominantPersona,
   calculateScores,
   getThemeConfig,
   applyThemeToRoot,
 } from '../utils/personaEngine';
 
-// ---------------------------------------------------------------------------
-// Context Shape
-// ---------------------------------------------------------------------------
+const CATEGORY_MAP = {
+  ui: 'frontend',
+  frontend: 'frontend',
+  systems: 'backend',
+  backend: 'backend',
+  fullstack: 'fullstack',
+  ai: 'ai',
+};
+
+const CATEGORY_LABELS = {
+  frontend: 'UI',
+  backend: 'Systems',
+  fullstack: 'Full-Stack',
+  ai: 'AI',
+};
+
+const DEFAULT_SCORES = { frontend: 0, backend: 0, fullstack: 0, ai: 0 };
+
 const PersonalizationContext = createContext({
   clickHistory: [],
   activePersona: 'fullstack',
   themeConfig: null,
-  scores: { frontend: 0, backend: 0, fullstack: 0, ai: 0 },
+  scores: DEFAULT_SCORES,
   isPersonaActive: false,
+  isManualOverride: false,
+  lastSignal: '',
+  signalHistory: [],
   trackInteraction: () => {},
+  trackInterest: () => {},
   resetPersona: () => {},
   overridePersona: () => {},
+  resumeAutoAdaptive: () => {},
 });
 
-// ---------------------------------------------------------------------------
-// Storage Helpers
-// ---------------------------------------------------------------------------
 const STORAGE_KEY = 'portfolio_persona_history';
 const OVERRIDE_KEY = 'portfolio_persona_override';
+const TELEMETRY_KEY = 'portfolio_adaptive_telemetry_v1';
 
 function loadFromSession() {
   try {
@@ -46,81 +59,161 @@ function loadFromSession() {
   }
 }
 
-function loadOverrideFromSession() {
+function loadOverride() {
   try {
-    return sessionStorage.getItem(OVERRIDE_KEY) || null;
+    return localStorage.getItem(OVERRIDE_KEY) || sessionStorage.getItem(OVERRIDE_KEY) || null;
   } catch {
     return null;
   }
 }
 
-function saveToSession(history) {
+function loadTelemetry() {
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    const raw = localStorage.getItem(TELEMETRY_KEY);
+    if (!raw) return { scores: DEFAULT_SCORES, lastSignal: '', signalHistory: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+      lastSignal: typeof parsed.lastSignal === 'string' ? parsed.lastSignal : '',
+      signalHistory: Array.isArray(parsed.signalHistory)
+        ? parsed.signalHistory.filter((item) => item && typeof item === 'object')
+        : [],
+    };
   } catch {
-    // silent — sessionStorage blocked (e.g. private mode edge case)
+    return { scores: DEFAULT_SCORES, lastSignal: '', signalHistory: [] };
   }
 }
 
-// ---------------------------------------------------------------------------
-// Provider
-// ---------------------------------------------------------------------------
 export function PersonalizationProvider({ children }) {
   const [clickHistory, setClickHistory] = useState(() => loadFromSession());
-  const [overrideId, setOverrideId] = useState(() => loadOverrideFromSession());
+  const [overrideId, setOverrideId] = useState(() => loadOverride());
+  const [telemetry, setTelemetry] = useState(() => loadTelemetry());
+  const cooldownRef = useRef({});
 
-  // Derived state
-  const dominantPersona = calculateDominantPersona(clickHistory);
+  const scores = useMemo(() => {
+    const tagScores = calculateScores(clickHistory);
+    return {
+      frontend: (tagScores.frontend || 0) + (telemetry.scores.frontend || 0),
+      backend: (tagScores.backend || 0) + (telemetry.scores.backend || 0),
+      fullstack: (tagScores.fullstack || 0) + (telemetry.scores.fullstack || 0),
+      ai: (tagScores.ai || 0) + (telemetry.scores.ai || 0),
+    };
+  }, [clickHistory, telemetry.scores]);
+
+  // Auto-adaptive threshold: >= 4 pts and ahead of runner-up by >= 2 pts
+  const dominantPersona = useMemo(() => {
+    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const [topKey, topVal] = sorted[0] || ['fullstack', 0];
+    const runnerVal = sorted[1]?.[1] || 0;
+    if (topVal >= 4 && topVal - runnerVal >= 2) {
+      return topKey;
+    }
+    return 'frontend';
+  }, [scores]);
+
   const activePersona = overrideId || dominantPersona;
   const themeConfig = getThemeConfig(activePersona);
-  const scores = calculateScores(clickHistory);
-  const totalSignals = clickHistory.length;
-  const isPersonaActive = totalSignals >= 2 || overrideId !== null;
+  const totalPoints = scores.frontend + scores.backend + scores.fullstack + scores.ai;
+  const isPersonaActive = totalPoints >= 2 || overrideId !== null;
+  const isManualOverride = overrideId !== null;
 
   // Apply CSS variables to root whenever persona changes
   useEffect(() => {
     applyThemeToRoot(themeConfig.theme);
   }, [activePersona, themeConfig]);
 
-  // Persist history to sessionStorage
+  // Persist session history & localStorage telemetry
   useEffect(() => {
-    saveToSession(clickHistory);
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(clickHistory));
+    } catch {}
   }, [clickHistory]);
 
-  /**
-   * Track a tag/category click interaction.
-   * @param {string} tag - e.g. 'React.js', 'Node.js', 'Python'
-   */
+  useEffect(() => {
+    try {
+      localStorage.setItem(TELEMETRY_KEY, JSON.stringify(telemetry));
+    } catch {}
+  }, [telemetry]);
+
   const trackInteraction = useCallback((tag) => {
     if (!tag) return;
     setClickHistory((prev) => [...prev, tag]);
-    // Clear manual override when new interactions come in
-    setOverrideId(null);
-    try { sessionStorage.removeItem(OVERRIDE_KEY); } catch {}
+    setTelemetry((prev) => ({
+      ...prev,
+      lastSignal: `Clicked ${tag}`,
+      signalHistory: [
+        {
+          reason: `Clicked ${tag}`,
+          category: 'fullstack',
+          label: 'Tag',
+          points: 1,
+          timestamp: Date.now(),
+        },
+        ...(prev.signalHistory || []),
+      ].slice(0, 12),
+    }));
   }, []);
 
-  /**
-   * Reset all interaction history and return to default Electric Blue theme.
-   */
+  const trackInterest = useCallback((category, points = 1, reason = '') => {
+    const mapped = CATEGORY_MAP[String(category || '').toLowerCase()];
+    if (!mapped || !points) return;
+
+    const dedupeKey = `${mapped}:${reason || 'action'}`;
+    const now = Date.now();
+    if (cooldownRef.current[dedupeKey] && now - cooldownRef.current[dedupeKey] < 15000) {
+      return;
+    }
+    cooldownRef.current[dedupeKey] = now;
+
+    const label = CATEGORY_LABELS[mapped] || mapped;
+    const signalText = reason ? `${reason} (+${points} ${label})` : `+${points} ${label}`;
+
+    setTelemetry((prev) => ({
+      scores: {
+        ...prev.scores,
+        [mapped]: (prev.scores[mapped] || 0) + points,
+      },
+      lastSignal: signalText,
+      signalHistory: [
+        {
+          reason: reason || `Interacted (${label})`,
+          category: mapped,
+          label,
+          points,
+          timestamp: now,
+        },
+        ...(prev.signalHistory || []),
+      ].slice(0, 12),
+    }));
+  }, []);
+
   const resetPersona = useCallback(() => {
     setClickHistory([]);
     setOverrideId(null);
+    setTelemetry({ scores: DEFAULT_SCORES, lastSignal: '', signalHistory: [] });
     try {
       sessionStorage.removeItem(STORAGE_KEY);
       sessionStorage.removeItem(OVERRIDE_KEY);
+      localStorage.removeItem(OVERRIDE_KEY);
+      localStorage.removeItem(TELEMETRY_KEY);
     } catch {}
     const defaultTheme = getThemeConfig('frontend').theme;
     applyThemeToRoot(defaultTheme);
   }, []);
 
-  /**
-   * Manually force a specific persona (visitor override).
-   * @param {string} personaId - 'frontend' | 'backend' | 'fullstack' | 'ai'
-   */
   const overridePersona = useCallback((personaId) => {
     setOverrideId(personaId);
     try {
       sessionStorage.setItem(OVERRIDE_KEY, personaId);
+      localStorage.setItem(OVERRIDE_KEY, personaId);
+    } catch {}
+  }, []);
+
+  const resumeAutoAdaptive = useCallback(() => {
+    setOverrideId(null);
+    try {
+      sessionStorage.removeItem(OVERRIDE_KEY);
+      localStorage.removeItem(OVERRIDE_KEY);
     } catch {}
   }, []);
 
@@ -132,9 +225,14 @@ export function PersonalizationProvider({ children }) {
         themeConfig,
         scores,
         isPersonaActive,
+        isManualOverride,
+        lastSignal: telemetry.lastSignal,
+        signalHistory: telemetry.signalHistory || [],
         trackInteraction,
+        trackInterest,
         resetPersona,
         overridePersona,
+        resumeAutoAdaptive,
       }}
     >
       {children}
@@ -142,9 +240,6 @@ export function PersonalizationProvider({ children }) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// Custom Hook
-// ---------------------------------------------------------------------------
 export function usePersonalization() {
   return useContext(PersonalizationContext);
 }

@@ -32,7 +32,7 @@ const TAB_MAP = {
 };
 
 export default function MiniTerminal({ isOpen, onClose, onToggle, setActiveTab }) {
-  const { themeConfig, overridePersona, resetPersona } = usePersonalization();
+  const { themeConfig, overridePersona, resetPersona, trackInterest } = usePersonalization();
   const [input, setInput] = useState('');
   const [cmdHistory, setCmdHistory] = useState([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -77,9 +77,10 @@ export default function MiniTerminal({ isOpen, onClose, onToggle, setActiveTab }
   // Auto-focus input when opened
   useEffect(() => {
     if (isOpen) {
+      trackInterest('systems', 2, 'Opened Developer CLI');
       setTimeout(() => inputRef.current?.focus(), 20);
     }
-  }, [isOpen]);
+  }, [isOpen, trackInterest]);
 
   // Auto-scroll to latest output
   useEffect(() => {
@@ -91,6 +92,8 @@ export default function MiniTerminal({ isOpen, onClose, onToggle, setActiveTab }
   const runCommand = useCallback(async (rawCmd) => {
     const trimmed = rawCmd.trim();
     if (!trimmed) return;
+
+    trackInterest('systems', 1, `CLI: ${trimmed.split(/\s+/)[0]}`);
 
     setCmdHistory((prev) => [trimmed, ...prev].slice(0, 30));
     setHistoryIndex(-1);
