@@ -2,9 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import puter from '@heyputer/puter.js';
 import { knowledgeBase, formatKnowledgeBaseForAI } from '../data/knowledgeBase';
 import { usePuterConsent } from '../context/PuterConsentContext';
+import { usePersonalization } from '../context/PersonalizationContext';
 
 export default function ChatWidget() {
   const { requestPuterConsent } = usePuterConsent();
+  const { trackInterest } = usePersonalization();
   const [isOpen, setIsOpen] = useState(false);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -21,6 +23,7 @@ export default function ChatWidget() {
   ]);
   const messagesEndRef = useRef(null);
   const chipsContainerRef = useRef(null);
+  const prevOpenRef = useRef(false);
 
   // Auto-scroll to bottom of chat
   const scrollToBottom = () => {
@@ -32,6 +35,13 @@ export default function ChatWidget() {
       scrollToBottom();
     }
   }, [messages, isOpen]);
+
+  useEffect(() => {
+    if (isOpen && !prevOpenRef.current) {
+      trackInterest('ai', 3, 'Opened AI Assistant');
+    }
+    prevOpenRef.current = isOpen;
+  }, [isOpen, trackInterest]);
 
   useEffect(() => {
     const handleOpenChat = () => setIsOpen(true);

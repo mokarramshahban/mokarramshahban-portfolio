@@ -10,7 +10,7 @@ export default function CommandPalette({
   setActiveTab,
   onOpenTerminal
 }) {
-  const { activePersona, overridePersona, resetPersona } = usePersonalization();
+  const { activePersona, overridePersona, resetPersona, trackInterest } = usePersonalization();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedToast, setCopiedToast] = useState(false);
@@ -38,11 +38,12 @@ export default function CommandPalette({
 
   useEffect(() => {
     if (isOpen) {
+      trackInterest('ui', 2, 'Opened Command Palette');
       setQuery('');
       setActiveIndex(0);
       setTimeout(() => inputRef.current?.focus(), 20);
     }
-  }, [isOpen]);
+  }, [isOpen, trackInterest]);
 
   const actions = useMemo(() => {
     const p = knowledgeBase.personalInfo;
