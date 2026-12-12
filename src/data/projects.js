@@ -52,8 +52,9 @@ export const projects = [
       fullstack: 0.95,
       database: 0.90
     },
-    repoUrl: 'https://github.com/mokarramshahban/DevTinder',
-    demoUrl: 'https://github.com/mokarramshahban/DevTinder'
+    isPrivate: true,
+    repoUrl: '',
+    demoUrl: ''
   },
   {
     id: 'flixfusion-streaming',

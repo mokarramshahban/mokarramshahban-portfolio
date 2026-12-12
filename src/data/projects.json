@@ -81,7 +81,8 @@
   },
   {
     "name": "DevTinder",
-    "repoUrl": "https://github.com/mokarramshahban/DevTinder",
+    "isPrivate": true,
+    "repoUrl": "",
     "summary": "A full-stack social networking platform for software developers to connect, discover peers by tech stack, and send connection requests.",
     "highlight": "Designed RESTful backend API routes using Node.js & Express with JWT user authentication and MongoDB schema relationships.",
     "tags": [
