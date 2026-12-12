@@ -116,9 +116,6 @@ export default function ContactSection({ activeTab }) {
             <h4 className="subtitle theme-gradient m-0" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
               <i className="fa-regular fa-paper-plane me-2"></i> GET IN TOUCH
             </h4>
-            <span style={{ fontSize: '11px', color: '#00e676', backgroundColor: 'rgba(0, 230, 118, 0.12)', padding: '4px 14px', borderRadius: '20px', border: '1px solid rgba(0, 230, 118, 0.3)', fontWeight: '600' }}>
-              🟢 Available for Software Developer Roles
-            </span>
           </div>
 
           <h1 style={{ fontSize: '28px', color: '#ffffff', fontWeight: '800', lineHeight: '1.3' }}>
@@ -126,7 +123,7 @@ export default function ContactSection({ activeTab }) {
           </h1>
 
           <p className="mt-3" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
-            Available for full-stack software developer roles, AI feature integrations, database architecture, and technical consulting.
+            Open to interesting engineering challenges, full-stack &amp; AI systems, and technical collaborations.
           </p>
 
           {/* Quick Contact Specs Strip */}
