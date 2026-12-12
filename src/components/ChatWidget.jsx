@@ -164,8 +164,8 @@ export default function ChatWidget() {
     const userMsg = { sender: 'user', text };
     setInputMessage('');
 
-    // Quick-action chips render instant structured cards
-    const isQuickChip = ['experience', 'skills', 'projects', 'audits'].includes(text.toLowerCase());
+    // Quick-action chips render instant structured cards without Puter.js
+    const isQuickChip = categoryChips.some(chip => chip.key === text.toLowerCase());
     if (isQuickChip) {
       const structuredResponse = queryKnowledgeBase(text);
       setMessages(prev => [...prev, userMsg, { sender: 'assistant', ...structuredResponse }]);
@@ -419,7 +419,27 @@ export default function ChatWidget() {
             </div>
           );
         }
-        return <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.5' }}>{msg.content?.text || msg.text}</div>;
+        return (
+          <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.55' }}>
+            {String(msg.content?.text || msg.text || '').split('\n').map((line, lineIdx) => {
+              const isBullet = /^\s*[-*]\s+/.test(line);
+              const cleanLine = isBullet ? line.replace(/^\s*[-*]\s+/, '') : line;
+              const parts = cleanLine.split(/(\*\*[^*]+\*\*)/g);
+
+              return (
+                <div key={lineIdx} style={isBullet ? { paddingLeft: '10px', textIndent: '-10px' } : undefined}>
+                  {isBullet && <span style={{ color: '#00a3ff', marginRight: '6px' }}>•</span>}
+                  {parts.map((part, partIdx) => {
+                    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+                      return <strong key={partIdx} style={{ color: '#ffffff' }}>{part.slice(2, -2)}</strong>;
+                    }
+                    return <React.Fragment key={partIdx}>{part}</React.Fragment>;
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        );
     }
   };
 
