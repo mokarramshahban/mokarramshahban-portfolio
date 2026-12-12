@@ -6,6 +6,7 @@ import {
   buildUserInterestVector,
   getAIProjectRecommendations
 } from '../utils/recommendationEngine.js';
+import { usePuterConsent } from '../context/PuterConsentContext';
 
 /**
  * Smart Project Recommendation Matrix Component
@@ -20,6 +21,7 @@ export default function ProjectRecommendations({
   onSelectProject = null,
   limit = 3 
 }) {
+  const { requestPuterConsent } = usePuterConsent();
   const [recommendationMode, setRecommendationMode] = useState('similar'); // 'similar' | 'personalized' | 'ai'
   const [recommendations, setRecommendations] = useState([]);
   const [aiQuery, setAiQuery] = useState('');
@@ -69,7 +71,9 @@ export default function ProjectRecommendations({
     setIsAiLoading(true);
     setHasSearchedAi(true);
     try {
-      const results = await getAIProjectRecommendations(trimmed, projectsData, limit);
+      const results = await getAIProjectRecommendations(trimmed, projectsData, limit, {
+        onBeforePuterCall: requestPuterConsent
+      });
       setRecommendations(results);
     } finally {
       setIsAiLoading(false);
@@ -340,37 +344,55 @@ export default function ProjectRecommendations({
                 </div>
 
                 {/* Sleek Glass Action Button */}
-                <a 
-                  href={project.repoUrl || 'https://github.com/mokarramshahban'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
-                  style={{
-                    backgroundColor: 'rgba(0, 163, 255, 0.12)',
-                    border: '1px solid rgba(0, 163, 255, 0.3)',
-                    borderRadius: '10px',
-                    color: '#00a3ff',
-                    fontWeight: '700',
-                    fontSize: '13px',
-                    transition: 'all 0.2s ease-in-out'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.25)';
-                    e.currentTarget.style.color = '#ffffff';
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.12)';
-                    e.currentTarget.style.color = '#00a3ff';
-                    e.currentTarget.style.transform = 'translateY(0)';
-                  }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                  }}
-                >
-                  <span>Explore Repository</span>
-                  <i className="fa-regular fa-arrow-right" style={{ fontSize: '11px' }}></i>
-                </a>
+                {project.isPrivate || !project.repoUrl ? (
+                  <div
+                    className="w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
+                    style={{
+                      backgroundColor: 'rgba(148, 163, 184, 0.08)',
+                      border: '1px solid rgba(245, 158, 11, 0.25)',
+                      borderRadius: '10px',
+                      color: '#cbd5e1',
+                      fontWeight: '600',
+                      fontSize: '13px',
+                      cursor: 'default'
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span>🔒 Private Repository</span>
+                  </div>
+                ) : (
+                  <a 
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
+                    style={{
+                      backgroundColor: 'rgba(0, 163, 255, 0.12)',
+                      border: '1px solid rgba(0, 163, 255, 0.3)',
+                      borderRadius: '10px',
+                      color: '#00a3ff',
+                      fontWeight: '700',
+                      fontSize: '13px',
+                      transition: 'all 0.2s ease-in-out'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.25)';
+                      e.currentTarget.style.color = '#ffffff';
+                      e.currentTarget.style.transform = 'translateY(-2px)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.12)';
+                      e.currentTarget.style.color = '#00a3ff';
+                      e.currentTarget.style.transform = 'translateY(0)';
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
+                  >
+                    <span>Explore Repository</span>
+                    <i className="fa-regular fa-arrow-right" style={{ fontSize: '11px' }}></i>
+                  </a>
+                )}
               </div>
 
               <div className="tmp-light light-left"></div>

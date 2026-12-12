@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { skillsMatrix, sampleJobDescriptions } from '../data/skillsData.js';
 import { analyzeJobDescriptionWithAI } from '../utils/skillMatcher.js';
+import { usePuterConsent } from '../context/PuterConsentContext';
 import projectsData from '../data/projects.js';
 
 /**
@@ -8,6 +9,7 @@ import projectsData from '../data/projects.js';
  * Client-side NLP & keyword extraction widget running 100% locally in browser.
  */
 export default function RecruiterSkillMatcher() {
+  const { requestPuterConsent } = usePuterConsent();
   const [jdText, setJdText] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [error, setError] = useState(null);
@@ -25,7 +27,9 @@ export default function RecruiterSkillMatcher() {
     setIsAnalyzing(true);
     setError(null);
     try {
-      const result = await analyzeJobDescriptionWithAI(trimmed, skillsMatrix);
+      const result = await analyzeJobDescriptionWithAI(trimmed, skillsMatrix, {
+        onBeforePuterCall: requestPuterConsent
+      });
       setMatchResult(result);
     } catch (err) {
       setError(err?.message || 'Unable to complete AI analysis. Please try again.');

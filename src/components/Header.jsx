@@ -1,6 +1,8 @@
 import React from 'react';
+import { usePuterConsent } from '../context/PuterConsentContext';
 
 export default function Header({ activeTab, setActiveTab }) {
+  const { isPuterSignedIn, signOutPuter } = usePuterConsent();
   const tabs = [
     { id: 'home', label: 'Home', icon: 'fa-light fa-house-chimney' },
     { id: 'profile', label: 'About', icon: 'fa-regular fa-user' },
@@ -159,7 +161,44 @@ export default function Header({ activeTab, setActiveTab }) {
                     </li>
                   ))}
                 </ul>
-                <div className="header-right-info d-flex align-items-center">
+                <div className="header-right-info d-flex align-items-center" style={{ gap: '10px' }}>
+                  {isPuterSignedIn && (
+                    <button
+                      type="button"
+                      onClick={signOutPuter}
+                      title="Sign out of Puter.js"
+                      className="puter-header-signout-pill"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        width: 'fit-content',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0,
+                        padding: '6px 12px',
+                        fontSize: '12px',
+                        fontWeight: '600',
+                        borderRadius: '999px',
+                        backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                        border: '1px solid rgba(16, 185, 129, 0.3)',
+                        color: '#6ee7b7',
+                        cursor: 'pointer',
+                        transition: 'background-color 0.2s ease, border-color 0.2s ease'
+                      }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: '6px',
+                          height: '6px',
+                          borderRadius: '50%',
+                          backgroundColor: '#10b981',
+                          display: 'inline-block'
+                        }}
+                      />
+                      Puter AI • Sign Out
+                    </button>
+                  )}
                   <a 
                     className="tmp-btn hover-icon-reverse btn-border tmp-modern-button download-icon w-100 btn-md"
                     href="#"
@@ -184,6 +223,12 @@ export default function Header({ activeTab, setActiveTab }) {
           </div>
         </nav>
       </header>
+      <style>{`
+        .puter-header-signout-pill:hover {
+          background-color: rgba(16, 185, 129, 0.22) !important;
+          border-color: rgba(16, 185, 129, 0.5) !important;
+        }
+      `}</style>
     </>
   );
 }

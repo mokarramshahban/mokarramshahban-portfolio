@@ -193,25 +193,44 @@ export default function ProjectsSection({ activeTab }) {
                           </div>
                         </div>
 
-                        <a 
-                          href={project.repoUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="btn-github-link d-flex align-items-center justify-content-center"
-                          style={{
-                            width: '36px',
-                            height: '36px',
-                            borderRadius: '10px',
-                            backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                            color: '#ffffff',
-                            textDecoration: 'none',
-                            fontSize: '16px',
-                            transition: 'all 0.3s ease'
-                          }}
-                          title="View on GitHub"
-                        >
-                          <i className="fa-brands fa-github"></i>
-                        </a>
+                        {project.isPrivate || !project.repoUrl ? (
+                          <span
+                            className="d-flex align-items-center justify-content-center"
+                            style={{
+                              width: '36px',
+                              height: '36px',
+                              borderRadius: '10px',
+                              backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                              border: '1px solid rgba(245, 158, 11, 0.25)',
+                              color: '#fbbf24',
+                              fontSize: '14px',
+                              cursor: 'default'
+                            }}
+                            title="Private Repository"
+                          >
+                            <i className="fa-solid fa-lock"></i>
+                          </span>
+                        ) : (
+                          <a 
+                            href={project.repoUrl} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="btn-github-link d-flex align-items-center justify-content-center"
+                            style={{
+                              width: '36px',
+                              height: '36px',
+                              borderRadius: '10px',
+                              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                              color: '#ffffff',
+                              textDecoration: 'none',
+                              fontSize: '16px',
+                              transition: 'all 0.3s ease'
+                            }}
+                            title="View on GitHub"
+                          >
+                            <i className="fa-brands fa-github"></i>
+                          </a>
+                        )}
                       </div>
 
                       {/* AI Summary */}
@@ -262,21 +281,38 @@ export default function ProjectsSection({ activeTab }) {
 
                     {/* Learn More / View Project Action Button */}
                     <div className="discover-btn mt-2">
-                      <a 
-                        className="tmp-btn hover-icon-reverse btn-border btn-sm tmp-modern-button download-icon w-100" 
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <div className="icon-reverse-wrapper">
-                          <span className="btn-text">View Repository</span>
-                          <div className="btn-hack"></div>
-                          <img src="assets/images/button/btg-bg.svg" alt="" className="btn-bg" />
-                          <img src="assets/images/button/btg-bg-2.svg" alt="" className="btn-bg-hover" />
-                          <span className="btn-icon"><i className="fa-sharp fa-regular fa-arrow-right"></i></span>
-                          <span className="btn-icon"><i className="fa-sharp fa-regular fa-arrow-right"></i></span>
+                      {project.isPrivate || !project.repoUrl ? (
+                        <div
+                          className="w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
+                          style={{
+                            backgroundColor: 'rgba(148, 163, 184, 0.08)',
+                            border: '1px solid rgba(245, 158, 11, 0.25)',
+                            borderRadius: '10px',
+                            color: '#cbd5e1',
+                            fontWeight: '600',
+                            fontSize: '13px',
+                            cursor: 'default'
+                          }}
+                        >
+                          <span>🔒 Private Repository</span>
                         </div>
-                      </a>
+                      ) : (
+                        <a 
+                          className="tmp-btn hover-icon-reverse btn-border btn-sm tmp-modern-button download-icon w-100" 
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <div className="icon-reverse-wrapper">
+                            <span className="btn-text">View Repository</span>
+                            <div className="btn-hack"></div>
+                            <img src="assets/images/button/btg-bg.svg" alt="" className="btn-bg" />
+                            <img src="assets/images/button/btg-bg-2.svg" alt="" className="btn-bg-hover" />
+                            <span className="btn-icon"><i className="fa-sharp fa-regular fa-arrow-right"></i></span>
+                            <span className="btn-icon"><i className="fa-sharp fa-regular fa-arrow-right"></i></span>
+                          </div>
+                        </a>
+                      )}
                     </div>
 
                     {/* Template Hover Spotlight Light */}

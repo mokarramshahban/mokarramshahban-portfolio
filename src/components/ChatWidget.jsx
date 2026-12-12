@@ -1,8 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import puter from '@heyputer/puter.js';
 import { knowledgeBase, formatKnowledgeBaseForAI } from '../data/knowledgeBase';
+import { usePuterConsent } from '../context/PuterConsentContext';
 
 export default function ChatWidget() {
+  const { requestPuterConsent } = usePuterConsent();
   const [isOpen, setIsOpen] = useState(false);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -173,6 +175,14 @@ export default function ChatWidget() {
     // Free-form question: use Puter.js LLM with streaming + conversation history
     const aiChat = puter?.ai?.chat || (typeof window !== 'undefined' ? window.puter?.ai?.chat : null);
     if (!aiChat) {
+      setAiMode('fallback');
+      const fallback = queryKnowledgeBase(text);
+      setMessages(prev => [...prev, userMsg, { sender: 'assistant', ...fallback }]);
+      return;
+    }
+
+    const allowed = await requestPuterConsent();
+    if (!allowed) {
       setAiMode('fallback');
       const fallback = queryKnowledgeBase(text);
       setMessages(prev => [...prev, userMsg, { sender: 'assistant', ...fallback }]);

@@ -257,7 +257,7 @@ function localKeywordProjectMatch(query = '', projects = [], limit = 3) {
  * Opt-in Puter.js AI semantic project recommendations.
  * Never auto-triggered; only called on explicit user button click.
  */
-export async function getAIProjectRecommendations(query = '', projects = [], limit = 3) {
+export async function getAIProjectRecommendations(query = '', projects = [], limit = 3, options = {}) {
   const trimmed = String(query || '').trim();
   if (!trimmed || !Array.isArray(projects) || projects.length === 0) {
     return [];
@@ -297,6 +297,13 @@ STRICT RULES:
     const aiChat = puter?.ai?.chat || (typeof window !== 'undefined' ? window.puter?.ai?.chat : null);
     if (!aiChat) {
       return localKeywordProjectMatch(trimmed, projects, limit);
+    }
+
+    if (options.onBeforePuterCall) {
+      const allowed = await options.onBeforePuterCall();
+      if (!allowed) {
+        return localKeywordProjectMatch(trimmed, projects, limit);
+      }
     }
 
     const response = await aiChat(prompt, { model: 'gpt-4o-mini' });
