@@ -11,6 +11,19 @@ export default function ProjectsSection({ activeTab }) {
   const [selectedTag, setSelectedTag] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedArchProject, setSelectedArchProject] = useState(null);
+
+  useEffect(() => {
+    const handleOpenArch = (e) => {
+      const targetName = String(e.detail || '').toLowerCase();
+      if (!targetName) return;
+      const match = projectsData.find((p) => p.name.toLowerCase() === targetName);
+      if (match) {
+        setSelectedArchProject(match);
+      }
+    };
+    window.addEventListener('open-project-architecture', handleOpenArch);
+    return () => window.removeEventListener('open-project-architecture', handleOpenArch);
+  }, []);
   const { trackInteraction, themeConfig } = usePersonalization();
 
   // Curate high-impact tech tags for dropdown filtering
