@@ -145,24 +145,6 @@ export default function Header({ activeTab, setActiveTab }) {
               <span>AI Login</span>
             </button>
           )}
-
-          <a 
-            href="#"
-            onClick={(e) => { e.preventDefault(); setActiveTab('contactme'); }}
-            style={{
-              backgroundColor: 'var(--persona-accent-soft)',
-              border: '1px solid var(--persona-accent-border)',
-              color: 'var(--persona-accent)',
-              borderRadius: '20px',
-              padding: '5px 14px',
-              fontSize: '12px',
-              fontWeight: '600',
-              textDecoration: 'none',
-              transition: 'all 0.3s ease'
-            }}
-          >
-            Let's Talk 💬
-          </a>
         </div>
       </div>
 
@@ -299,23 +281,6 @@ export default function Header({ activeTab, setActiveTab }) {
                       Login with Puter AI
                     </button>
                   )}
-                  <a 
-                    className="tmp-btn hover-icon-reverse btn-border tmp-modern-button download-icon w-100 btn-md"
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setActiveTab('contactme');
-                    }}
-                  >
-                    <div className="icon-reverse-wrapper">
-                      <span className="btn-text">Let's Talk</span>
-                      <div className="btn-hack"></div>
-                      <img src="assets/images/button/btg-bg.svg" alt="" className="btn-bg" />
-                      <img src="assets/images/button/btg-bg-2.svg" alt="" className="btn-bg-hover" />
-                      <span className="btn-icon"><i className="ffa-sharp fa-regular fa-arrow-right"></i></span>
-                      <span className="btn-icon"><i className="ffa-sharp fa-regular fa-arrow-right"></i></span>
-                    </div>
-                  </a>
                 </div>
               </div>
               <div className="tmp-light light-center-center"></div>
