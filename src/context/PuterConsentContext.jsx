@@ -8,6 +8,7 @@ const PuterConsentContext = createContext({
   isPuterSignedIn: false,
   puterUser: null,
   signOutPuter: async () => {},
+  signInWithPuter: async () => false,
   refreshPuterAuthState: async () => {}
 });
 
@@ -168,6 +169,23 @@ export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
     autoAppliedAiThemeRef.current = false;
   }, [activePersona, resetPersona]);
 
+  const signInWithPuter = useCallback(async () => {
+    const allowed = await requestPuterConsent();
+    if (!allowed) return false;
+
+    try {
+      const auth = getPuterAuth();
+      if (auth?.signIn) {
+        await auth.signIn();
+      }
+    } catch {
+      // Ignore sign-in cancellation or popup errors
+    }
+
+    await refreshPuterAuthState();
+    return checkPuterSignedIn();
+  }, [requestPuterConsent, refreshPuterAuthState]);
+
   return (
     <PuterConsentContext.Provider
       value={{
@@ -175,6 +193,7 @@ export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
         isPuterSignedIn,
         puterUser,
         signOutPuter,
+        signInWithPuter,
         refreshPuterAuthState
       }}
     >
