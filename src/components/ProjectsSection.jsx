@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import projectsData from '../data/projects.json';
 import { getProjectArchitecture } from '../data/projectArchitectures';
 import ArchitectureDiagram from './ArchitectureDiagram';
