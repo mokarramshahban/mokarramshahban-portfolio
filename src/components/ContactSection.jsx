@@ -51,7 +51,7 @@ export default function ContactSection({ activeTab }) {
       icon: 'fa-regular fa-envelope',
       link: 'mailto:mokarramshahban.in@gmail.com',
       btnText: 'Send Email',
-      color: '#00a3ff',
+      color: 'var(--persona-accent, #00a3ff)',
       glowRgb: '0, 163, 255',
       isEmail: true,
       badge: 'PRIMARY CONTACT'
@@ -119,7 +119,7 @@ export default function ContactSection({ activeTab }) {
           </div>
 
           <h1 style={{ fontSize: '28px', color: '#ffffff', fontWeight: '800', lineHeight: '1.3' }}>
-            Let's Connect & <span style={{ color: '#00a3ff' }}>Build Extraordinary Software</span>
+            Let's Connect & <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Build Extraordinary Software</span>
           </h1>
 
           <p className="mt-3" style={{ fontSize: '15px', lineHeight: '1.7', color: '#a0a8b6' }}>
@@ -128,13 +128,13 @@ export default function ContactSection({ activeTab }) {
 
           {/* Quick Contact Specs Strip */}
           <div className="d-flex flex-wrap align-items-center mt-4 p-3" style={{ gap: '10px', backgroundColor: 'rgba(255, 255, 255, 0.02)', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               📍 India
             </span>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               ⚡ 100% Response Rate • Under 24h
             </span>
-            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'rgba(0, 163, 255, 0.08)', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: '12px', color: '#70c8ff', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))', padding: '6px 14px', borderRadius: '20px', border: '1px solid rgba(0, 163, 255, 0.25)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               ✉️ Direct Mail & LinkedIn Active
             </span>
           </div>
@@ -145,11 +145,11 @@ export default function ContactSection({ activeTab }) {
         {/* Contact Method Cards Grid with Interactive Glowing Hover */}
         <div className="mb--40 banner-personal-portfolio signle-section">
           <div className="section-header pb--30">
-            <h4 className="subtitle" style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '700' }}>
+            <h4 className="subtitle" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '13px', fontWeight: '700' }}>
               <i className="fa-regular fa-address-book me-2"></i> DIRECT CHANNELS
             </h4>
             <h2 className="title" style={{ fontSize: '24px', color: '#ffffff', fontWeight: '700' }}>
-              Connect Via <span style={{ color: '#00a3ff' }}>Preferred Platform</span>
+              Connect Via <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Preferred Platform</span>
             </h2>
           </div>
 
@@ -253,8 +253,8 @@ export default function ContactSection({ activeTab }) {
                           transition: 'all 0.2s ease-in-out'
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.12)';
-                          e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.4)';
+                          e.currentTarget.style.backgroundColor = 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))';
+                          e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.4))';
                           e.currentTarget.style.color = '#70c8ff';
                           e.currentTarget.style.transform = 'translateY(-2px)';
                         }}
@@ -275,24 +275,24 @@ export default function ContactSection({ activeTab }) {
                         onClick={handleCopyEmail}
                         className="btn px-4 py-2.5 d-inline-flex align-items-center gap-2"
                         style={{
-                          backgroundColor: 'rgba(0, 163, 255, 0.12)',
+                          backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))',
                           border: '1px solid rgba(0, 163, 255, 0.3)',
                           borderRadius: '10px',
-                          color: '#00a3ff',
+                          color: 'var(--persona-accent, #00a3ff)',
                           fontWeight: '600',
                           fontSize: '13px',
                           transition: 'all 0.2s ease-in-out'
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.25)';
-                          e.currentTarget.style.borderColor = '#00a3ff';
+                          e.currentTarget.style.backgroundColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.25))';
+                          e.currentTarget.style.borderColor = 'var(--persona-accent, #00a3ff)';
                           e.currentTarget.style.color = '#ffffff';
                           e.currentTarget.style.transform = 'translateY(-2px)';
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.12)';
-                          e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.3)';
-                          e.currentTarget.style.color = '#00a3ff';
+                          e.currentTarget.style.backgroundColor = 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))';
+                          e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.3))';
+                          e.currentTarget.style.color = 'var(--persona-accent, #00a3ff)';
                           e.currentTarget.style.transform = 'translateY(0)';
                         }}
                       >
@@ -313,11 +313,11 @@ export default function ContactSection({ activeTab }) {
         <div className="mb--50 banner-personal-portfolio signle-section">
           <div className="p-4 p-md-5 position-relative" style={{ backgroundColor: '#10151f', borderRadius: '16px', border: '1px solid rgba(0, 163, 255, 0.25)', boxShadow: '0 6px 24px rgba(0, 0, 0, 0.3)' }}>
             <div className="section-header mb-4">
-              <h4 className="subtitle" style={{ color: '#00a3ff', fontSize: '13px', fontWeight: '700' }}>
+              <h4 className="subtitle" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '13px', fontWeight: '700' }}>
                 <i className="fa-regular fa-paper-plane me-2"></i> DIRECT INQUIRY FORM
               </h4>
               <h2 className="title" style={{ fontSize: '22px', color: '#ffffff', fontWeight: '700' }}>
-                Send A Direct <span style={{ color: '#00a3ff' }}>Message</span>
+                Send A Direct <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Message</span>
               </h2>
               <p style={{ color: '#9098a8', fontSize: '14px', margin: '4px 0 0 0' }}>
                 Select your project category and enter details below to initiate a direct collaboration or software developer inquiry.
@@ -343,8 +343,8 @@ export default function ContactSection({ activeTab }) {
                       borderRadius: '8px',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
-                      backgroundColor: projectType === type.label ? 'rgba(0, 163, 255, 0.18)' : 'rgba(255, 255, 255, 0.04)',
-                      color: projectType === type.label ? '#00a3ff' : '#9098a8',
+                      backgroundColor: projectType === type.label ? 'var(--persona-accent-soft, rgba(0, 163, 255, 0.18))' : 'rgba(255, 255, 255, 0.04)',
+                      color: projectType === type.label ? 'var(--persona-accent, #00a3ff)' : '#9098a8',
                       border: projectType === type.label ? '1px solid #00a3ff' : '1px solid rgba(255, 255, 255, 0.08)'
                     }}
                   >
@@ -375,10 +375,10 @@ export default function ContactSection({ activeTab }) {
                         fontSize: '14px',
                         outline: 'none'
                       }}
-                      onFocus={(e) => { e.target.style.borderColor = '#00a3ff'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
+                      onFocus={(e) => { e.target.style.borderColor = 'var(--persona-accent, #00a3ff)'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
                       onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.target.style.boxShadow = 'none'; }}
                     />
-                    <i className="fa-regular fa-user position-absolute top-50 start-0 translate-middle-y ms-3" style={{ color: '#00a3ff', fontSize: '14px' }}></i>
+                    <i className="fa-regular fa-user position-absolute top-50 start-0 translate-middle-y ms-3" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '14px' }}></i>
                   </div>
                 </div>
 
@@ -401,10 +401,10 @@ export default function ContactSection({ activeTab }) {
                         fontSize: '14px',
                         outline: 'none'
                       }}
-                      onFocus={(e) => { e.target.style.borderColor = '#00a3ff'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
+                      onFocus={(e) => { e.target.style.borderColor = 'var(--persona-accent, #00a3ff)'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
                       onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.target.style.boxShadow = 'none'; }}
                     />
-                    <i className="fa-regular fa-envelope position-absolute top-50 start-0 translate-middle-y ms-3" style={{ color: '#00a3ff', fontSize: '14px' }}></i>
+                    <i className="fa-regular fa-envelope position-absolute top-50 start-0 translate-middle-y ms-3" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '14px' }}></i>
                   </div>
                 </div>
 
@@ -427,10 +427,10 @@ export default function ContactSection({ activeTab }) {
                         fontSize: '14px',
                         outline: 'none'
                       }}
-                      onFocus={(e) => { e.target.style.borderColor = '#00a3ff'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
+                      onFocus={(e) => { e.target.style.borderColor = 'var(--persona-accent, #00a3ff)'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
                       onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.target.style.boxShadow = 'none'; }}
                     />
-                    <i className="fa-regular fa-tag position-absolute top-50 start-0 translate-middle-y ms-3" style={{ color: '#00a3ff', fontSize: '14px' }}></i>
+                    <i className="fa-regular fa-tag position-absolute top-50 start-0 translate-middle-y ms-3" style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '14px' }}></i>
                   </div>
                 </div>
 
@@ -453,7 +453,7 @@ export default function ContactSection({ activeTab }) {
                       outline: 'none',
                       resize: 'none'
                     }}
-                    onFocus={(e) => { e.target.style.borderColor = '#00a3ff'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
+                    onFocus={(e) => { e.target.style.borderColor = 'var(--persona-accent, #00a3ff)'; e.target.style.boxShadow = '0 0 10px rgba(0, 163, 255, 0.2)'; }}
                     onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.target.style.boxShadow = 'none'; }}
                   ></textarea>
                 </div>

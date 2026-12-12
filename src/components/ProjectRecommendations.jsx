@@ -93,10 +93,10 @@ export default function ProjectRecommendations({
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
           <h4 className="subtitle theme-gradient m-0" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
-            <i className="fa-solid fa-brain me-2" style={{ color: '#00a3ff' }}></i> INTELLIGENT RECOMMENDATIONS
+            <i className="fa-solid fa-brain me-2" style={{ color: 'var(--persona-accent, #00a3ff)' }}></i> INTELLIGENT RECOMMENDATIONS
           </h4>
           <h2 style={{ fontSize: '22px', color: '#ffffff', fontWeight: '800', margin: '4px 0 0 0' }}>
-            Smart Project <span style={{ color: '#00a3ff' }}>Recommendations</span>
+            Smart Project <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>Recommendations</span>
           </h2>
           <p style={{ color: '#9098a8', fontSize: '13px', margin: '4px 0 0 0' }}>
             Dynamically curated repositories based on tech stack similarity and your active viewing interests.
@@ -113,8 +113,8 @@ export default function ProjectRecommendations({
               fontWeight: '700',
               borderRadius: '8px',
               border: 'none',
-              backgroundColor: recommendationMode === 'similar' ? 'rgba(0, 163, 255, 0.2)' : 'transparent',
-              color: recommendationMode === 'similar' ? '#00a3ff' : '#9098a8',
+              backgroundColor: recommendationMode === 'similar' ? 'var(--persona-accent-border, rgba(0, 163, 255, 0.2))' : 'transparent',
+              color: recommendationMode === 'similar' ? 'var(--persona-accent, #00a3ff)' : '#9098a8',
               whiteSpace: 'nowrap',
               transition: 'all 0.2s ease'
             }}
@@ -259,12 +259,12 @@ export default function ProjectRecommendations({
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.borderColor = '#00a3ff';
+                e.currentTarget.style.borderColor = 'var(--persona-accent, #00a3ff)';
                 e.currentTarget.style.boxShadow = '0 8px 28px rgba(0, 163, 255, 0.25)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.25)';
+                e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.25))';
                 e.currentTarget.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
               }}
               onClick={() => handleProjectClick(project)}
@@ -272,7 +272,7 @@ export default function ProjectRecommendations({
               <div>
                 {/* Header Badge & Category */}
                 <div className="d-flex align-items-center justify-content-between mb-3">
-                  <span style={{ fontSize: '10px', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#00a3ff', padding: '3px 10px', borderRadius: '6px', fontWeight: '800', border: '1px solid rgba(0, 163, 255, 0.3)' }}>
+                  <span style={{ fontSize: '10px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: 'var(--persona-accent, #00a3ff)', padding: '3px 10px', borderRadius: '6px', fontWeight: '800', border: '1px solid rgba(0, 163, 255, 0.3)' }}>
                     {project.category || 'PROJECT'}
                   </span>
 
@@ -329,7 +329,7 @@ export default function ProjectRecommendations({
                       style={{
                         fontSize: '10px',
                         color: '#70c8ff',
-                        backgroundColor: 'rgba(0, 163, 255, 0.08)',
+                        backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.08))',
                         padding: '2px 8px',
                         borderRadius: '4px',
                         border: '1px solid rgba(0, 163, 255, 0.2)',
@@ -367,22 +367,22 @@ export default function ProjectRecommendations({
                     rel="noopener noreferrer"
                     className="btn w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2"
                     style={{
-                      backgroundColor: 'rgba(0, 163, 255, 0.12)',
+                      backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))',
                       border: '1px solid rgba(0, 163, 255, 0.3)',
                       borderRadius: '10px',
-                      color: '#00a3ff',
+                      color: 'var(--persona-accent, #00a3ff)',
                       fontWeight: '700',
                       fontSize: '13px',
                       transition: 'all 0.2s ease-in-out'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.25)';
+                      e.currentTarget.style.backgroundColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.25))';
                       e.currentTarget.style.color = '#ffffff';
                       e.currentTarget.style.transform = 'translateY(-2px)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(0, 163, 255, 0.12)';
-                      e.currentTarget.style.color = '#00a3ff';
+                      e.currentTarget.style.backgroundColor = 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))';
+                      e.currentTarget.style.color = 'var(--persona-accent, #00a3ff)';
                       e.currentTarget.style.transform = 'translateY(0)';
                     }}
                     onClick={(e) => {

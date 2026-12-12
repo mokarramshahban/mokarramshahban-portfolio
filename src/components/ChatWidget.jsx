@@ -273,7 +273,7 @@ export default function ChatWidget() {
       case 'phone_privacy':
         return (
           <div className="d-flex flex-column gap-2">
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', margin: 0 }}>🔒 Contact Privacy Notice</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', margin: 0 }}>🔒 Contact Privacy Notice</h6>
             <div className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px', borderLeft: '3px solid #00a3ff' }}>
               <div style={{ fontSize: '11px', color: '#ffffff', marginBottom: '6px', lineHeight: '1.4' }}>
                 Mokarram's mobile number is <strong>not publicly available</strong>.
@@ -287,7 +287,7 @@ export default function ChatWidget() {
                   href={`mailto:${msg.info.email}`}
                   style={{
                     display: 'inline-block',
-                    backgroundColor: '#00a3ff',
+                    backgroundColor: 'var(--persona-accent, #00a3ff)',
                     color: '#ffffff',
                     padding: '5px 12px',
                     borderRadius: '6px',
@@ -301,9 +301,9 @@ export default function ChatWidget() {
                 </a>
 
                 <div style={{ fontSize: '11px', color: '#d0d5e5', lineHeight: '1.6' }}>
-                  • <strong>LinkedIn:</strong> <a href={msg.info.linkedin} target="_blank" rel="noreferrer" style={{ color: '#00a3ff', textDecoration: 'underline' }}>linkedin.com/in/mokarram-shahban</a><br />
-                  • <strong>GitHub:</strong> <a href={msg.info.github} target="_blank" rel="noreferrer" style={{ color: '#00a3ff', textDecoration: 'underline' }}>github.com/mokarramshahban</a><br />
-                  • <strong>Instagram:</strong> <a href={msg.info.instagram} target="_blank" rel="noreferrer" style={{ color: '#00a3ff', textDecoration: 'underline' }}>@mokarramshahban.in</a>
+                  • <strong>LinkedIn:</strong> <a href={msg.info.linkedin} target="_blank" rel="noreferrer" style={{ color: 'var(--persona-accent, #00a3ff)', textDecoration: 'underline' }}>linkedin.com/in/mokarram-shahban</a><br />
+                  • <strong>GitHub:</strong> <a href={msg.info.github} target="_blank" rel="noreferrer" style={{ color: 'var(--persona-accent, #00a3ff)', textDecoration: 'underline' }}>github.com/mokarramshahban</a><br />
+                  • <strong>Instagram:</strong> <a href={msg.info.instagram} target="_blank" rel="noreferrer" style={{ color: 'var(--persona-accent, #00a3ff)', textDecoration: 'underline' }}>@mokarramshahban.in</a>
                 </div>
               </div>
             </div>
@@ -313,11 +313,11 @@ export default function ChatWidget() {
       case 'experience':
         return (
           <div className="d-flex flex-column gap-2">
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
             {msg.items.map((item, i) => (
               <div key={i} className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px', borderLeft: '3px solid #00a3ff', marginBottom: '4px' }}>
                 <div style={{ fontWeight: '700', color: '#ffffff', fontSize: '12px' }}>{item.role}</div>
-                <div style={{ fontSize: '10px', color: '#00a3ff', marginBottom: '3px' }}>{item.company} | {item.period}</div>
+                <div style={{ fontSize: '10px', color: 'var(--persona-accent, #00a3ff)', marginBottom: '3px' }}>{item.company} | {item.period}</div>
                 <div style={{ fontSize: '11px', color: '#b0b5c5', lineHeight: '1.4' }}>{item.details}</div>
               </div>
             ))}
@@ -327,13 +327,13 @@ export default function ChatWidget() {
       case 'skills':
         return (
           <div className="d-flex flex-column gap-2">
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
             {msg.categories.map((cat, i) => (
               <div key={i} className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px', marginBottom: '4px' }}>
                 <div style={{ fontSize: '11px', fontWeight: '700', color: '#ffffff', marginBottom: '4px' }}>{cat.name}</div>
                 <div className="d-flex flex-wrap gap-1">
                   {cat.items.map((s, sIdx) => (
-                    <span key={sIdx} style={{ fontSize: '10px', backgroundColor: 'rgba(0, 163, 255, 0.18)', color: '#00a3ff', padding: '2px 7px', borderRadius: '4px', fontWeight: '600' }}>
+                    <span key={sIdx} style={{ fontSize: '10px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.18))', color: 'var(--persona-accent, #00a3ff)', padding: '2px 7px', borderRadius: '4px', fontWeight: '600' }}>
                       {s}
                     </span>
                   ))}
@@ -346,15 +346,15 @@ export default function ChatWidget() {
       case 'projects':
         return (
           <div className="d-flex flex-column gap-2">
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
             {msg.items.map((p, i) => (
               <div key={i} className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.06)', marginBottom: '4px' }}>
                 <div className="d-flex justify-content-between align-items-center mb-1">
                   <span style={{ fontWeight: '700', color: '#ffffff', fontSize: '12px' }}>{p.name}</span>
-                  <span style={{ fontSize: '9px', backgroundColor: 'rgba(0, 163, 255, 0.2)', color: '#00a3ff', padding: '1px 6px', borderRadius: '4px' }}>{p.language}</span>
+                  <span style={{ fontSize: '9px', backgroundColor: 'var(--persona-accent-border, rgba(0, 163, 255, 0.2))', color: 'var(--persona-accent, #00a3ff)', padding: '1px 6px', borderRadius: '4px' }}>{p.language}</span>
                 </div>
                 <div style={{ fontSize: '11px', color: '#b0b5c5', lineHeight: '1.4', marginBottom: '3px' }}>{p.summary}</div>
-                <div style={{ fontSize: '10px', color: '#00a3ff', fontStyle: 'italic' }}>💡 "{p.highlight}"</div>
+                <div style={{ fontSize: '10px', color: 'var(--persona-accent, #00a3ff)', fontStyle: 'italic' }}>💡 "{p.highlight}"</div>
               </div>
             ))}
           </div>
@@ -363,11 +363,11 @@ export default function ChatWidget() {
       case 'achievements':
         return (
           <div className="d-flex flex-column gap-2">
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
             {msg.items.map((item, i) => (
               <div key={i} className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px', borderLeft: '3px solid #00a3ff', marginBottom: '4px' }}>
                 <div style={{ fontWeight: '700', color: '#ffffff', fontSize: '12px' }}>{item.title}</div>
-                <div style={{ fontSize: '10px', color: '#00a3ff', marginBottom: '2px' }}>{item.organization} ({item.period})</div>
+                <div style={{ fontSize: '10px', color: 'var(--persona-accent, #00a3ff)', marginBottom: '2px' }}>{item.organization} ({item.period})</div>
                 <div style={{ fontSize: '11px', color: '#b0b5c5', lineHeight: '1.4' }}>{item.details}</div>
               </div>
             ))}
@@ -377,11 +377,11 @@ export default function ChatWidget() {
       case 'education':
         return (
           <div className="d-flex flex-column gap-2">
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
             {msg.items.map((edu, i) => (
               <div key={i} className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px', borderLeft: '3px solid #00a3ff', marginBottom: '4px' }}>
                 <div style={{ fontWeight: '700', color: '#ffffff', fontSize: '12px' }}>{edu.degree}</div>
-                <div style={{ fontSize: '10px', color: '#00a3ff', marginBottom: '2px' }}>{edu.institution} ({edu.period})</div>
+                <div style={{ fontSize: '10px', color: 'var(--persona-accent, #00a3ff)', marginBottom: '2px' }}>{edu.institution} ({edu.period})</div>
                 <div style={{ fontSize: '11px', color: '#b0b5c5', lineHeight: '1.4' }}>{edu.details}</div>
               </div>
             ))}
@@ -391,7 +391,7 @@ export default function ChatWidget() {
       case 'contact':
         return (
           <div className="d-flex flex-column gap-2">
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', margin: 0 }}>{msg.title}</h6>
             <div className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px' }}>
               <div style={{ fontSize: '12px', color: '#ffffff', fontWeight: '700', marginBottom: '3px' }}>{msg.info.name}</div>
               <div style={{ fontSize: '11px', color: '#b0b5c5', marginBottom: '2px' }}>💼 {msg.info.role} at {msg.info.company}</div>
@@ -401,7 +401,7 @@ export default function ChatWidget() {
                 href={`mailto:${msg.info.email}`}
                 style={{
                   display: 'inline-block',
-                  backgroundColor: '#00a3ff',
+                  backgroundColor: 'var(--persona-accent, #00a3ff)',
                   color: '#ffffff',
                   padding: '5px 12px',
                   borderRadius: '6px',
@@ -419,9 +419,9 @@ export default function ChatWidget() {
       case 'single_project':
         return (
           <div className="p-2" style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', borderRadius: '8px', borderLeft: '3px solid #00a3ff' }}>
-            <h6 style={{ color: '#00a3ff', fontSize: '12px', fontWeight: '700', marginBottom: '4px' }}>{msg.title}</h6>
+            <h6 style={{ color: 'var(--persona-accent, #00a3ff)', fontSize: '12px', fontWeight: '700', marginBottom: '4px' }}>{msg.title}</h6>
             <div style={{ fontSize: '11px', color: '#b0b5c5', lineHeight: '1.4', marginBottom: '4px' }}>{msg.project.summary}</div>
-            <div style={{ fontSize: '10px', color: '#00a3ff', fontStyle: 'italic' }}>💡 "{msg.project.highlight}"</div>
+            <div style={{ fontSize: '10px', color: 'var(--persona-accent, #00a3ff)', fontStyle: 'italic' }}>💡 "{msg.project.highlight}"</div>
           </div>
         );
 
@@ -444,7 +444,7 @@ export default function ChatWidget() {
 
               return (
                 <div key={lineIdx} style={isBullet ? { paddingLeft: '10px', textIndent: '-10px' } : undefined}>
-                  {isBullet && <span style={{ color: '#00a3ff', marginRight: '6px' }}>•</span>}
+                  {isBullet && <span style={{ color: 'var(--persona-accent, #00a3ff)', marginRight: '6px' }}>•</span>}
                   {parts.map((part, partIdx) => {
                     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
                       return <strong key={partIdx} style={{ color: '#ffffff' }}>{part.slice(2, -2)}</strong>;
@@ -505,7 +505,7 @@ export default function ChatWidget() {
           width: '52px',
           height: '52px',
           borderRadius: '50%',
-          backgroundColor: '#00a3ff',
+          backgroundColor: 'var(--persona-accent, #00a3ff)',
           color: '#ffffff',
           boxShadow: '0 8px 24px rgba(0, 163, 255, 0.45)',
           cursor: 'pointer',
@@ -583,7 +583,7 @@ export default function ChatWidget() {
                 <h6 className="m-0" style={{ color: '#ffffff', fontWeight: '700', fontSize: '13px', whiteSpace: 'nowrap' }}>
                   Portfolio Assistant
                 </h6>
-                <span style={{ fontSize: '10px', color: aiMode === 'ai' ? '#00a3ff' : '#f59e0b', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '10px', color: aiMode === 'ai' ? 'var(--persona-accent, #00a3ff)' : '#f59e0b', whiteSpace: 'nowrap' }}>
                   {aiMode === 'ai'
                     ? '🤖 AI Mode (Puter.js)'
                     : `⚡ Local Fallback${fallbackReason ? ` (${fallbackReason})` : ''}`}
@@ -622,7 +622,7 @@ export default function ChatWidget() {
                     maxWidth: '92%',
                     padding: '8px 12px',
                     borderRadius: msg.sender === 'user' ? '14px 14px 2px 14px' : '14px 14px 14px 2px',
-                    backgroundColor: msg.sender === 'user' ? '#00a3ff' : 'rgba(255, 255, 255, 0.05)',
+                    backgroundColor: msg.sender === 'user' ? 'var(--persona-accent, #00a3ff)' : 'rgba(255, 255, 255, 0.05)',
                     color: msg.sender === 'user' ? '#ffffff' : '#d0d5e5',
                     fontSize: '12px',
                     lineHeight: '1.4',
@@ -656,8 +656,8 @@ export default function ChatWidget() {
               style={{
                 width: '22px',
                 height: '28px',
-                backgroundColor: 'rgba(0, 163, 255, 0.15)',
-                color: '#00a3ff',
+                backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))',
+                color: 'var(--persona-accent, #00a3ff)',
                 borderRadius: '6px',
                 cursor: 'pointer',
                 fontSize: '10px',
@@ -706,8 +706,8 @@ export default function ChatWidget() {
               style={{
                 width: '22px',
                 height: '28px',
-                backgroundColor: 'rgba(0, 163, 255, 0.15)',
-                color: '#00a3ff',
+                backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))',
+                color: 'var(--persona-accent, #00a3ff)',
                 borderRadius: '6px',
                 cursor: 'pointer',
                 fontSize: '10px',
@@ -751,7 +751,7 @@ export default function ChatWidget() {
               role="button"
               tabIndex={0}
               style={{
-                backgroundColor: '#00a3ff',
+                backgroundColor: 'var(--persona-accent, #00a3ff)',
                 color: '#ffffff',
                 borderRadius: '10px',
                 width: '36px',

@@ -56,10 +56,10 @@ export default function AIFeaturesSection({ setActiveTab = null }) {
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
             <h4 className="subtitle theme-gradient m-0" style={{ fontSize: '13px', fontWeight: '700', letterSpacing: '1px' }}>
-              <i className="fa-solid fa-sparkles me-2" style={{ color: '#00a3ff' }}></i> PORTFOLIO AI HUB
+              <i className="fa-solid fa-sparkles me-2" style={{ color: 'var(--persona-accent, #00a3ff)' }}></i> PORTFOLIO AI HUB
             </h4>
             <h2 style={{ fontSize: '24px', color: '#ffffff', fontWeight: '800', margin: '4px 0 0 0' }}>
-              Experience My Interactive <span style={{ color: '#00a3ff' }}>AI Systems</span>
+              Experience My Interactive <span style={{ color: 'var(--persona-accent, #00a3ff)' }}>AI Systems</span>
             </h2>
             <p style={{ color: '#9098a8', fontSize: '14px', margin: '4px 0 0 0', maxWidth: '650px' }}>
               Explore custom AI features built directly into this portfolio — from Claude 3.5 Sonnet chat assistants to client-side vector recommendation engines.
@@ -97,12 +97,12 @@ export default function AIFeaturesSection({ setActiveTab = null }) {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.borderColor = '#00a3ff';
+                e.currentTarget.style.borderColor = 'var(--persona-accent, #00a3ff)';
                 e.currentTarget.style.boxShadow = '0 10px 28px rgba(0, 163, 255, 0.25)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'rgba(0, 163, 255, 0.25)';
+                e.currentTarget.style.borderColor = 'var(--persona-accent-border, rgba(0, 163, 255, 0.25))';
                 e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.3)';
               }}
             >
@@ -114,15 +114,15 @@ export default function AIFeaturesSection({ setActiveTab = null }) {
                       width: '44px',
                       height: '44px',
                       borderRadius: '12px',
-                      backgroundColor: 'rgba(0, 163, 255, 0.15)',
-                      color: '#00a3ff',
+                      backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))',
+                      color: 'var(--persona-accent, #00a3ff)',
                       fontSize: '20px',
                       border: '1px solid rgba(0, 163, 255, 0.3)'
                     }}
                   >
                     🤖
                   </div>
-                  <span style={{ fontSize: '10px', backgroundColor: 'rgba(0, 163, 255, 0.15)', color: '#00a3ff', padding: '3px 10px', borderRadius: '12px', fontWeight: '800' }}>
+                  <span style={{ fontSize: '10px', backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.15))', color: 'var(--persona-accent, #00a3ff)', padding: '3px 10px', borderRadius: '12px', fontWeight: '800' }}>
                     CLAUDE 3.5 SONNET
                   </span>
                 </div>
@@ -140,10 +140,10 @@ export default function AIFeaturesSection({ setActiveTab = null }) {
                 onClick={handleOpenChat}
                 className="btn w-100 mt-4 d-flex align-items-center justify-content-center gap-2 py-2"
                 style={{
-                  backgroundColor: 'rgba(0, 163, 255, 0.12)',
+                  backgroundColor: 'var(--persona-accent-soft, rgba(0, 163, 255, 0.12))',
                   border: '1px solid rgba(0, 163, 255, 0.3)',
                   borderRadius: '10px',
-                  color: '#00a3ff',
+                  color: 'var(--persona-accent, #00a3ff)',
                   fontWeight: '700',
                   fontSize: '13px',
                   transition: 'all 0.2s ease'
