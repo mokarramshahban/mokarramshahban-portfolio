@@ -77,6 +77,51 @@ export default function Header({ activeTab, setActiveTab }) {
             🎨
           </a>
 
+          {isPuterSignedIn && (
+            <button
+              type="button"
+              onClick={signOutPuter}
+              title="Sign out of Puter AI"
+              aria-label="Sign out of Puter AI"
+              className="puter-mobile-signout-btn"
+              style={{
+                position: 'relative',
+                width: '34px',
+                height: '34px',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                border: '1px solid rgba(16, 185, 129, 0.35)',
+                color: '#6ee7b7',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                cursor: 'pointer',
+                padding: 0,
+                transition: 'background-color 0.2s ease, border-color 0.2s ease'
+              }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: '2px',
+                  right: '2px',
+                  width: '7px',
+                  height: '7px',
+                  borderRadius: '50%',
+                  backgroundColor: '#10b981',
+                  border: '1px solid #0b0f17'
+                }}
+              />
+            </button>
+          )}
+
           <a 
             href="#"
             onClick={(e) => { e.preventDefault(); setActiveTab('contactme'); }}
