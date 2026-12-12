@@ -1,34 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-
-class SectionErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false, errorMessage: '' };
-  }
-  static getDerivedStateFromError(error) {
-    return { hasError: true, errorMessage: error?.message || '' };
-  }
-  componentDidCatch(error, info) {
-    console.error('SectionErrorBoundary caught:', error, info);
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="p-4 mt--50 rounded-4" style={{ backgroundColor: '#10151f', border: '1px solid rgba(234, 67, 53, 0.35)', color: '#ffffff' }}>
-          <h5 style={{ color: '#ff8a80' }}>Unable to load this section</h5>
-          <p style={{ color: '#9098a8', fontSize: '13px', margin: 0 }}>Please refresh the page or switch to another tab.</p>
-          {import.meta.env.DEV && this.state.errorMessage && (
-            <pre style={{ color: '#fca5a5', fontSize: '11.5px', marginTop: '8px', whiteSpace: 'pre-wrap' }}>
-              {this.state.errorMessage}
-            </pre>
-          )}
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
+import ErrorBoundary from './components/ErrorBoundary';
 import Header from './components/Header';
 import ProfileSidebar from './components/ProfileSidebar';
 import PageSkeleton from './components/PageSkeleton';
@@ -82,6 +54,7 @@ export default function App() {
   }, [activeTab]);
 
   return (
+    <ErrorBoundary level="app" onGoHome={() => setActiveTab('home')}>
     <PersonalizationProvider>
       <PuterConsentProvider onOpenPrivacyPolicy={() => setActiveTab('privacy')}>
       <div id="tmp-page-content-bento">
@@ -99,7 +72,7 @@ export default function App() {
 
                   {/* Right Tab Content Container */}
                   <div className="col-xl-8 tab-content">
-                    <SectionErrorBoundary key={activeTab}>
+                    <ErrorBoundary key={activeTab} onGoHome={() => setActiveTab('home')}>
                       <Suspense fallback={<PageSkeleton variant={activeTab} />}>
                         {activeTab === 'home' && (
                           <HomeSection
@@ -115,7 +88,7 @@ export default function App() {
                         {(activeTab === 'contactme' || activeTab === 'contact') && <ContactSection activeTab={activeTab} />}
                         {activeTab === 'privacy' && <PrivacyPolicySection setActiveTab={setActiveTab} />}
                       </Suspense>
-                    </SectionErrorBoundary>
+                    </ErrorBoundary>
                   </div>
                 </div>
               </div>
@@ -187,5 +160,6 @@ export default function App() {
       </div>
       </PuterConsentProvider>
     </PersonalizationProvider>
+    </ErrorBoundary>
   );
 }
