@@ -66,7 +66,7 @@ export function localFallbackAnalyze(jdText = '', skillsMatrix = [], fallbackRea
  * @param {Array<Object>} skillsMatrix - Fallback skill matrix
  * @returns {Promise<Object>} Structured compatibility report
  */
-export async function analyzeJobDescriptionWithAI(jdText = '', skillsMatrix = []) {
+export async function analyzeJobDescriptionWithAI(jdText = '', skillsMatrix = [], options = {}) {
   const wordCount = (jdText || '').trim().split(/\s+/).filter(Boolean).length;
   if (wordCount < 15) {
     return localFallbackAnalyze(jdText, skillsMatrix, 'Input too short');
@@ -104,6 +104,12 @@ STRICT RULES:
       const reason = 'puter.ai.chat is not available at runtime';
       console.error('Puter AI error:', reason);
       return localFallbackAnalyze(jdText, skillsMatrix, reason);
+    }
+    if (options.onBeforePuterCall) {
+      const allowed = await options.onBeforePuterCall();
+      if (!allowed) {
+        return localFallbackAnalyze(jdText, skillsMatrix, 'Cancelled by user');
+      }
     }
     const response = await aiChat(prompt, { model: 'gpt-4o-mini' });
     const content =

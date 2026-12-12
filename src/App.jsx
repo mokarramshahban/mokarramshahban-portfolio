@@ -27,6 +27,7 @@ import PageSkeleton from './components/PageSkeleton';
 import Modals from './components/Modals';
 import ChatWidget from './components/ChatWidget';
 import { PersonalizationProvider } from './context/PersonalizationContext';
+import { PuterConsentProvider } from './context/PuterConsentContext';
 import PersonalizationBadge from './components/PersonalizationBadge';
 
 const HomeSection = lazy(() => import('./components/HomeSection'));
@@ -34,6 +35,7 @@ const AboutSection = lazy(() => import('./components/AboutSection'));
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
 const ServicesSection = lazy(() => import('./components/ServicesSection'));
 const ContactSection = lazy(() => import('./components/ContactSection'));
+const PrivacyPolicySection = lazy(() => import('./components/PrivacyPolicySection'));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -49,6 +51,7 @@ export default function App() {
 
   return (
     <PersonalizationProvider>
+      <PuterConsentProvider onOpenPrivacyPolicy={() => setActiveTab('privacy')}>
       <div id="tmp-page-content-bento">
         {/* Header Navigation */}
         <Header activeTab={activeTab} setActiveTab={setActiveTab} />
@@ -71,6 +74,7 @@ export default function App() {
                         {activeTab === 'projects' && <ProjectsSection activeTab={activeTab} />}
                         {activeTab === 'service' && <ServicesSection activeTab={activeTab} setActiveTab={setActiveTab} />}
                         {(activeTab === 'contactme' || activeTab === 'contact') && <ContactSection activeTab={activeTab} />}
+                        {activeTab === 'privacy' && <PrivacyPolicySection setActiveTab={setActiveTab} />}
                       </Suspense>
                     </SectionErrorBoundary>
                   </div>
@@ -89,9 +93,31 @@ export default function App() {
         {/* Popup Modals */}
         <Modals />
 
+        {/* Subtle Footer with Privacy Policy Link */}
+        <footer className="container py-3 text-center" style={{ fontSize: '12.5px', color: '#7c8598' }}>
+          <span>© {new Date().getFullYear()} Mokarram Shahban</span>
+          <span className="mx-2">·</span>
+          <button
+            type="button"
+            onClick={() => setActiveTab('privacy')}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              color: activeTab === 'privacy' ? '#00a3ff' : '#9098a8',
+              textDecoration: 'underline',
+              cursor: 'pointer',
+              fontSize: '12.5px'
+            }}
+          >
+            Privacy Policy
+          </button>
+        </footer>
+
         {/* Vercel Analytics */}
         <Analytics />
       </div>
+      </PuterConsentProvider>
     </PersonalizationProvider>
   );
 }

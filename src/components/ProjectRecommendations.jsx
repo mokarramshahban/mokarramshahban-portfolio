@@ -6,6 +6,7 @@ import {
   buildUserInterestVector,
   getAIProjectRecommendations
 } from '../utils/recommendationEngine.js';
+import { usePuterConsent } from '../context/PuterConsentContext';
 
 /**
  * Smart Project Recommendation Matrix Component
@@ -20,6 +21,7 @@ export default function ProjectRecommendations({
   onSelectProject = null,
   limit = 3 
 }) {
+  const { requestPuterConsent } = usePuterConsent();
   const [recommendationMode, setRecommendationMode] = useState('similar'); // 'similar' | 'personalized' | 'ai'
   const [recommendations, setRecommendations] = useState([]);
   const [aiQuery, setAiQuery] = useState('');
@@ -69,7 +71,9 @@ export default function ProjectRecommendations({
     setIsAiLoading(true);
     setHasSearchedAi(true);
     try {
-      const results = await getAIProjectRecommendations(trimmed, projectsData, limit);
+      const results = await getAIProjectRecommendations(trimmed, projectsData, limit, {
+        onBeforePuterCall: requestPuterConsent
+      });
       setRecommendations(results);
     } finally {
       setIsAiLoading(false);
