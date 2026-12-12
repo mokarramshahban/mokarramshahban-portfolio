@@ -38,46 +38,80 @@ export default function PuterConsentModal({ isOpen, onAccept, onCancel, onReadPr
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: '100%',
+          width: 'calc(100% - 32px)',
           maxWidth: '480px',
           backgroundColor: '#10151f',
-          borderRadius: '20px',
-          border: '1px solid rgba(0, 163, 255, 0.35)',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(0, 163, 255, 0.14)',
-          padding: '26px',
+          borderRadius: '16px',
+          border: '1px solid rgba(56, 189, 248, 0.28)',
+          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(56, 189, 248, 0.12)',
+          padding: '24px',
           color: '#ffffff'
         }}
       >
         {/* Header */}
-        <div className="d-flex align-items-start justify-content-between gap-3 mb-3">
-          <div className="d-flex align-items-center gap-2">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: '12px',
+            width: '100%',
+            marginBottom: '16px'
+          }}
+        >
+          <div
+            style={{
+              flex: 1,
+              minWidth: 0,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px'
+            }}
+          >
             <span
+              aria-hidden="true"
               style={{
-                width: '36px',
-                height: '36px',
+                width: '40px',
+                height: '40px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(0, 163, 255, 0.14)',
-                border: '1px solid rgba(0, 163, 255, 0.35)',
+                backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                border: '1px solid rgba(56, 189, 248, 0.3)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#00a3ff',
-                fontSize: '16px',
+                color: '#38bdf8',
                 flexShrink: 0
               }}
             >
-              <i className="fa-solid fa-shield-halved"></i>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
             </span>
-            <div>
+
+            <div style={{ minWidth: 0 }}>
               <h5
                 id="puter-consent-title"
-                style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#ffffff' }}
+                style={{
+                  margin: 0,
+                  fontSize: '18px',
+                  fontWeight: '700',
+                  lineHeight: 1.3,
+                  color: '#ffffff'
+                }}
               >
                 Third-Party AI Sign-In (Puter.js)
               </h5>
-              <span style={{ fontSize: '12px', color: '#8f9bb3' }}>
+              <div
+                style={{
+                  fontSize: '13px',
+                  color: '#94a3b8',
+                  lineHeight: 1.35,
+                  marginTop: '2px'
+                }}
+              >
                 Optional client-side AI feature
-              </span>
+              </div>
             </div>
           </div>
 
@@ -85,46 +119,66 @@ export default function PuterConsentModal({ isOpen, onAccept, onCancel, onReadPr
             type="button"
             onClick={onCancel}
             aria-label="Close modal"
+            className="puter-modal-close-btn"
             style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#8f9bb3',
-              fontSize: '18px',
-              lineHeight: 1,
+              flexShrink: 0,
+              width: '32px',
+              height: '32px',
+              borderRadius: '50%',
+              backgroundColor: 'rgba(255, 255, 255, 0.04)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              color: '#94a3b8',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               cursor: 'pointer',
-              padding: '4px'
+              padding: 0,
+              transition: 'background-color 0.2s ease, color 0.2s ease'
             }}
           >
-            <i className="fa-solid fa-xmark"></i>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
           </button>
         </div>
 
         {/* Body */}
-        <div className="d-flex flex-column gap-2" style={{ fontSize: '13.5px', lineHeight: '1.55', color: '#c4cddb' }}>
-          <p style={{ margin: 0 }}>
+        <div style={{ fontSize: '14px', lineHeight: 1.55, color: '#cbd5e1' }}>
+          <p style={{ margin: '0 0 12px' }}>
             This AI feature runs via <strong style={{ color: '#ffffff' }}>Puter.js</strong>, a third-party client-side AI service.
           </p>
-          <p style={{ margin: 0 }}>
+          <p style={{ margin: '0 0 12px' }}>
             Puter.js handles AI requests directly from your browser and may open a Puter sign-in prompt to authorize free AI usage.
           </p>
           <div
             style={{
-              marginTop: '6px',
               padding: '12px 14px',
-              borderRadius: '12px',
+              borderRadius: '10px',
               backgroundColor: 'rgba(16, 185, 129, 0.08)',
-              border: '1px solid rgba(16, 185, 129, 0.28)',
+              border: '1px solid rgba(16, 185, 129, 0.26)',
               color: '#d1fae5',
-              fontSize: '13px'
+              fontSize: '13px',
+              lineHeight: 1.45,
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '10px'
             }}
           >
-            <i className="fa-solid fa-lock me-2" style={{ color: '#10b981' }}></i>
-            This portfolio <strong>does not collect, access, or store</strong> your login credentials. Authentication is handled independently by Puter.
+            <span aria-hidden="true" style={{ color: '#10b981', flexShrink: 0, marginTop: '2px' }}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <span>
+              This portfolio <strong>does not collect, access, or store</strong> your login credentials. Authentication is handled independently by Puter.
+            </span>
           </div>
         </div>
 
         {/* Privacy Policy Link */}
-        <div className="mt-3">
+        <div style={{ marginTop: '14px', textAlign: 'center' }}>
           <button
             type="button"
             onClick={onReadPrivacy}
@@ -132,7 +186,7 @@ export default function PuterConsentModal({ isOpen, onAccept, onCancel, onReadPr
               background: 'none',
               border: 'none',
               padding: 0,
-              color: '#00a3ff',
+              color: '#38bdf8',
               fontSize: '13px',
               fontWeight: '600',
               cursor: 'pointer',
@@ -144,7 +198,7 @@ export default function PuterConsentModal({ isOpen, onAccept, onCancel, onReadPr
         </div>
 
         {/* Actions */}
-        <div className="d-flex flex-column flex-sm-row gap-2 mt-4">
+        <div className="d-flex flex-column flex-sm-row gap-2" style={{ marginTop: '18px' }}>
           <button
             type="button"
             onClick={onAccept}
@@ -153,8 +207,8 @@ export default function PuterConsentModal({ isOpen, onAccept, onCancel, onReadPr
               background: 'linear-gradient(135deg, #00a3ff 0%, #0077cc 100%)',
               color: '#ffffff',
               fontWeight: '700',
-              fontSize: '13.5px',
-              borderRadius: '12px',
+              fontSize: '14px',
+              borderRadius: '10px',
               padding: '10px 16px',
               border: 'none'
             }}
@@ -169,8 +223,8 @@ export default function PuterConsentModal({ isOpen, onAccept, onCancel, onReadPr
               backgroundColor: 'rgba(255, 255, 255, 0.05)',
               color: '#cbd5e1',
               fontWeight: '600',
-              fontSize: '13.5px',
-              borderRadius: '12px',
+              fontSize: '14px',
+              borderRadius: '10px',
               padding: '10px 16px',
               border: '1px solid rgba(255, 255, 255, 0.12)'
             }}
@@ -179,6 +233,13 @@ export default function PuterConsentModal({ isOpen, onAccept, onCancel, onReadPr
           </button>
         </div>
       </div>
+
+      <style>{`
+        .puter-modal-close-btn:hover {
+          background-color: rgba(255, 255, 255, 0.12) !important;
+          color: #ffffff !important;
+        }
+      `}</style>
     </div>
   );
 }
