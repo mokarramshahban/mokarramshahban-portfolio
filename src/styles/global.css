@@ -23,9 +23,18 @@
   --persona-badge-color:   #00a3ff;
 
   /* Remap template's color system to persona tokens */
-  --color-primary:     var(--persona-accent) !important;
-  --color-primary-alt: var(--persona-accent) !important;
-  --theme-gradient:    var(--persona-gradient) !important;
+  --color-primary:     var(--persona-accent, #00a3ff) !important;
+  --color-primary-alt: var(--persona-accent, #00a3ff) !important;
+  --theme-gradient:    var(--persona-gradient, linear-gradient(135deg, #00a3ff 0%, #00e5ff 100%)) !important;
+}
+
+/* Ensure .theme-gradient eyebrows and headings always have a valid bright gradient */
+.theme-gradient {
+  background: var(--theme-gradient, var(--persona-gradient, linear-gradient(135deg, #00a3ff 0%, #00e5ff 100%))) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: var(--persona-accent, #38bdf8) !important;
 }
 
 /* Smooth color transitions across the whole site when persona switches */
