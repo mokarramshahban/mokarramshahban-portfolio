@@ -1,8 +1,178 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { usePuterConsent } from '../context/PuterConsentContext';
 
-export default function Header({ activeTab, setActiveTab }) {
-  const { isPuterSignedIn, signOutPuter, signInWithPuter } = usePuterConsent();
+function PuterAIPopoverButton({ isOpen, onToggle, onClose }) {
+  const { isPuterSignedIn, puterUser, signInWithPuter, signOutPuter } = usePuterConsent();
+  const buttonRef = useRef(null);
+  const popoverRef = useRef(null);
+  const [coords, setCoords] = useState({ top: 0, right: 16 });
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const updatePosition = () => {
+      if (!buttonRef.current) return;
+      const rect = buttonRef.current.getBoundingClientRect();
+      setCoords({
+        top: rect.bottom + 10,
+        right: Math.max(12, window.innerWidth - rect.right)
+      });
+    };
+
+    updatePosition();
+
+    const handleClickOutside = (e) => {
+      const clickedButton = buttonRef.current?.contains(e.target);
+      const clickedPopover = popoverRef.current?.contains(e.target);
+      if (!clickedButton && !clickedPopover) {
+        onClose();
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+    };
+  }, [isOpen, onClose]);
+
+  return (
+    <div style={{ position: 'relative', flexShrink: 0 }}>
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={onToggle}
+        title="Puter AI"
+        aria-label="Puter AI Account"
+        aria-expanded={isOpen}
+        className={`puter-ai-icon-btn ${isPuterSignedIn ? 'is-signed-in' : ''}`}
+        style={{
+          position: 'relative',
+          width: '34px',
+          height: '34px',
+          borderRadius: '50%',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '14px',
+          cursor: 'pointer',
+          padding: 0
+        }}
+      >
+        <span aria-hidden="true">✨</span>
+        {isPuterSignedIn && (
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: '2px',
+              right: '2px',
+              width: '7px',
+              height: '7px',
+              borderRadius: '50%',
+              backgroundColor: '#10b981',
+              border: '1px solid #0b0f17'
+            }}
+          />
+        )}
+      </button>
+
+      {isOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          ref={popoverRef}
+          role="dialog"
+          aria-label="Puter AI Account"
+          style={{
+            position: 'fixed',
+            top: `${coords.top}px`,
+            right: `${coords.right}px`,
+            width: '250px',
+            maxWidth: 'calc(100vw - 24px)',
+            backgroundColor: 'rgba(14, 19, 30, 0.96)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            border: '1px solid rgba(56, 189, 248, 0.28)',
+            borderRadius: '14px',
+            boxShadow: '0 16px 40px rgba(0, 0, 0, 0.6)',
+            padding: '14px',
+            zIndex: 10055,
+            color: '#e2e8f0'
+          }}
+        >
+          {isPuterSignedIn ? (
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', fontWeight: '700', color: '#6ee7b7', marginBottom: '10px' }}>
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block', flexShrink: 0 }} />
+                <span>
+                  Connected to Puter AI{puterUser?.username ? ` (${puterUser.username})` : ''}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  onClose();
+                  await signOutPuter();
+                }}
+                className="btn w-100"
+                style={{
+                  backgroundColor: 'rgba(239, 68, 68, 0.14)',
+                  border: '1px solid rgba(239, 68, 68, 0.35)',
+                  color: '#fca5a5',
+                  fontSize: '12.5px',
+                  fontWeight: '700',
+                  borderRadius: '10px',
+                  padding: '8px 12px'
+                }}
+              >
+                Sign Out
+              </button>
+            </>
+          ) : (
+            <>
+              <p style={{ margin: '0 0 12px', fontSize: '12.5px', lineHeight: 1.45, color: '#cbd5e1' }}>
+                Connect Puter AI to unlock the interactive AI assistant, project summaries, and JD skill matcher.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  signInWithPuter();
+                }}
+                className="btn w-100"
+                style={{
+                  background: 'linear-gradient(135deg, #00a3ff 0%, #0077cc 100%)',
+                  border: 'none',
+                  color: '#ffffff',
+                  fontSize: '12.5px',
+                  fontWeight: '700',
+                  borderRadius: '10px',
+                  padding: '8px 12px'
+                }}
+              >
+                Sign in with Puter AI
+              </button>
+            </>
+          )}
+        </div>,
+        document.body
+      )}
+    </div>
+  );
+}
+
+export default function Header({ activeTab, setActiveTab, onOpenTerminal }) {
+  const [openPopover, setOpenPopover] = useState(null); // 'mobile' | 'desktop' | null
   const tabs = [
     { id: 'home', label: 'Home', icon: 'fa-light fa-house-chimney' },
     { id: 'profile', label: 'About', icon: 'fa-regular fa-user' },
@@ -77,74 +247,38 @@ export default function Header({ activeTab, setActiveTab }) {
             🎨
           </a>
 
-          {isPuterSignedIn ? (
-            <button
-              type="button"
-              onClick={signOutPuter}
-              title="Sign out of Puter AI"
-              aria-label="Sign out of Puter AI"
-              className="puter-mobile-signout-btn"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                width: 'fit-content',
-                whiteSpace: 'nowrap',
-                flexShrink: 0,
-                padding: '5px 10px',
-                fontSize: '11.5px',
-                fontWeight: '600',
-                borderRadius: '999px',
-                backgroundColor: 'rgba(16, 185, 129, 0.14)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
-                color: '#6ee7b7',
-                cursor: 'pointer',
-                transition: 'background-color 0.2s ease, border-color 0.2s ease'
-              }}
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  backgroundColor: '#10b981',
-                  display: 'inline-block'
-                }}
-              />
-              <span>Sign Out</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={signInWithPuter}
-              title="Login with Puter AI"
-              aria-label="Login with Puter AI"
-              className="puter-header-login-pill"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                width: 'fit-content',
-                whiteSpace: 'nowrap',
-                flexShrink: 0,
-                padding: '5px 10px',
-                fontSize: '11.5px',
-                fontWeight: '600',
-                borderRadius: '999px',
-                backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                border: '1px solid rgba(56, 189, 248, 0.32)',
-                color: '#7dd3fc',
-                cursor: 'pointer',
-                transition: 'background-color 0.2s ease, border-color 0.2s ease'
-              }}
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
-              </svg>
-              <span>AI Login</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              setOpenPopover(null);
+              onOpenTerminal?.();
+            }}
+            title="Open Terminal (~)"
+            aria-label="Open Developer Terminal"
+            className="terminal-trigger-btn"
+            style={{
+              width: '34px',
+              height: '34px',
+              borderRadius: '50%',
+              flexShrink: 0,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '12px',
+              fontWeight: '700',
+              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+              cursor: 'pointer',
+              padding: 0
+            }}
+          >
+            &gt;_
+          </button>
+
+          <PuterAIPopoverButton
+            isOpen={openPopover === 'mobile'}
+            onToggle={() => setOpenPopover((prev) => (prev === 'mobile' ? null : 'mobile'))}
+            onClose={() => setOpenPopover(null)}
+          />
         </div>
       </div>
 
@@ -213,74 +347,37 @@ export default function Header({ activeTab, setActiveTab }) {
                   ))}
                 </ul>
                 <div className="header-right-info d-flex align-items-center" style={{ gap: '10px' }}>
-                  {isPuterSignedIn ? (
-                    <button
-                      type="button"
-                      onClick={signOutPuter}
-                      title="Sign out of Puter AI"
-                      aria-label="Sign out of Puter AI"
-                      className="puter-header-signout-pill"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        width: 'fit-content',
-                        whiteSpace: 'nowrap',
-                        flexShrink: 0,
-                        padding: '6px 12px',
-                        fontSize: '12px',
-                        fontWeight: '600',
-                        borderRadius: '999px',
-                        backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                        border: '1px solid rgba(16, 185, 129, 0.3)',
-                        color: '#6ee7b7',
-                        cursor: 'pointer',
-                        transition: 'background-color 0.2s ease, border-color 0.2s ease'
-                      }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '50%',
-                          backgroundColor: '#10b981',
-                          display: 'inline-block'
-                        }}
-                      />
-                      Puter AI • Sign Out
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={signInWithPuter}
-                      title="Login with Puter AI"
-                      aria-label="Login with Puter AI"
-                      className="puter-header-login-pill"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        width: 'fit-content',
-                        whiteSpace: 'nowrap',
-                        flexShrink: 0,
-                        padding: '6px 12px',
-                        fontSize: '12px',
-                        fontWeight: '600',
-                        borderRadius: '999px',
-                        backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                        border: '1px solid rgba(56, 189, 248, 0.32)',
-                        color: '#7dd3fc',
-                        cursor: 'pointer',
-                        transition: 'background-color 0.2s ease, border-color 0.2s ease'
-                      }}
-                    >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
-                      </svg>
-                      Login with Puter AI
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpenPopover(null);
+                      onOpenTerminal?.();
+                    }}
+                    title="Open Terminal (~)"
+                    aria-label="Open Developer Terminal"
+                    className="terminal-trigger-btn"
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '50%',
+                      flexShrink: 0,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '12.5px',
+                      fontWeight: '700',
+                      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+                      cursor: 'pointer',
+                      padding: 0
+                    }}
+                  >
+                    &gt;_
+                  </button>
+                  <PuterAIPopoverButton
+                    isOpen={openPopover === 'desktop'}
+                    onToggle={() => setOpenPopover((prev) => (prev === 'desktop' ? null : 'desktop'))}
+                    onClose={() => setOpenPopover(null)}
+                  />
                 </div>
               </div>
               <div className="tmp-light light-center-center"></div>
@@ -289,14 +386,39 @@ export default function Header({ activeTab, setActiveTab }) {
         </nav>
       </header>
       <style>{`
-        .puter-header-signout-pill:hover,
-        .puter-mobile-signout-btn:hover {
-          background-color: rgba(16, 185, 129, 0.22) !important;
-          border-color: rgba(16, 185, 129, 0.5) !important;
+        .puter-ai-icon-btn {
+          background-color: var(--persona-accent-soft, rgba(56, 189, 248, 0.1));
+          border: 1px solid var(--persona-accent-border, rgba(56, 189, 248, 0.3));
+          color: var(--persona-accent, #38bdf8);
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
         }
-        .puter-header-login-pill:hover {
-          background-color: rgba(56, 189, 248, 0.22) !important;
-          border-color: rgba(56, 189, 248, 0.5) !important;
+        .puter-ai-icon-btn.is-signed-in {
+          background-color: rgba(16, 185, 129, 0.14);
+          border-color: rgba(16, 185, 129, 0.45);
+          box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+        }
+        .puter-ai-icon-btn:hover,
+        .puter-ai-icon-btn:focus-visible {
+          transform: translateY(-1px);
+          border-color: var(--persona-accent, #38bdf8);
+          box-shadow: 0 0 16px var(--persona-accent-glow, rgba(56, 189, 248, 0.35));
+          outline: none;
+        }
+        .terminal-trigger-btn {
+          background-color: var(--persona-accent-soft, rgba(56, 189, 248, 0.1));
+          border: 1px solid var(--persona-accent-border, rgba(56, 189, 248, 0.35));
+          color: var(--persona-accent, #38bdf8);
+          box-shadow: 0 0 12px var(--persona-accent-glow, rgba(56, 189, 248, 0.22));
+          text-shadow: 0 0 8px var(--persona-accent-glow, rgba(56, 189, 248, 0.55));
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .terminal-trigger-btn:hover,
+        .terminal-trigger-btn:focus-visible {
+          transform: translateY(-1px);
+          background-color: var(--persona-accent-soft, rgba(56, 189, 248, 0.2));
+          border-color: var(--persona-accent, #38bdf8);
+          box-shadow: 0 0 18px var(--persona-accent-glow, rgba(56, 189, 248, 0.45));
+          outline: none;
         }
       `}</style>
     </>

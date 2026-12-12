@@ -29,6 +29,7 @@ import ChatWidget from './components/ChatWidget';
 import { PersonalizationProvider } from './context/PersonalizationContext';
 import { PuterConsentProvider } from './context/PuterConsentContext';
 import PersonalizationBadge from './components/PersonalizationBadge';
+import MiniTerminal from './components/MiniTerminal';
 
 const HomeSection = lazy(() => import('./components/HomeSection'));
 const AboutSection = lazy(() => import('./components/AboutSection'));
@@ -39,6 +40,7 @@ const PrivacyPolicySection = lazy(() => import('./components/PrivacyPolicySectio
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
   // Scroll to top whenever activeTab changes
   useEffect(() => {
@@ -54,7 +56,7 @@ export default function App() {
       <PuterConsentProvider onOpenPrivacyPolicy={() => setActiveTab('privacy')}>
       <div id="tmp-page-content-bento">
         {/* Header Navigation */}
-        <Header activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Header activeTab={activeTab} setActiveTab={setActiveTab} onOpenTerminal={() => setIsTerminalOpen(true)} />
 
         {/* Main Content Body */}
         <div className="main-page-content" style={{ paddingTop: '8px' }}>
@@ -125,6 +127,14 @@ export default function App() {
             Privacy Policy
           </button>
         </footer>
+
+        {/* Interactive Developer Mini-Terminal (~ / `) */}
+        <MiniTerminal
+          isOpen={isTerminalOpen}
+          onClose={() => setIsTerminalOpen(false)}
+          onToggle={() => setIsTerminalOpen((prev) => !prev)}
+          setActiveTab={setActiveTab}
+        />
 
         {/* Vercel Analytics */}
         <Analytics />
