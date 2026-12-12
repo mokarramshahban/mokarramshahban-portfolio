@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useRef, useCallback, useEffect } from 'react';
 import puter from '@heyputer/puter.js';
 import PuterConsentModal from '../components/PuterConsentModal';
+import { usePersonalization } from './PersonalizationContext';
 
 const PuterConsentContext = createContext({
   requestPuterConsent: async () => false,
@@ -38,10 +39,13 @@ function hasStoredConsent() {
 }
 
 export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
+  const { activePersona, overridePersona, resetPersona, trackInteraction } = usePersonalization();
   const [isOpen, setIsOpen] = useState(false);
   const [isPuterSignedIn, setIsPuterSignedIn] = useState(() => checkPuterSignedIn());
   const [puterUser, setPuterUser] = useState(null);
   const resolverRef = useRef(null);
+  const prevSignedInRef = useRef(false);
+  const autoAppliedAiThemeRef = useRef(false);
 
   const refreshPuterAuthState = useCallback(async () => {
     const signedIn = checkPuterSignedIn();
@@ -68,6 +72,27 @@ export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
     window.addEventListener('focus', handleFocus);
     return () => window.removeEventListener('focus', handleFocus);
   }, [refreshPuterAuthState]);
+
+  // Auto-switch Adaptive Theme to AI Mode when Puter.js signs in
+  useEffect(() => {
+    const wasSignedIn = prevSignedInRef.current;
+    prevSignedInRef.current = isPuterSignedIn;
+
+    if (isPuterSignedIn && !wasSignedIn) {
+      let existingOverride = null;
+      try {
+        existingOverride = sessionStorage.getItem('portfolio_persona_override');
+      } catch {
+        existingOverride = null;
+      }
+
+      if (!existingOverride) {
+        overridePersona('ai');
+        trackInteraction('Puter.js AI');
+        autoAppliedAiThemeRef.current = true;
+      }
+    }
+  }, [isPuterSignedIn, overridePersona, trackInteraction]);
 
   const requestPuterConsent = useCallback(() => {
     if (hasStoredConsent() || checkPuterSignedIn()) {
@@ -137,7 +162,11 @@ export function PuterConsentProvider({ children, onOpenPrivacyPolicy }) {
     }
     setIsPuterSignedIn(false);
     setPuterUser(null);
-  }, []);
+    if (autoAppliedAiThemeRef.current && activePersona === 'ai') {
+      resetPersona();
+    }
+    autoAppliedAiThemeRef.current = false;
+  }, [activePersona, resetPersona]);
 
   return (
     <PuterConsentContext.Provider
